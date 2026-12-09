@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>봉제 생산 현황 체험판 · 가방</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--sub:#5b6676;--line:#dde3ea;--ok:#2e9e5b;--warn:#d99a00;--bad:#d64545;--bar:#3b82f6;--proj:#b9d2fb;--accent:#1f4e8c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.demo{background:#7a1f1f;color:#fff;text-align:center;padding:7px 10px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px 4px;max-width:900px;margin:0 auto}
+header h1{font-size:18px;margin:0}
+header .sub{font-size:13px;color:var(--sub)}
+.lang button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--card);border-radius:7px;cursor:pointer}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav{display:flex;gap:6px;padding:8px 14px;max-width:900px;margin:0 auto;flex-wrap:wrap}
+nav button{flex:1 1 auto;font:inherit;font-weight:600;font-size:14px;padding:9px 8px;border:1px solid var(--line);background:var(--card);border-radius:9px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:900px;margin:0 auto;padding:4px 14px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.small{font-size:12.5px;color:var(--sub)}
+.hide{display:none!important}
+label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+input,select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 140px}
+.pick{display:flex;flex-wrap:wrap;gap:7px}
+.pick button{font:inherit;padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.pick button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.big{font:inherit;font-weight:700;font-size:16px;width:100%;padding:12px;margin-top:12px;border:0;border-radius:9px;background:var(--accent);color:#fff;cursor:pointer}
+.btn{font:inherit;font-size:13px;padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:var(--ink)}
+.msg{margin:8px 0 0;font-size:14px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--sub);font-weight:600;font-size:12.5px}td.n,th.n{text-align:right}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.verdict{font-size:22px;font-weight:800;padding:6px 14px;border-radius:10px;color:#fff}
+.v-ok{background:var(--ok)}.v-warn{background:var(--warn)}.v-bad{background:var(--bad)}.v-none{background:#9aa4b1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:8px 10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--sub)}
+.al{display:flex;gap:8px;align-items:flex-start;padding:8px 2px;border-top:1px solid var(--line)}.al:first-of-type{border-top:0}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:#9aa4b1}.d-ok{background:var(--ok)}.d-warn{background:var(--warn)}.d-bad{background:var(--bad)}
+.st{padding:9px 0;border-top:1px solid var(--line)}.st:first-of-type{border-top:0}
+.st .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.track{position:relative;height:18px;background:#eef1f5;border-radius:5px;margin:5px 0 3px;overflow:hidden}
+.track .done{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.track .pj{position:absolute;top:4px;bottom:4px;background:var(--proj);border-radius:3px}
+.track .goal{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.flash{animation:fl 2.2s ease-out}
+@keyframes fl{0%{background:#fff3b0}100%{background:transparent}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.steps{margin:0;padding-left:20px}.steps li{margin:5px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border:1px solid var(--line);border-radius:9px;padding:10px}
+.ba h3{margin:0 0 6px;font-size:14px}
+@media(max-width:560px){.ba{grid-template-columns:1fr}header h1{font-size:16px}}
+.staff{display:flex;align-items:center;gap:6px}.staff input{width:70px;text-align:center}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--sub);margin-left:4px}
+footer{max-width:900px;margin:0 auto;padding:0 14px 30px;font-size:12px;color:var(--sub)}
+</style>
+</head><body>
+<div class="demo" id="t_demo"></div>
+<header>
+  <div><h1 id="t_title"></h1><div class="sub" id="t_sub"></div></div>
+  <div class="lang"><button id="b_ko">한국어</button> <button id="b_vi">Tiếng Việt</button></div>
+</header>
+<nav id="nav"></nav>
+<main>
+  <section id="p_intro"></section>
+  <section id="p_write" class="hide"></section>
+  <section id="p_board" class="hide"></section>
+  <section id="p_ops" class="hide"></section>
+</main>
+<footer id="t_foot"></footer>
+
+<script>
+/* ── 제품 자료(모두 지어낸 값) ── */
+const P = {"id": "tb", "seedNo": 2602, "order": "DEMO-B001", "qty": 1750, "dueWd": 15, "product": {"ko": "캔버스 토트백(지어낸 제품)", "vi": "Túi tote vải bố (giả định)"}, "unit": {"ko": "개", "vi": "cái"}, "foot": {"ko": "손잡이는 한 쌍(두 줄)을 1로 셉니다.", "vi": "Quai: một cặp (2 sợi) tính là 1."}, "lines": [{"id": "A", "n": 4, "stages": ["front", "back"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["gusset", "handle"], "who": "가상 반장 B"}, {"id": "C", "n": 6, "stages": ["lining", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "front", "ko": "앞판", "vi": "Mặt trước", "kind": "part", "ops": [["겉주머니 박기", "May túi ngoài", 120], ["패치 달기", "May miếng đắp", 60], ["테두리 파이핑", "Viền mép", 150]]}, {"id": "back", "ko": "뒤판", "vi": "Mặt sau", "kind": "part", "ops": [["지퍼 주머니 달기", "Tra túi khóa kéo", 180], ["테두리 파이핑", "Viền mép", 140]]}, {"id": "gusset", "ko": "옆 · 바닥판", "vi": "Hông · đáy", "kind": "part", "ops": [["바닥 보강판 넣기", "Lót tấm cứng đáy", 90], ["옆판 잇기", "Ráp hông", 120]]}, {"id": "handle", "ko": "손잡이", "vi": "Quai xách", "kind": "part", "tag": {"ko": "한 쌍", "vi": "một cặp"}, "ops": [["손잡이 접어 박기", "Gấp và may quai", 150], ["끝 마감", "Chặn đầu quai", 60]]}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 150], ["안주머니 달기", "Tra túi trong", 120]]}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["몸판 · 옆판 잇기", "Ráp thân · hông", 240], ["손잡이 달기", "Tra quai", 150], ["안감 합치기", "Ráp lót vào thân", 180], ["입구 마감", "Hoàn tất miệng túi", 120]]}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 정리", "Cắt chỉ", 45], ["검사", "Kiểm hàng", 75], ["속지 넣고 포장", "Nhồi giấy · đóng gói", 45]]}], "seed": {"front": [120, 7, 0], "back": [125, 7, 0], "gusset": [118, 6, 0], "handle": [90, 6, 0], "lining": [122, 6, 0], "assy": [88, 5, 1], "pack": [86, 5, 2]}};
+
+/* ── 글(한국어 · 베트남어) ── */
+const T = {
+ ko:{
+  demo:"데모 — 화면을 보이려고 지어낸 자료입니다. 실제 회사 · 제품 · 생산 숫자가 아닙니다.",
+  title:"봉제 생산 현황 — 체험판", sub:(p,o,q,u)=>`${p} · 오더 ${o} · ${q.toLocaleString()}${u}`,
+  tabs:["① 처음 보는 분께","② 실적 적기","③ 현황판","④ 공정 · 인원"],
+  i_h:"문서 · 엑셀로 하던 생산 관리를 화면으로",
+  i_before:"지금까지", i_after:"이 화면에서",
+  i_b:["반장이 종이에 하루 실적을 적는다","사무실이 저녁에 엑셀로 옮긴다","다음 날 아침 회의에서야 늦은 곳을 안다","납기가 위험한지는 경험과 감으로 판단"],
+  i_a:["반장이 폰으로 숫자 하나를 적는다","적는 순간 현황판이 바뀐다","늦는 부위 · 라인 · 잘못 적힌 숫자를 화면이 먼저 띄운다","납기까지 예상 수량을 범위(95%)로 보여 준다"],
+  i_try:"직접 해 보기 (1분)",
+  i_steps:[`「② 실적 적기」에서 라인 하나와 부위 하나를 고르고 숫자를 적어 보세요.`,
+           `「③ 현황판」으로 가면 방금 적은 숫자가 바로 반영돼 있습니다.`,
+           `일부러 아주 큰 숫자(예: 900)나 아주 작은 숫자(예: 5)를 적어 보세요. 빨간 경고가 먼저 뜹니다.`,
+           `「④ 공정 · 인원」에서 라인 인원을 줄여 보세요. 「사람이 모자랍니다」 경고가 생깁니다.`],
+  i_note:"적은 값은 이 기기(브라우저)에만 남습니다. 서버 · 로그인 없이 돌아가는 체험판입니다. 실제로 쓸 때는 여러 사람이 적은 값이 한 현황판에 모입니다.",
+  i_go:"실적 적기로 →", reset:"처음 값으로 되돌리기", q_reset:"적은 값을 모두 지우고 처음의 지어낸 값으로 되돌릴까요?",
+  w_h:"실적 적기 — 반장 폰 화면", who:"적는 사람 이름", who_ph:"예: 반장 이름", date:"날짜", line:"라인", stage:"부위 · 단계(하나 고르기)", qty:u=>`만든 수(${u})`,
+  add:"적기", needStage:"부위 · 단계를 골라 주세요.", needQty:"만든 수를 0 ~ 9999 사이 숫자로 적어 주세요.", needWho:"이름을 적어 주세요(누가 적었는지 남습니다).",
+  saved:"적었습니다. 현황판에 바로 반영됐습니다.", toBoard:"현황판 보기 →",
+  recent:"최근 적은 줄", th:["날짜","라인","부위 · 단계","수","적은 사람",""], del:"지움", none:"아직 적은 줄이 없습니다.",
+  b_h:"현황판 — 관리자 화면", b_done:"완성 기준(마지막 단계)",
+  v:{ok:"여유 있음",warn:"빠듯함",bad:"모자람",done:"다 만듦",few:"실적 부족"},
+  k_cum:u=>`지금까지 완성(${u})`, k_need:u=>`하루 필요(${u})`, k_mean:u=>`실제 하루 평균(${u})`, k_pj:u=>`납기까지 예상(${u}, 95%)`, k_left:"남은 근무일", k_due:"납기일",
+  a_h:"🚨 먼저 볼 것", a_none:"지금 짚을 문제가 없습니다.",
+  a_short:(s,a,b)=>`<b>${s}</b> — 이 속도면 납기에 ${a} ~ ${b}개가 모자랍니다.`,
+  a_maybe:(s,b)=>`<b>${s}</b> — 납기에 맞을 수도, 최대 ${b}개 모자랄 수도 있습니다.`,
+  a_ord:(s,c,p,pc)=>`<b>${s}</b> 누적 ${c}개가 앞 단계 「${p}」 누적 ${pc}개보다 많습니다. 앞 단계 없이는 만들 수 없으니 어느 한쪽이 빠졌거나 잘못 적힌 숫자입니다.`,
+  a_over:(s,c,q)=>`<b>${s}</b> 누적 ${c}개가 오더 수량 ${q}개를 넘었습니다. 더 만든 것인지 잘못 적은 것인지 확인이 필요합니다.`,
+  a_z:(l,s,v,up,m)=>`<b>${l} 라인 · ${s}</b> — 마지막 날 ${v}개는 평소(${m}개 안팎)보다 ${up?"너무 많습니다":"너무 적습니다"}. 잘못 적었거나 무슨 일이 있었는지 확인하세요.`,
+  a_lag:(a,ac,b,bc,d)=>`가장 뒤처진 부위: <b>${a}</b>(누적 ${ac}) — 조립을 붙잡습니다. 가장 앞선 부위 ${b}(${bc}): ${d}개가 조립을 기다리며 쌓여 있습니다.`,
+  a_cap:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력은 약 ${c}개분인데 납기에 맞추려면 ${n}개분이 필요합니다. 사람을 더 넣지 않으면 밀립니다.`,
+  a_capw:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력 약 ${c}개분이 필요한 ${n}개분에 빠듯합니다.`,
+  s_h:"부위 · 단계별 진행", s_line:(c,q,m,s)=>`누적 ${c} / ${q} · 하루 평균 ${m}${s?" ±"+s:""}`, s_pj:(a,b)=>`납기까지 예상 ${a} ~ ${b}`, s_fin:(d,k)=>`이 속도면 ${d}에 다 만듦(납기 ${k})`, s_few:"실적이 3일치 미만이라 예상을 내지 않습니다.",
+  lg:["지금까지 만든 수","납기까지 예상 범위(95%)","오더 수량"],
+  l_h:"라인별", lth:["라인","인원","맡은 일 — 마지막 날 / 하루 평균"],
+  o_h:"공정 · 인원 — 공정표와 하루 능력", o_staff:"인원(명)", o_sam:(m)=>`한 개 만드는 시간 합 ${m}분`, o_cap:(a,b)=>`하루 능력 약 ${a} ~ ${b}개분`, o_need:n=>`납기에 맞추려면 하루 ${n}개분`,
+  oth:["공정","시간(초)"], o_note:"공정 시간은 지어낸 값입니다. 실제로는 공정분석표의 시간을 쓰고, 현장에서 잰 시간이 들어오면 그 값으로 바뀝니다.",
+  foot:"가정: 근무일 월 ~ 토 · 하루 9시간 · 능률 70% · 공정 시간 오차 ±10% · 범위는 95% · 노랑 = 평소 범위의 2배 표준편차 밖, 빨강 = 3배 밖. 모든 이름 · 숫자는 지어낸 것입니다. 베트남어는 원어민 확인 전입니다."
+ },
+ vi:{
+  demo:"DEMO — Dữ liệu giả định để minh họa. Không phải công ty, sản phẩm hay số sản xuất thật.",
+  title:"Tình hình sản xuất may — Bản dùng thử", sub:(p,o,q,u)=>`${p} · Đơn ${o} · ${q.toLocaleString()} ${u}`,
+  tabs:["① Giới thiệu","② Nhập sản lượng","③ Bảng tình hình","④ Công đoạn · Nhân lực"],
+  i_h:"Đưa quản lý sản xuất từ giấy · Excel lên màn hình",
+  i_before:"Trước đây", i_after:"Với màn hình này",
+  i_b:["Tổ trưởng ghi sản lượng ngày vào giấy","Văn phòng nhập lại vào Excel buổi tối","Sáng hôm sau họp mới biết chỗ nào chậm","Đánh giá rủi ro giao hàng bằng kinh nghiệm"],
+  i_a:["Tổ trưởng nhập một con số bằng điện thoại","Bảng tình hình thay đổi ngay lúc nhập","Màn hình tự báo bộ phận · chuyền chậm và số nhập sai","Dự báo số lượng đến ngày giao theo khoảng (95%)"],
+  i_try:"Thử ngay (1 phút)",
+  i_steps:["Ở «② Nhập sản lượng», chọn một chuyền, một bộ phận và nhập một con số.","Sang «③ Bảng tình hình»: con số vừa nhập đã được cập nhật.","Thử nhập số rất lớn (vd 900) hoặc rất nhỏ (vd 5). Cảnh báo đỏ sẽ hiện trước.","Ở «④ Công đoạn · Nhân lực», giảm số người của một chuyền. Sẽ có cảnh báo «thiếu người»."],
+  i_note:"Số đã nhập chỉ lưu trên thiết bị (trình duyệt) này. Bản thử chạy không cần máy chủ hay đăng nhập. Khi dùng thật, số của nhiều người sẽ gom về một bảng.",
+  i_go:"Đi nhập sản lượng →", reset:"Trở về số ban đầu", q_reset:"Xóa hết số đã nhập và trở về số giả định ban đầu?",
+  w_h:"Nhập sản lượng — màn hình điện thoại tổ trưởng", who:"Tên người nhập", who_ph:"vd: tên tổ trưởng", date:"Ngày", line:"Chuyền", stage:"Bộ phận · công đoạn (chọn một)", qty:u=>`Số làm được (${u})`,
+  add:"Ghi", needStage:"Hãy chọn bộ phận · công đoạn.", needQty:"Hãy nhập số từ 0 đến 9999.", needWho:"Hãy nhập tên (để lưu ai đã ghi).",
+  saved:"Đã ghi. Bảng tình hình đã cập nhật ngay.", toBoard:"Xem bảng tình hình →",
+  recent:"Các dòng ghi gần đây", th:["Ngày","Chuyền","Bộ phận","Số","Người ghi",""], del:"Xóa", none:"Chưa có dòng nào.",
+  b_h:"Bảng tình hình — màn hình quản lý", b_done:"Theo thành phẩm (công đoạn cuối)",
+  v:{ok:"Còn dư",warn:"Sát nút",bad:"Thiếu",done:"Đã xong",few:"Chưa đủ số liệu"},
+  k_cum:u=>`Thành phẩm đến nay (${u})`, k_need:u=>`Cần mỗi ngày (${u})`, k_mean:u=>`Thực tế TB/ngày (${u})`, k_pj:u=>`Dự báo đến ngày giao (${u}, 95%)`, k_left:"Ngày làm còn lại", k_due:"Ngày giao",
+  a_h:"🚨 Cần xem trước", a_none:"Hiện không có vấn đề cần lưu ý.",
+  a_short:(s,a,b)=>`<b>${s}</b> — Với tốc độ này sẽ thiếu ${a} ~ ${b} cái đến ngày giao.`,
+  a_maybe:(s,b)=>`<b>${s}</b> — Có thể kịp, cũng có thể thiếu tối đa ${b} cái.`,
+  a_ord:(s,c,p,pc)=>`<b>${s}</b> lũy kế ${c} nhiều hơn công đoạn trước «${p}» (${pc}). Không thể làm khi chưa có công đoạn trước — có dòng bị thiếu hoặc nhập sai.`,
+  a_over:(s,c,q)=>`<b>${s}</b> lũy kế ${c} vượt số lượng đơn ${q}. Cần kiểm tra làm dư hay nhập sai.`,
+  a_z:(l,s,v,up,m)=>`<b>Chuyền ${l} · ${s}</b> — Ngày cuối ${v} cái ${up?"quá nhiều":"quá ít"} so với bình thường (~${m}). Hãy kiểm tra nhập sai hay có sự cố.`,
+  a_lag:(a,ac,b,bc,d)=>`Bộ phận chậm nhất: <b>${a}</b> (lũy kế ${ac}) — đang giữ chân khâu ráp. Bộ phận nhanh nhất ${b} (${bc}): ${d} cái đang chờ ráp.`,
+  a_cap:(l,h,c,n)=>`<b>Chuyền ${l}</b> — ${h} người làm được khoảng ${c}/ngày, nhưng cần ${n}/ngày để kịp giao. Không thêm người sẽ bị chậm.`,
+  a_capw:(l,h,c,n)=>`<b>Chuyền ${l}</b> — ${h} người làm được khoảng ${c}/ngày, sát với mức cần ${n}/ngày.`,
+  s_h:"Tiến độ theo bộ phận · công đoạn", s_line:(c,q,m,s)=>`Lũy kế ${c} / ${q} · TB/ngày ${m}${s?" ±"+s:""}`, s_pj:(a,b)=>`Dự báo đến ngày giao ${a} ~ ${b}`, s_fin:(d,k)=>`Với tốc độ này xong ngày ${d} (giao ${k})`, s_few:"Dưới 3 ngày số liệu nên chưa dự báo.",
+  lg:["Đã làm đến nay","Khoảng dự báo đến ngày giao (95%)","Số lượng đơn"],
+  l_h:"Theo chuyền", lth:["Chuyền","Người","Việc phụ trách — ngày cuối / TB ngày"],
+  o_h:"Công đoạn · Nhân lực — bảng công đoạn và năng lực ngày", o_staff:"Số người", o_sam:(m)=>`Tổng thời gian một cái ${m} phút`, o_cap:(a,b)=>`Năng lực ngày khoảng ${a} ~ ${b}`, o_need:n=>`Để kịp giao cần ${n}/ngày`,
+  oth:["Công đoạn","Thời gian (giây)"], o_note:"Thời gian công đoạn là số giả định. Khi dùng thật sẽ lấy từ bảng phân tích công đoạn và cập nhật bằng thời gian đo tại xưởng.",
+  foot:"Giả định: làm thứ 2 ~ thứ 7 · 9 giờ/ngày · hiệu suất 70% · sai số thời gian ±10% · khoảng 95% · vàng = ngoài 2 độ lệch chuẩn, đỏ = ngoài 3. Mọi tên và số đều là giả định. Tiếng Việt chưa được người bản xứ kiểm tra."
+ }
+};
+
+/* ── 날짜 ── */
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d) };
+const isWd = d => d.getDay() !== 0;
+const addD = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x };
+function wdsBack(from, n){ const out=[]; let d=addD(from,-1); while(out.length<n){ if(isWd(d)) out.unshift(ymd(d)); d=addD(d,-1);} return out }
+function nthWd(from, n){ let d=new Date(from), c=0; while(true){ if(isWd(d) && ++c===n) return ymd(d); d=addD(d,1);} }
+function wdsBetween(aExcl, bIncl){ let c=0, d=addD(parse(aExcl),1); const b=parse(bIncl); while(d<=b){ if(isWd(d)) c++; d=addD(d,1);} return c }
+
+/* ── 저장(이 기기만) ── */
+const KEY = `demo_${P.id}_v1`;
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+function fresh(){
+  const today = new Date(); const past = wdsBack(today, 7); const r = rng(P.seedNo); const g = () => { let u=0; for(let i=0;i<6;i++) u+=r(); return u-3 };
+  const E = [];
+  for (const st of P.stages){ const [m,s,k] = P.seed[st.id]; const ln = P.lines.find(l => l.stages.includes(st.id));
+    past.forEach((d,i) => { if (i < k) return; E.push({id:`s${st.id}${i}`, date:d, line:ln.id, stage:st.id, qty:Math.max(0,Math.round(i===past.length-1 ? m + s*0.3*g() : m + s*g())), who:ln.who, at:d+"T18:00"}) }) }
+  return { v:1, made:ymd(today), due:nthWd(today, P.dueWd), entries:E, staff:Object.fromEntries(P.lines.map(l=>[l.id,l.n])), who:"", lang:(navigator.language||"").startsWith("vi")?"vi":"ko" };
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e){}
+if (!S || S.v !== 1) S = fresh();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch(e){} };
+save();
+
+/* ── 셈 ── */
+const L = () => T[S.lang], nm = o => o[S.lang] || o.ko;
+const stageOf = id => P.stages.find(s => s.id === id), lineOf = id => P.lines.find(l => l.id === id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f0 = n => Math.round(n).toLocaleString();
+function stat(vals){ const n=vals.length; if(!n) return {n:0,m:0,s:0}; const m=vals.reduce((a,b)=>a+b,0)/n; const s=n>1?Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):0; return {n,m,s} }
+function daily(filter){ const by={}; for(const e of S.entries) if(filter(e)) by[e.date]=(by[e.date]||0)+e.qty; return Object.keys(by).sort().map(d=>[d,by[d]]) }
+function lastDate(sid){ let m=""; for(const e of S.entries) if((!sid||e.stage===sid) && e.date>m) m=e.date; return m }
+function fromDay(sid){ const yest=ymd(addD(new Date(),-1)), l=lastDate(sid); return l>yest?l:yest }
+function remain(sid){ return Math.max(0, wdsBetween(fromDay(sid), S.due)) }
+function calc(){
+  const Q = P.qty, out = {}; let R = 0;
+  for (const st of P.stages){ R = remain(st.id);
+    const ser = daily(e => e.stage===st.id), cum = ser.reduce((a,x)=>a+x[1],0), sv = stat(ser.map(x=>x[1]));
+    let lo=null, hi=null, v="few";
+    if (cum >= Q) v="done";
+    else if (sv.n >= 3){ const mid = cum + sv.m*R, half = 1.96*Math.max(sv.s, sv.m*0.03)*Math.sqrt(R + R*R/sv.n);
+      lo = Math.max(cum, mid-half); hi = mid+half; v = hi < Q ? "bad" : lo < Q ? "warn" : "ok" }
+    out[st.id] = {st, R, cum, ...sv, lo, hi, v, need: R ? Math.max(0,(Q-cum)/R) : Q-cum};
+  }
+  return {R, C:out};
+}
+function finDay(c){ if(!(c.m>0)) return null; return nthWd(addD(parse(fromDay(c.st.id)),1), Math.ceil((P.qty-c.cum)/c.m)) }
+function capOf(line){ const sam = line.stages.reduce((a,id)=>a+stageOf(id).ops.reduce((b,o)=>b+o[2],0),0); const sec = (S.staff[line.id]||0)*9*3600*0.70; const c = sam ? sec/sam : 0; return {sam, c, lo:c/1.1, hi:c/0.9} }
+
+/* ── 경고 ── */
+function alerts(K){
+  const L0=L(), A=[], C=K.C, parts=P.stages.filter(s=>s.kind==="part");
+  for (const st of P.stages){ const c=C[st.id];
+    if (c.v==="bad") A.push(["bad", L0.a_short(nm(st), f0(P.qty-c.hi), f0(P.qty-c.lo))]);
+    else if (c.v==="warn") A.push(["warn", L0.a_maybe(nm(st), f0(P.qty-c.lo))]);
+    if (c.cum > P.qty) A.push(["warn", L0.a_over(nm(st), f0(c.cum), f0(P.qty))]);
+  }
+  for (const st of P.stages){ if (st.kind==="part") continue;
+    const prev = st.kind==="assy" ? parts : P.stages.filter(s=>s.kind==="assy");
+    let mn=null; for(const p of prev) if(!mn || C[p.id].cum < C[mn.id].cum) mn=p;
+    if (mn && C[st.id].cum > C[mn.id].cum) A.push(["bad", L0.a_ord(nm(st), f0(C[st.id].cum), nm(mn), f0(C[mn.id].cum))]);
+  }
+  for (const ln of P.lines) for (const id of ln.stages){
+    const ser = daily(e=>e.line===ln.id && e.stage===id); if (ser.length < 5) continue;
+    const v = ser[ser.length-1][1], sv = stat(ser.slice(0,-1).map(x=>x[1])), s = Math.max(sv.s, sv.m*0.05, 1), z = (v-sv.m)/s;
+    if (Math.abs(z) > 2) A.push([Math.abs(z)>3?"bad":"warn", L0.a_z(ln.id, nm(stageOf(id)), f0(v), z>0, f0(sv.m))]);
+  }
+  if (parts.length > 1){ const srt=[...parts].sort((a,b)=>C[a.id].cum-C[b.id].cum), a=srt[0], b=srt[srt.length-1], d=C[b.id].cum-C[a.id].cum;
+    if (d > Math.max(C[a.id].m,1)) A.push(["warn", L0.a_lag(nm(a), f0(C[a.id].cum), nm(b), f0(C[b.id].cum), f0(d))]) }
+  for (const ln of P.lines){ const cp=capOf(ln); if(!K.R) continue;
+    const load = ln.stages.reduce((a,id)=>a + C[id].need*stageOf(id).ops.reduce((b,o)=>b+o[2],0),0) / Math.max(cp.sam,1);
+    if (load > cp.hi) A.push(["bad", L0.a_cap(ln.id, S.staff[ln.id], f0(cp.c), f0(load))]);
+    else if (load > cp.lo) A.push(["warn", L0.a_capw(ln.id, S.staff[ln.id], f0(cp.c), f0(load))]);
+  }
+  return A.sort((x,y)=>(x[0]==="bad"?0:1)-(y[0]==="bad"?0:1));
+}
+
+/* ── 화면 ── */
+const $ = id => document.getElementById(id);
+let tab = "intro", pickLine = null, pickStage = null, flashId = null, note = "";
+function nav(){ const t=L().tabs, ids=["intro","write","board","ops"];
+  $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${t[i]}</button>`).join("");
+  ids.forEach(id => $("p_"+id).classList.toggle("hide", tab!==id)) }
+function go(t){ tab=t; draw(); scrollTo(0,0) }
+
+function drawIntro(){ const L0=L();
+  $("p_intro").innerHTML = `<div class="card"><h2>${L0.i_h}</h2><div class="ba">
+    <div><h3>${L0.i_before}</h3><ul class="steps">${L0.i_b.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div><h3>${L0.i_after}</h3><ul class="steps">${L0.i_a.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>
+    <div class="card"><h2>${L0.i_try}</h2><ol class="steps">${L0.i_steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+    <p class="small">${L0.i_note}</p><button class="big" data-go="write">${L0.i_go}</button>
+    <p style="text-align:right;margin:10px 0 0"><button class="btn" id="b_reset">${L0.reset}</button></p></div>`;
+}
+
+function drawWrite(){ const L0=L(), u=nm(P.unit);
+  if (!pickLine) pickLine = P.lines[0].id;
+  const ln = lineOf(pickLine); if (!ln.stages.includes(pickStage)) pickStage = ln.stages.length===1 ? ln.stages[0] : null;
+  const rows = [...S.entries].sort((a,b)=> (b.at||"").localeCompare(a.at||"")).slice(0,30);
+  $("p_write").innerHTML = `<div class="card"><h2>${L0.w_h}</h2>
+    <label for="who">${L0.who}</label><input id="who" placeholder="${L0.who_ph}" value="${esc(S.who)}" maxlength="20">
+    <div class="row"><div><label for="date">${L0.date}</label><input type="date" id="date" value="${ymd(new Date())}"></div>
+    <div><label>${L0.line}</label><div class="pick" id="lines">${P.lines.map(l=>`<button data-l="${l.id}" class="${l.id===pickLine?"on":""}">${l.id}</button>`).join("")}</div></div></div>
+    <label>${L0.stage}</label><div class="pick" id="stages">${ln.stages.map(id=>`<button data-s="${id}" class="${id===pickStage?"on":""}">${esc(nm(stageOf(id)))}</button>`).join("")}</div>
+    <label for="qty">${L0.qty(u)}</label><input id="qty" type="number" inputmode="numeric" min="0" max="9999" step="1" autocomplete="off">
+    <p class="msg ${note==="ok"?"ok":"bad"}" id="m_form">${note==="ok"?L0.saved+` <button class="btn" data-go="board">${L0.toBoard}</button>`:note}</p>
+    <button class="big" id="b_add">${L0.add}</button></div>
+    <div class="card"><h2>${L0.recent}</h2><div class="scroll"><table>${rows.length?`<tr>${L0.th.map((h,i)=>`<th class="${i===3?"n":""}">${h}</th>`).join("")}</tr>`+rows.map(e=>`<tr class="${e.id===flashId?"flash":""}"><td>${e.date.slice(5)}</td><td>${e.line}</td><td>${esc(nm(stageOf(e.stage)))}</td><td class="n">${f0(e.qty)}</td><td>${esc(e.who)}</td><td><button class="btn" data-del="${e.id}">${L0.del}</button></td></tr>`).join(""):`<tr><td class="small">${L0.none}</td></tr>`}</table></div></div>`;
+}
+
+function drawBoard(){ const L0=L(), u=nm(P.unit), K=calc(), C=K.C, last=P.stages[P.stages.length-1], fin=C[last.id], A=alerts(K);
+  const mx = Math.max(P.qty, ...Object.values(C).map(c=>c.cum)) * 1.05, clip = v => Math.min(v, mx), pct = v => (100*v/mx).toFixed(2)+"%";
+  const recent = flashId && S.entries.find(e=>e.id===flashId);
+  $("p_board").innerHTML = `<div class="card"><h2>${L0.b_h}</h2><div class="small">${L0.b_done} · ${esc(nm(last))}</div>
+    <div class="head" style="margin-top:8px"><span class="verdict v-${fin.v==="done"?"ok":fin.v==="few"?"none":fin.v}">${L0.v[fin.v]}</span>
+    <span class="small">${L0.k_due} ${S.due} · ${L0.k_left} ${fin.R}</span></div>
+    <div class="kpis"><div class="kpi"><b>${f0(fin.cum)}</b><span>${L0.k_cum(u)}</span></div>
+    <div class="kpi"><b>${f0(fin.need)}</b><span>${L0.k_need(u)}</span></div>
+    <div class="kpi"><b>${f0(fin.m)}${fin.s?` <small>±${f0(fin.s)}</small>`:""}</b><span>${L0.k_mean(u)}</span></div>
+    <div class="kpi"><b>${fin.lo!=null?`${f0(fin.lo)} ~ ${f0(fin.hi)}`:"—"}</b><span>${L0.k_pj(u)}</span></div></div></div>
+    <div class="card"><h2>${L0.a_h}</h2>${A.length?A.map(a=>`<div class="al"><span class="dot d-${a[0]}"></span><div>${a[1]}</div></div>`).join(""):`<div class="al"><span class="dot d-ok"></span><div>${L0.a_none}</div></div>`}</div>
+    <div class="card"><h2>${L0.s_h}</h2>${P.stages.map(st=>{const c=C[st.id];
+      return `<div class="st ${recent&&recent.stage===st.id?"flash":""}"><div class="top"><span><span class="dot d-${c.v==="done"?"ok":c.v==="few"?"":c.v}" style="display:inline-block;margin:0 6px 0 0;vertical-align:-1px"></span><b>${esc(nm(st))}</b>${st.tag?`<span class="tag">${esc(nm(st.tag))}</span>`:""}</span><span>${L0.v[c.v]}</span></div>
+      <div class="track">${c.lo!=null?`<div class="pj" style="left:${pct(clip(c.lo))};width:${pct(clip(c.hi)-clip(c.lo))}"></div>`:""}<div class="done" style="width:${pct(c.cum)}"></div><div class="goal" style="left:${pct(P.qty)}"></div></div>
+      <div class="small">${L0.s_line(f0(c.cum), f0(P.qty), f0(c.m), c.s?f0(c.s):"")} · ${c.v==="done"?"":c.v==="ok"?L0.s_fin(finDay(c).slice(5),S.due.slice(5)):c.lo!=null?L0.s_pj(f0(c.lo),f0(c.hi)):L0.s_few}</div></div>`}).join("")}
+    <div class="legend"><span><i style="background:var(--bar)"></i>${L0.lg[0]}</span><span><i style="background:var(--proj)"></i>${L0.lg[1]}</span><span><i style="background:var(--ink);width:3px"></i>${L0.lg[2]}</span></div></div>
+    <div class="card"><h2>${L0.l_h}</h2><div class="scroll"><table><tr>${L0.lth.map((h,i)=>`<th class="${i===1?"n":""}">${h}</th>`).join("")}</tr>${P.lines.map(ln=>{
+      const parts=ln.stages.map(id=>{const ser=daily(e=>e.line===ln.id&&e.stage===id), sv=stat(ser.map(x=>x[1])); return `${esc(nm(stageOf(id)))} ${ser.length?f0(ser[ser.length-1][1]):"—"} / ${f0(sv.m)}`});
+      return `<tr><td><b>${ln.id}</b></td><td class="n">${S.staff[ln.id]}</td><td>${parts.join(" · ")}</td></tr>`}).join("")}</table></div></div>`;
+}
+
+function drawOps(){ const L0=L(), K=calc();
+  $("p_ops").innerHTML = `<div class="card"><h2>${L0.o_h}</h2><p class="small">${L0.o_note}</p></div>` + P.lines.map(ln=>{ const cp=capOf(ln);
+    const load = K.R ? ln.stages.reduce((a,id)=>a + K.C[id].need*stageOf(id).ops.reduce((b,o)=>b+o[2],0),0)/Math.max(cp.sam,1) : 0;
+    const cls = load>cp.hi?"bad":load>cp.lo?"warn":"ok";
+    return `<div class="card"><div class="head" style="justify-content:space-between"><h2 style="margin:0">${ln.id} — ${ln.stages.map(id=>esc(nm(stageOf(id)))).join(" · ")}</h2>
+      <span class="staff">${L0.o_staff} <button class="btn" data-st="${ln.id}" data-d="-1">−</button><input type="number" min="0" max="99" value="${S.staff[ln.id]}" data-sn="${ln.id}"><button class="btn" data-st="${ln.id}" data-d="1">+</button></span></div>
+      <p class="small" style="margin:8px 0"><span class="dot d-${cls}" style="display:inline-block;margin:0 6px 0 0;vertical-align:-1px"></span>${L0.o_sam((cp.sam/60).toFixed(1))} · ${L0.o_cap(f0(cp.lo), f0(cp.hi))} · ${L0.o_need(f0(load))}</p>
+      ${ln.stages.map(id=>{const st=stageOf(id); return `<div class="scroll"><table><tr><th>${esc(nm(st))}${st.tag?` <span class="tag">${esc(nm(st.tag))}</span>`:""}</th><th class="n">${L0.oth[1]}</th></tr>${st.ops.map(o=>`<tr><td>${esc(S.lang==="vi"?o[1]:o[0])}</td><td class="n">${o[2]}</td></tr>`).join("")}<tr><td><b>Σ</b></td><td class="n"><b>${st.ops.reduce((a,o)=>a+o[2],0)}</b></td></tr></table></div>`}).join("")}</div>` }).join("");
+}
+
+function draw(){ const L0=L(); document.documentElement.lang=S.lang;
+  $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
+  $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
+  $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":"";
+  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps();
+}
+
+/* ── 누르기 ── */
+$("b_ko").onclick = () => { S.lang="ko"; save(); draw() }; $("b_vi").onclick = () => { S.lang="vi"; save(); draw() };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.t) return go(b.dataset.t);
+  if (b.dataset.go) { note=""; return go(b.dataset.go) }
+  if (b.id==="b_reset") { if (confirm(L().q_reset)) { const lang=S.lang; S=fresh(); S.lang=lang; save(); note=""; flashId=null; draw() } return }
+  if (b.dataset.l) { pickLine=b.dataset.l; pickStage=null; note=""; return drawWrite() }
+  if (b.dataset.s) { pickStage=b.dataset.s; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
+  if (b.dataset.del) { S.entries=S.entries.filter(x=>x.id!==b.dataset.del); save(); note=""; return draw() }
+  if (b.dataset.st) { const id=b.dataset.st; S.staff[id]=Math.max(0,Math.min(99,(S.staff[id]||0)+Number(b.dataset.d))); save(); return draw() }
+  if (b.id==="b_add") { const L0=L(), raw=$("qty").value.trim(), q=Number(raw), d=$("date").value, who=$("who").value.trim();
+    if (!who) { note=L0.needWho; return drawWrite() }
+    if (!pickStage) { note=L0.needStage; return drawWrite() }
+    if (raw==="" || !Number.isInteger(q) || q<0 || q>9999 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) { note=L0.needQty; drawWrite(); return }
+    S.who=who; const id="u"+Date.now().toString(36); S.entries.push({id, date:d, line:pickLine, stage:pickStage, qty:q, who, at:new Date().toISOString()});
+    save(); flashId=id; note="ok"; draw(); }
+});
+document.addEventListener("change", e => { const i=e.target; if (i.dataset && i.dataset.sn) { S.staff[i.dataset.sn]=Math.max(0,Math.min(99,Math.round(Number(i.value)||0))); save(); draw() }
+  if (i.id==="who") { S.who=i.value.trim(); save() } });
+draw();
+</script>
+</body></html>
