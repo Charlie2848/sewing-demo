@@ -77,7 +77,7 @@ th{color:var(--sub);font-weight:600;font-size:11.5px;letter-spacing:.04em}td.n,t
 @media(max-width:560px){.hero h1,.hero .sub{text-shadow:0 0 3px rgba(9,24,40,.95),0 1px 10px rgba(9,24,40,.9)}.ba{grid-template-columns:1fr}header h1{font-size:26px}header .sub{font-size:14px}.hero{background-position:62% center}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px 12px}.kpi b{font-size:25px}.card h2{font-size:19px}.verdict{font-size:21px}nav{display:grid;grid-template-columns:1fr 1fr 1fr}nav button{font-size:12.5px;padding:9px 2px;letter-spacing:-.02em}}
 .staff{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}.staff input{width:64px;text-align:center;padding:7px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(20,24,31,.25);margin-right:6px;vertical-align:-1px}
-.mt{font-size:13px;color:#8a6c3f}.mini{width:110px;padding:7px 10px;text-align:right}
+.mt{font-size:13px;color:#8a6c3f}.bq{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0}.mini{width:110px;padding:7px 10px;text-align:right}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp>div{background:#faf8f5;border:1px solid #f0ece4;border-radius:12px;padding:12px 14px}.cmp>div.new{border-color:var(--gold);background:#fffdf8}.cmp h3{margin:0 0 6px;font-size:12px;color:var(--sub)}.cmp>div>b{font-family:var(--serif);font-size:19px;display:block;line-height:1.35}@media(max-width:560px){.cmp>div{padding:11px 10px}.cmp>div>b{font-size:15px}}
 .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#f3eee4;color:#8a6c3f;margin-left:6px;font-weight:600}
@@ -98,12 +98,13 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
   <section id="p_ops" class="hide"></section>
   <section id="p_bom" class="hide"></section>
   <section id="p_plan" class="hide"></section>
+  <section id="p_all" class="hide"></section>
 </main>
 <footer><div id="t_foot"></div><div class="copy">© 2026 Charlie Kim. All rights reserved.</div></footer>
 
 <script>
 /* ── 제품 자료(모두 지어낸 값) ── */
-const P = {"id": "sn", "seedNo": 2603, "order": "DEMO-S001", "qty": 1500, "dueWd": 15, "product": {"ko": "운동화(지어낸 제품)", "vi": "Giày thể thao (giả định)", "zh": "运动鞋（虚构产品）", "en": "Sneakers (made-up product)"}, "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "foot": {"ko": "모든 부위는 한 켤레(왼쪽 · 오른쪽)를 1로 셉니다.", "vi": "Mọi bộ phận: một đôi (trái · phải) tính là 1.", "zh": "所有部位都以一双（左 · 右）算 1。", "en": "Every part: one pair (left · right) counts as 1."}, "lines": [{"id": "A", "n": 3, "stages": ["vamp", "quarter"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["tongue", "lining"], "who": "가상 반장 B"}, {"id": "C", "n": 5, "stages": ["sole", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "vamp", "ko": "앞코(앞갑피)", "vi": "Mũi giày", "kind": "part", "ops": [["앞코 덧댐 박기", "May ốp mũi", 150, "缝鞋头贴片", "Sew toe overlay"], ["가장자리 누름 박기", "May mí mép", 90, "边缘压线", "Edge topstitch"]], "zh": "鞋头（前帮）", "en": "Vamp (toe)"}, {"id": "quarter", "ko": "옆갑피", "vi": "Thân hông", "kind": "part", "ops": [["옆 장식 박기", "May trang trí hông", 210, "缝侧面装饰", "Sew side overlay"], ["끈 구멍 덧댐 박기", "May ốp lỗ dây", 150, "缝鞋眼贴片", "Sew eyestay"], ["끈 구멍 뚫기", "Đục lỗ dây", 60, "冲鞋眼", "Punch eyelets"], ["뒤축 잇기", "Ráp gót", 120, "合后跟", "Close back seam"]], "zh": "侧帮", "en": "Quarter"}, {"id": "tongue", "ko": "혀(설포)", "vi": "Lưỡi gà", "kind": "part", "ops": [["스펀지 넣고 박기", "Lót mút và may", 90, "夹海绵缝合", "Insert foam and sew"], ["뒤집어 누름 박기", "Lộn và mí", 60, "翻面压线", "Turn and topstitch"]], "zh": "鞋舌", "en": "Tongue"}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 120, "拼里布", "Join lining"], ["발목 스펀지 달기", "Gắn mút cổ giày", 90, "上鞋口海绵", "Attach collar foam"]], "zh": "里布", "en": "Lining"}, {"id": "sole", "ko": "밑창 준비", "vi": "Chuẩn bị đế", "kind": "part", "ops": [["붙일 면 갈기", "Mài mặt dán", 90, "打磨粘合面", "Buff bonding surface"], ["닦고 밑칠", "Lau và quét lót", 90, "清洁并刷处理剂", "Clean and prime"]], "zh": "鞋底准备", "en": "Sole preparation"}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["갑피 합치기", "Ráp mũ giày", 360, "合鞋面", "Close upper"], ["골 씌우기", "Vào phom", 240, "套楦", "Lasting"], ["접착제 바르기", "Quét keo", 150, "刷胶", "Apply cement"], ["밑창 붙이고 누르기", "Dán và ép đế", 210, "贴底压合", "Attach and press sole"], ["골 빼기 · 끈 끼우기", "Tháo phom · xỏ dây", 150, "脱楦 · 穿鞋带", "Delast · lace"]], "zh": "最后组装", "en": "Final assembly"}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 · 접착 자국 닦기", "Cắt chỉ · lau keo", 90, "剪线头 · 擦胶痕", "Trim threads · clean cement marks"], ["검사", "Kiểm hàng", 90, "检验", "Inspection"], ["상자 포장", "Đóng hộp", 75, "装盒", "Box packing"]], "zh": "检验 · 包装", "en": "Inspection · packing"}], "seed": {"vamp": [104, 6, 0], "quarter": [82, 5, 0], "tongue": [108, 6, 0], "lining": [106, 5, 0], "sole": [110, 6, 0], "assy": [76, 4, 1], "pack": [74, 4, 2]}, "colors": [{"id": "wh", "ko": "흰색", "vi": "Trắng", "hex": "#f5f3ee", "qty": 600, "zh": "白色", "en": "White"}, {"id": "bk", "ko": "검정", "vi": "Đen", "hex": "#1c1e22", "qty": 500, "zh": "黑色", "en": "Black"}, {"id": "gy", "ko": "회색", "vi": "Xám", "hex": "#8d9096", "qty": 400, "zh": "灰色", "en": "Gray"}], "mats": [{"id": "canvas", "ko": "갑피 원단", "vi": "Vải mũ giày", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["vamp", 0, 0.08], ["quarter", 0, 0.14], ["tongue", 0, 0.04]], "rec": 0.85, "zh": "鞋面布", "en": "Upper fabric"}, {"id": "foam", "ko": "스펀지", "vi": "Mút xốp", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["tongue", 0, 0.03], ["lining", 1, 0.04]], "rec": 1, "zh": "海绵", "en": "Foam"}, {"id": "lin", "ko": "안감", "vi": "Vải lót", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["lining", 0, 0.15]], "rec": 1, "zh": "里布", "en": "Lining"}, {"id": "sole", "ko": "밑창", "vi": "Đế giày", "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "use": [["sole", 0, 1]], "rec": 0.66, "zh": "鞋底", "en": "Outsole"}, {"id": "glue", "ko": "접착제", "vi": "Keo dán", "unit": {"ko": "kg", "vi": "kg", "zh": "kg", "en": "kg"}, "use": [["assy", 2, 0.04]], "rec": 1, "zh": "胶水", "en": "Cement"}, {"id": "lace", "ko": "신발끈", "vi": "Dây giày", "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "use": [["assy", 4, 1]], "rec": 1, "zh": "鞋带", "en": "Laces"}, {"id": "box", "ko": "신발 상자", "vi": "Hộp giày", "unit": {"ko": "개", "vi": "cái", "zh": "个", "en": "pcs"}, "use": [["pack", 2, 1]], "rec": 0.6, "zh": "鞋盒", "en": "Shoe box"}], "loss": 0.03};
+const P = {"id": "sn", "seedNo": 2603, "order": "DEMO-S001", "qty": 1500, "dueWd": 15, "product": {"ko": "운동화(지어낸 제품)", "vi": "Giày thể thao (giả định)", "zh": "运动鞋（虚构产品）", "en": "Sneakers (made-up product)"}, "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "foot": {"ko": "모든 부위는 한 켤레(왼쪽 · 오른쪽)를 1로 셉니다.", "vi": "Mọi bộ phận: một đôi (trái · phải) tính là 1.", "zh": "所有部位都以一双（左 · 右）算 1。", "en": "Every part: one pair (left · right) counts as 1."}, "lines": [{"id": "A", "n": 3, "stages": ["vamp", "quarter"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["tongue", "lining"], "who": "가상 반장 B"}, {"id": "C", "n": 5, "stages": ["sole", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "vamp", "ko": "앞코(앞갑피)", "vi": "Mũi giày", "kind": "part", "ops": [["앞코 덧댐 박기", "May ốp mũi", 150, "缝鞋头贴片", "Sew toe overlay"], ["가장자리 누름 박기", "May mí mép", 90, "边缘压线", "Edge topstitch"]], "zh": "鞋头（前帮）", "en": "Vamp (toe)"}, {"id": "quarter", "ko": "옆갑피", "vi": "Thân hông", "kind": "part", "ops": [["옆 장식 박기", "May trang trí hông", 210, "缝侧面装饰", "Sew side overlay"], ["끈 구멍 덧댐 박기", "May ốp lỗ dây", 150, "缝鞋眼贴片", "Sew eyestay"], ["끈 구멍 뚫기", "Đục lỗ dây", 60, "冲鞋眼", "Punch eyelets"], ["뒤축 잇기", "Ráp gót", 120, "合后跟", "Close back seam"]], "zh": "侧帮", "en": "Quarter"}, {"id": "tongue", "ko": "혀(설포)", "vi": "Lưỡi gà", "kind": "part", "ops": [["스펀지 넣고 박기", "Lót mút và may", 90, "夹海绵缝合", "Insert foam and sew"], ["뒤집어 누름 박기", "Lộn và mí", 60, "翻面压线", "Turn and topstitch"]], "zh": "鞋舌", "en": "Tongue"}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 120, "拼里布", "Join lining"], ["발목 스펀지 달기", "Gắn mút cổ giày", 90, "上鞋口海绵", "Attach collar foam"]], "zh": "里布", "en": "Lining"}, {"id": "sole", "ko": "밑창 준비", "vi": "Chuẩn bị đế", "kind": "part", "ops": [["붙일 면 갈기", "Mài mặt dán", 90, "打磨粘合面", "Buff bonding surface"], ["닦고 밑칠", "Lau và quét lót", 90, "清洁并刷处理剂", "Clean and prime"]], "zh": "鞋底准备", "en": "Sole preparation"}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["갑피 합치기", "Ráp mũ giày", 360, "合鞋面", "Close upper"], ["골 씌우기", "Vào phom", 240, "套楦", "Lasting"], ["접착제 바르기", "Quét keo", 150, "刷胶", "Apply cement"], ["밑창 붙이고 누르기", "Dán và ép đế", 210, "贴底压合", "Attach and press sole"], ["골 빼기 · 끈 끼우기", "Tháo phom · xỏ dây", 150, "脱楦 · 穿鞋带", "Delast · lace"]], "zh": "最后组装", "en": "Final assembly"}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 · 접착 자국 닦기", "Cắt chỉ · lau keo", 90, "剪线头 · 擦胶痕", "Trim threads · clean cement marks"], ["검사", "Kiểm hàng", 90, "检验", "Inspection"], ["상자 포장", "Đóng hộp", 75, "装盒", "Box packing"]], "zh": "检验 · 包装", "en": "Inspection · packing"}], "seed": {"vamp": [104, 6, 0], "quarter": [82, 5, 0], "tongue": [108, 6, 0], "lining": [106, 5, 0], "sole": [110, 6, 0], "assy": [76, 4, 1], "pack": [74, 4, 2]}, "colors": [{"id": "wh", "ko": "흰색", "vi": "Trắng", "hex": "#f5f3ee", "qty": 600, "zh": "白色", "en": "White"}, {"id": "bk", "ko": "검정", "vi": "Đen", "hex": "#1c1e22", "qty": 500, "zh": "黑色", "en": "Black"}, {"id": "gy", "ko": "회색", "vi": "Xám", "hex": "#8d9096", "qty": 400, "zh": "灰色", "en": "Gray"}], "mats": [{"id": "canvas", "ko": "갑피 원단", "vi": "Vải mũ giày", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["vamp", 0, 0.08], ["quarter", 0, 0.14], ["tongue", 0, 0.04]], "rec": 0.85, "zh": "鞋面布", "en": "Upper fabric"}, {"id": "foam", "ko": "스펀지", "vi": "Mút xốp", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["tongue", 0, 0.03], ["lining", 1, 0.04]], "rec": 1, "zh": "海绵", "en": "Foam"}, {"id": "lin", "ko": "안감", "vi": "Vải lót", "unit": {"ko": "yd", "vi": "yd", "zh": "码", "en": "yd"}, "use": [["lining", 0, 0.15]], "rec": 1, "zh": "里布", "en": "Lining"}, {"id": "sole", "ko": "밑창", "vi": "Đế giày", "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "use": [["sole", 0, 1]], "rec": 0.66, "zh": "鞋底", "en": "Outsole"}, {"id": "glue", "ko": "접착제", "vi": "Keo dán", "unit": {"ko": "kg", "vi": "kg", "zh": "kg", "en": "kg"}, "use": [["assy", 2, 0.04]], "rec": 1, "zh": "胶水", "en": "Cement"}, {"id": "lace", "ko": "신발끈", "vi": "Dây giày", "unit": {"ko": "켤레", "vi": "đôi", "zh": "双", "en": "pairs"}, "use": [["assy", 4, 1]], "rec": 1, "zh": "鞋带", "en": "Laces"}, {"id": "box", "ko": "신발 상자", "vi": "Hộp giày", "unit": {"ko": "개", "vi": "cái", "zh": "个", "en": "pcs"}, "use": [["pack", 2, 1]], "rec": 0.6, "zh": "鞋盒", "en": "Shoe box"}], "loss": 0.03, "tpl": "stitchon_bom_shoes.xlsx"};
 
 /* ── 글(한국어 · 베트남어) ── */
 const U = () => nm(P.unit);
@@ -112,7 +113,7 @@ const T = {
  ko:{
   demo:"데모 — 화면을 보이려고 지어낸 자료입니다. 실제 회사 · 제품 · 생산 숫자가 아닙니다.",
   title:"스티치온 체험판", sub:(p,o,q,u)=>`${p} · 오더 ${o} · ${q.toLocaleString()}${u}`,
-  tabs:["① 안내","② 실적 적기","③ 현황판","④ 공정 · 인원","⑤ 자재(BOM)","⑥ 계획 계산"],
+  tabs:["① 안내","② 실적 적기","③ 현황판","④ 공정 · 인원","⑤ 자재(BOM)","⑥ 계획 계산","⑦ 전체 오더"],
   i_h:"문서 · 엑셀로 하던 생산 관리를 화면으로",
   i_before:"지금까지", i_after:"이 화면에서",
   i_b:["반장이 종이에 하루 실적을 적는다","사무실이 저녁에 엑셀로 옮긴다","다음 날 아침 회의에서야 늦은 곳을 안다","납기가 위험한지는 경험과 감으로 판단"],
@@ -122,8 +123,9 @@ const T = {
            `「③ 현황판」으로 가면 방금 적은 숫자가 바로 반영돼 있습니다.`,
            `일부러 아주 큰 숫자(예: 900)나 아주 작은 숫자(예: 5)를 적어 보세요. 빨간 경고가 먼저 뜹니다.`,
            `「④ 공정 · 인원」에서 라인 인원을 줄여 보세요. 인원 경고가 생깁니다.`,
-           `「⑤ 자재(BOM)」에서 「받은 양」을 고쳐 보세요. 며칠 뒤 자재가 떨어지는지 바로 바뀝니다.`,
-           `「⑥ 계획 계산」에서 납기를 당기거나 수량을 늘려 보세요. 몇 명이 더 필요한지 나옵니다.`],
+           `「⑤ 자재(BOM)」에서 공정에 자재를 붙여 BOM을 만들어 보고, 「받은 양」을 고쳐 보세요. 며칠 뒤 자재가 떨어지는지 바로 바뀝니다.`,
+           `「⑥ 계획 계산」에서 납기를 당기거나 수량을 늘려 보세요. 몇 명이 더 필요한지 나옵니다.`,
+           `「⑦ 전체 오더」에서 여러 오더 가운데 어느 것이 납기 위험한지 한눈에 봅니다.`],
   i_note:"적은 값은 이 기기(브라우저)에만 남습니다. 서버 · 로그인 없이 돌아가는 체험판입니다. 실제로 쓸 때는 여러 사람이 적은 값이 한 현황판에 모입니다.",
   i_go:"실적 적기로 →", reset:"처음 값으로 되돌리기", q_reset:"적은 값을 모두 지우고 처음의 지어낸 값으로 되돌릴까요?",
   w_h:"실적 적기 — 반장 폰 화면", who:"적는 사람 이름", who_ph:"예: 반장 이름", date:"날짜", line:"라인", stage:"부위 · 단계(하나 고르기)", qty:u=>`만든 수(${u})`,
@@ -135,13 +137,14 @@ const T = {
   a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> 누적이 ${n}${U()}로 이 색상의 수량(${q}${U()})보다 많습니다.`,
   a_mat:(m,d)=>`<b>자재 ${m}</b> — 지금 속도면 약 ${d}일 뒤 떨어집니다. 입고를 확인하세요.`,
   a_matx:m=>`<b>자재 ${m}</b> — 받은 양보다 더 쓴 것으로 나옵니다. 받은 양이나 실적이 잘못 적혔을 수 있습니다.`,
-  m_h:"자재(BOM) — 공정마다 드는 것", m_pick:"부위 · 단계를 고르면 공정마다 드는 자재가 나옵니다.", m_th:["공정",()=>`드는 자재(한 ${U()}에)`], m_none:"—",
+  m_h:"자재(BOM) — 공정마다 드는 것", m_pick:"부위 · 단계를 고르면 공정마다 드는 자재가 나옵니다. 여기서 바로 고치고 붙일 수 있습니다.", m_th:["공정",()=>`드는 자재(한 ${U()}에)`], m_none:"—", bm_real:"<b>실제 서비스에서는</b> 엑셀 BOM, 봉제 지시서, 작업지시서 사진을 받아 BOM을 만들어 드립니다(AI가 초안을 만들고 사람이 확인). 체험판에서는 직접 붙이기와 아래의 양식 엑셀 올리기만 됩니다.", bx_h:"엑셀로 BOM 만들기", bx_tip:"양식을 받아 자재와 공정-자재 탭을 고친 뒤 올리면, 화면이 읽어 BOM을 만듭니다. 파일은 이 기기 안에서만 읽고 어디로도 보내지 않습니다.", bx_get:"양식 엑셀 받기 ↓", bx_pick:"고친 양식 올리기 (.xlsx)", bx_read:(a,b)=>`읽었습니다: 자재 ${a}줄 · 공정-자재 ${b}줄.`, bx_skip:n=>`건너뛴 줄 ${n}개:`, bx_why:{op:(s,l)=>`공정 차례 ${s} — 체험판에 없는 공정입니다.`, mat:(s,l)=>`자재 줄 번호 ${l} — 자재 탭에 없습니다.`, qty:(s,l)=>`공정 ${s} · 자재 ${l} — 양이 0보다 큰 숫자가 아닙니다.`}, bx_ok:"이대로 BOM 만들기", bx_no:"취소", bx_done:"엑셀로 BOM을 만들었습니다. 아래 「남은 것」에 반영됐습니다.", bx_err:"파일을 읽지 못했습니다. 받은 양식(.xlsx)을 고쳐서 올려 주세요.", bx_nomat:"자재 탭을 찾지 못했습니다. 머리 칸의 이름을 바꾸지 않았는지 봐 주세요.", bx_nolink:"공정-자재 탭에 읽을 줄이 없습니다.", bm_tip:"숫자를 고치면 아래 「남은 것」이 바로 다시 셈됩니다. ×를 누르면 그 공정에서 뺍니다.", bm_add:"공정에 자재 붙이기 — BOM 만들기", bm_op:"공정", bm_mat:"자재", bm_new:"＋ 새 자재", bm_name:"새 자재 이름", bm_unit:"단위", bm_qty:()=>`한 ${U()}에 드는 양`, bm_btn:"붙이기", bm_need:"드는 양을 0보다 큰 숫자로 적어 주세요. 새 자재는 이름도 적어 주세요.", bm_ok:"붙였습니다. 아래 「남은 것」에 바로 반영됐습니다.", bm_edited:"처음 BOM에서 고친 상태입니다.", bm_reset:"처음 BOM으로 되돌리기",
   m_sh:"자재 — 남은 것과 더 받아야 할 것", m_note:l=>`쓴 양은 적힌 실적 × 한 ${U()}에 드는 양 × 로스 ${l}%로 셈한 값입니다. 「받은 양」을 고치면 바로 다시 셈합니다.`,
   m_v:{ok:"충분",warn:"더 받아야 함",bad:"곧 떨어짐",x:"숫자 확인"}, m_rec:"받은 양",
   m_line:(n,u,l,d)=>`전체 필요 ${n} · 쓴 양 ${u} · 남은 양 ${l}${d!=null?` · 약 ${d}일치`:""}`, m_more:n=>`더 받아야 할 양 ${n}`, m_where:"쓰는 곳", m_lg:["쓴 양","받아서 남은 양"],
   p_h:"계획 계산 — 바꾸면 어떻게 되나", p_note:"여기서 바꾼 값은 저장되지 않고 현황판에도 영향이 없습니다.", p_qty:u=>`오더 수량(${u})`, p_due:"납기일", p_hr:"하루 일하는 시간", p_now:"지금 계획", p_new:"바꾼 계획",
   p_fin:(a,b)=>a===b?`${a} 끝`:`${a} ~ ${b} 끝`, p_never:"끝나지 않음", p_lh:"라인마다", p_th:["라인","인원(명)","끝나는 날","판정","납기에 맞추려면"], p_act:v=>`실제 적힌 속도(현황판)로는: <b>${v}</b>`, p_enough:"지금 인원으로 됨", p_more:n=>`${n}명 더`, p_late:"날짜를 넘김", p_reset:"지금 값으로 되돌리기",
   p_basis:"인원과 공정 시간으로 셈한 값입니다(능률 70%, 오차 ±10%). 앞 단계를 기다리는 시간은 넣지 않았습니다. 실제로 적힌 속도로 본 예상은 「③ 현황판」에 있습니다.",
+  g_h:"전체 오더 — 관리자가 한눈에", g_note:"「지금 보는 오더」 하나만 적힌 실적으로 셈한 값이고, 나머지 오더는 화면을 보이려고 지어낸 값입니다. 위험한 오더가 위로 옵니다.", g_cnt:"진행 중인 오더", g_style:"스타일", g_buyer:"가상 바이어", g_now:"지금 보는 오더", g_dl:(d,r)=>`납기 ${d} · 남은 근무일 ${r}`, g_line:(c,q,p)=>`완성 ${c} / ${q} (${p}%)`, g_rate:(n,m)=>`하루 필요 ${n} · 실제 평균 ${m}`, g_short:(a,b)=>`이 속도면 납기에 ${a} ~ ${b}${U()} 부족합니다.`, g_maybe:b=>`납기에 맞을 수도, 최대 ${b}${U()} 부족할 수도 있습니다.`, g_ok:"이 속도면 납기 안에 끝납니다.", g_open:"현황판 보기 →",
   b_h:"현황판 — 관리자 화면", b_done:"완성 기준(마지막 단계)",
   v:{ok:"정상",warn:"주의",bad:"납기 위험",done:"다 만듦",few:"실적 부족"},
   k_cum:u=>`지금까지 완성(${u})`, k_need:u=>`하루 필요(${u})`, k_mean:u=>`실제 하루 평균(${u})`, k_pj:u=>`납기까지 예상(${u}, 95%)`, k_left:"남은 근무일", k_due:"납기일",
@@ -164,13 +167,13 @@ const T = {
  vi:{
   demo:"DEMO — Dữ liệu giả định để minh họa. Không phải công ty, sản phẩm hay số sản xuất thật.",
   title:"Stitchon — bản dùng thử", sub:(p,o,q,u)=>`${p} · Đơn ${o} · ${q.toLocaleString()} ${u}`,
-  tabs:["① Giới thiệu","② Nhập số","③ Tình hình","④ Công đoạn","⑤ Vật tư","⑥ Kế hoạch"],
+  tabs:["① Giới thiệu","② Nhập số","③ Tình hình","④ Công đoạn","⑤ Vật tư","⑥ Kế hoạch","⑦ Tất cả đơn"],
   i_h:"Đưa quản lý sản xuất từ giấy · Excel lên màn hình",
   i_before:"Trước đây", i_after:"Với màn hình này",
   i_b:["Tổ trưởng ghi sản lượng ngày vào giấy","Văn phòng nhập lại vào Excel buổi tối","Sáng hôm sau họp mới biết chỗ nào chậm","Đánh giá rủi ro giao hàng bằng kinh nghiệm"],
   i_a:["Tổ trưởng nhập một con số bằng điện thoại","Bảng tình hình thay đổi ngay lúc nhập","Màn hình tự báo bộ phận · chuyền chậm và số nhập sai","Dự báo số lượng đến ngày giao theo khoảng (95%)"],
   i_try:"Thử ngay (1 phút)",
-  i_steps:["Ở «② Nhập số», chọn một chuyền, một bộ phận và nhập một con số.","Sang «③ Tình hình»: con số vừa nhập đã được cập nhật.","Thử nhập số rất lớn (vd 900) hoặc rất nhỏ (vd 5). Cảnh báo đỏ sẽ hiện trước.","Ở «④ Công đoạn», giảm số người của một chuyền. Sẽ có cảnh báo về nhân lực.","Ở «⑤ Vật tư», sửa «đã nhận». Số ngày còn đủ vật tư sẽ đổi ngay.","Ở «⑥ Kế hoạch», rút ngắn ngày giao hoặc tăng số lượng. Sẽ thấy cần thêm mấy người."],
+  i_steps:["Ở «② Nhập số», chọn một chuyền, một bộ phận và nhập một con số.","Sang «③ Tình hình»: con số vừa nhập đã được cập nhật.","Thử nhập số rất lớn (vd 900) hoặc rất nhỏ (vd 5). Cảnh báo đỏ sẽ hiện trước.","Ở «④ Công đoạn», giảm số người của một chuyền. Sẽ có cảnh báo về nhân lực.","Ở «⑤ Vật tư», thử gắn vật tư vào công đoạn để lập BOM, rồi sửa «đã nhận». Số ngày còn đủ vật tư sẽ đổi ngay.","Ở «⑥ Kế hoạch», rút ngắn ngày giao hoặc tăng số lượng. Sẽ thấy cần thêm mấy người.","Ở «⑦ Tất cả đơn», xem một lượt đơn nào có nguy cơ trễ hạn."],
   i_note:"Số đã nhập chỉ lưu trên thiết bị (trình duyệt) này. Bản thử chạy không cần máy chủ hay đăng nhập. Khi dùng thật, số của nhiều người sẽ gom về một bảng.",
   i_go:"Đi nhập sản lượng →", reset:"Trở về số ban đầu", q_reset:"Xóa hết số đã nhập và trở về số giả định ban đầu?",
   w_h:"Nhập sản lượng — màn hình điện thoại tổ trưởng", who:"Tên người nhập", who_ph:"vd: tên tổ trưởng", date:"Ngày", line:"Chuyền", stage:"Bộ phận · công đoạn (chọn một)", qty:u=>`Số làm được (${u})`,
@@ -182,13 +185,14 @@ const T = {
   a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> lũy kế ${n} ${U()} vượt số lượng của màu này (${q} ${U()}).`,
   a_mat:(m,d)=>`<b>Vật tư ${m}</b> — với tốc độ này khoảng ${d} ngày nữa sẽ hết. Hãy kiểm tra hàng về.`,
   a_matx:m=>`<b>Vật tư ${m}</b> — số đã dùng nhiều hơn số đã nhận. Có thể nhập sai số nhận hoặc sản lượng.`,
-  m_h:"Vật tư (BOM) — theo từng công đoạn", m_pick:"Chọn bộ phận để xem vật tư dùng ở từng công đoạn.", m_th:["Công đoạn",()=>`Vật tư (cho một ${U()})`], m_none:"—",
+  m_h:"Vật tư (BOM) — theo từng công đoạn", m_pick:"Chọn bộ phận để xem vật tư dùng ở từng công đoạn.", m_th:["Công đoạn",()=>`Vật tư (cho một ${U()})`], m_none:"—", bm_real:"<b>Ở dịch vụ thật</b>, chúng tôi nhận BOM Excel, bảng hướng dẫn may, ảnh phiếu sản xuất và lập BOM cho xưởng (AI soạn bản nháp, người kiểm tra). Ở bản dùng thử chỉ có gắn trực tiếp và tải lên file Excel mẫu bên dưới.", bx_h:"Lập BOM bằng Excel", bx_tip:"Tải file mẫu, sửa tab vật tư và tab công đoạn-vật tư rồi tải lên; màn hình sẽ đọc và lập BOM. File chỉ được đọc trên máy này, không gửi đi đâu.", bx_get:"Tải file Excel mẫu ↓", bx_pick:"Tải lên file mẫu đã sửa (.xlsx)", bx_read:(a,b)=>`Đã đọc: ${a} dòng vật tư · ${b} dòng công đoạn-vật tư.`, bx_skip:n=>`Bỏ qua ${n} dòng:`, bx_why:{op:(s,l)=>`Công đoạn số ${s} — không có trong bản dùng thử.`, mat:(s,l)=>`Dòng vật tư ${l} — không có ở tab vật tư.`, qty:(s,l)=>`Công đoạn ${s} · vật tư ${l} — định mức không phải số lớn hơn 0.`}, bx_ok:"Lập BOM như thế này", bx_no:"Hủy", bx_done:"Đã lập BOM từ Excel. Phần «còn lại» bên dưới đã cập nhật.", bx_err:"Không đọc được file. Hãy sửa file mẫu (.xlsx) đã tải rồi tải lên.", bx_nomat:"Không tìm thấy tab vật tư. Hãy kiểm tra tên ô tiêu đề có bị đổi không.", bx_nolink:"Tab công đoạn-vật tư không có dòng nào đọc được.", bm_tip:"Sửa số thì phần «còn lại» bên dưới tính lại ngay. Bấm × để bỏ vật tư khỏi công đoạn.", bm_add:"Gắn vật tư vào công đoạn — lập BOM", bm_op:"Công đoạn", bm_mat:"Vật tư", bm_new:"＋ Vật tư mới", bm_name:"Tên vật tư mới", bm_unit:"Đơn vị", bm_qty:()=>`Định mức cho một ${U()}`, bm_btn:"Gắn", bm_need:"Hãy nhập định mức lớn hơn 0. Vật tư mới cần có tên.", bm_ok:"Đã gắn. Phần «còn lại» bên dưới đã cập nhật.", bm_edited:"BOM đã được sửa so với ban đầu.", bm_reset:"Trở về BOM ban đầu",
   m_sh:"Vật tư — còn lại và cần nhận thêm", m_note:l=>`Số đã dùng = sản lượng × định mức một ${U()} × hao hụt ${l}%. Sửa «đã nhận» thì tính lại ngay.`,
   m_v:{ok:"Đủ",warn:"Cần nhận thêm",bad:"Sắp hết",x:"Kiểm tra số"}, m_rec:"Đã nhận",
   m_line:(n,u,l,d)=>`Tổng cần ${n} · đã dùng ${u} · còn ${l}${d!=null?` · đủ khoảng ${d} ngày`:""}`, m_more:n=>`Cần nhận thêm ${n}`, m_where:"Dùng ở", m_lg:["Đã dùng","Đã nhận, còn lại"],
   p_h:"Tính thử kế hoạch — nếu thay đổi thì sao", p_note:"Số đổi ở đây không được lưu và không ảnh hưởng bảng tình hình.", p_qty:u=>`Số lượng đơn (${u})`, p_due:"Ngày giao", p_hr:"Số giờ làm mỗi ngày", p_now:"Kế hoạch hiện tại", p_new:"Kế hoạch mới",
   p_fin:(a,b)=>a===b?`Xong ${a}`:`Xong ${a} ~ ${b}`, p_never:"Không xong được", p_lh:"Theo chuyền", p_th:["Chuyền","Số người","Ngày xong","Đánh giá","Để kịp giao"], p_act:v=>`Theo tốc độ thực tế (③): <b>${v}</b>`, p_enough:"Đủ người", p_more:n=>`Thêm ${n} người`, p_late:"Đã quá ngày", p_reset:"Trở về số hiện tại",
   p_basis:"Tính theo số người và thời gian công đoạn (hiệu suất 70%, sai số ±10%). Chưa tính thời gian chờ công đoạn trước. Dự báo theo tốc độ thực tế ở «③ Tình hình».",
+  g_h:"Tất cả đơn hàng — quản lý xem một lượt", g_note:"Chỉ «đơn đang xem» được tính từ số đã nhập; các đơn còn lại là số giả định để minh họa. Đơn có nguy cơ nằm trên cùng.", g_cnt:"Đơn đang chạy", g_style:"Mã hàng", g_buyer:"Khách hàng mẫu", g_now:"Đơn đang xem", g_dl:(d,r)=>`Giao ${d} · còn ${r} ngày làm`, g_line:(c,q,p)=>`Thành phẩm ${c} / ${q} (${p}%)`, g_rate:(n,m)=>`Cần/ngày ${n} · thực tế TB ${m}`, g_short:(a,b)=>`Với tốc độ này sẽ thiếu ${a} ~ ${b} ${U()} đến ngày giao.`, g_maybe:b=>`Có thể kịp, cũng có thể thiếu tối đa ${b} ${U()}.`, g_ok:"Với tốc độ này sẽ xong trước ngày giao.", g_open:"Xem bảng tình hình →",
   b_h:"Bảng tình hình — màn hình quản lý", b_done:"Theo thành phẩm (công đoạn cuối)",
   v:{ok:"Bình thường",warn:"Cần chú ý",bad:"Nguy cơ trễ hạn",done:"Đã xong",few:"Chưa đủ số liệu"},
   k_cum:u=>`Thành phẩm đến nay (${u})`, k_need:u=>`Cần mỗi ngày (${u})`, k_mean:u=>`Thực tế TB/ngày (${u})`, k_pj:u=>`Dự báo đến ngày giao (${u}, 95%)`, k_left:"Ngày làm còn lại", k_due:"Ngày giao",
@@ -211,7 +215,7 @@ const T = {
  zh:{
   demo:"演示 — 为展示画面而虚构的数据，不是真实的公司、产品或生产数字。",
   title:"Stitchon 体验版", sub:(p,o,q,u)=>`${p} · 订单 ${o} · ${q.toLocaleString()}${u}`,
-  tabs:["① 介绍","② 填产量","③ 看板","④ 工序 · 人数","⑤ 物料(BOM)","⑥ 计划试算"],
+  tabs:["① 介绍","② 填产量","③ 看板","④ 工序 · 人数","⑤ 物料(BOM)","⑥ 计划试算","⑦ 全部订单"],
   i_h:"把纸和 Excel 上的生产管理搬到屏幕上",
   i_before:"以前", i_after:"用这个画面",
   i_b:["组长把每天的产量写在纸上","办公室晚上再录入 Excel","第二天早会才知道哪里慢了","交期有没有风险，靠经验和感觉判断"],
@@ -221,8 +225,9 @@ const T = {
            `到「③ 看板」，刚填的数字已经反映出来。`,
            `故意填一个很大的数（如 900）或很小的数（如 5），红色警告会先出现。`,
            `在「④ 工序 · 人数」减少某条线的人数，会出现人数警告。`,
-           `在「⑤ 物料(BOM)」修改「已到料」，物料还能用几天会马上变化。`,
-           `在「⑥ 计划试算」把交期提前或把数量加大，会算出还需要几个人。`],
+           `在「⑤ 物料(BOM)」给工序加物料来制作 BOM，再修改「已到料」，物料还能用几天会马上变化。`,
+           `在「⑥ 计划试算」把交期提前或把数量加大，会算出还需要几个人。`,
+           `在「⑦ 全部订单」一眼看出多个订单里哪个交期有风险。`],
   i_note:"填的数字只保存在这台设备（浏览器）里。这是不需要服务器和登录的体验版。实际使用时，多人填的数字会汇总到同一个看板。",
   i_go:"去填产量 →", reset:"恢复初始数据", q_reset:"要清除所有已填的数字，恢复成最初的虚构数据吗？",
   w_h:"填产量 — 组长手机画面", who:"填写人姓名", who_ph:"例：组长姓名", date:"日期", line:"生产线", stage:"部位 · 阶段（选一个）", qty:u=>`完成数(${u})`,
@@ -234,13 +239,14 @@ const T = {
   a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> 累计 ${n}${U()}，超过了这个颜色的数量（${q}${U()}）。`,
   a_mat:(m,d)=>`<b>物料 ${m}</b> — 按现在的速度，大约 ${d} 天后用完。请确认到料。`,
   a_matx:m=>`<b>物料 ${m}</b> — 算出来用掉的比收到的还多。可能是到料数量或产量填错了。`,
-  m_h:"物料(BOM) — 每道工序用什么", m_pick:"选择部位 · 阶段，就能看到每道工序用的物料。", m_th:["工序",()=>`用料(每${U()})`], m_none:"—",
+  m_h:"物料(BOM) — 每道工序用什么", m_pick:"选择部位 · 阶段，就能看到每道工序用的物料。", m_th:["工序",()=>`用料(每${U()})`], m_none:"—", bm_real:"<b>正式服务中</b>，我们接收 Excel BOM、缝制工艺单、生产指示单照片，为工厂制作 BOM（AI 出草稿，人工确认）。体验版只能手动添加，或上传下面的 Excel 模板。", bx_h:"用 Excel 制作 BOM", bx_tip:"下载模板，修改物料和工序-物料两个表后上传，画面会读取并生成 BOM。文件只在本机读取，不会发送到任何地方。", bx_get:"下载 Excel 模板 ↓", bx_pick:"上传改好的模板 (.xlsx)", bx_read:(a,b)=>`已读取：物料 ${a} 行 · 工序-物料 ${b} 行。`, bx_skip:n=>`跳过 ${n} 行：`, bx_why:{op:(s,l)=>`工序序号 ${s} — 体验版里没有这道工序。`, mat:(s,l)=>`物料行号 ${l} — 物料表里没有。`, qty:(s,l)=>`工序 ${s} · 物料 ${l} — 用量不是大于 0 的数字。`}, bx_ok:"按这个生成 BOM", bx_no:"取消", bx_done:"已用 Excel 生成 BOM，下面的「剩余」已更新。", bx_err:"无法读取文件。请修改下载的模板 (.xlsx) 后上传。", bx_nomat:"找不到物料表。请确认表头名称没有改动。", bx_nolink:"工序-物料表里没有可读取的行。", bm_tip:"修改数字后，下面的「剩余」会马上重算。点 × 把物料从这道工序去掉。", bm_add:"给工序加物料 — 制作 BOM", bm_op:"工序", bm_mat:"物料", bm_new:"＋ 新物料", bm_name:"新物料名称", bm_unit:"单位", bm_qty:()=>`每${U()}用量`, bm_btn:"添加", bm_need:"请填大于 0 的用量。新物料还要填名称。", bm_ok:"已添加，下面的「剩余」已马上更新。", bm_edited:"BOM 已和初始不同。", bm_reset:"恢复初始 BOM",
   m_sh:"物料 — 剩余和还要补的", m_note:l=>`用量 = 已填产量 × 每${U()}用量 × 损耗 ${l}%。修改「已到料」会马上重算。`,
   m_v:{ok:"够用",warn:"需要补料",bad:"快用完",x:"核对数字"}, m_rec:"已到料",
   m_line:(n,u,l,d)=>`总需要 ${n} · 已用 ${u} · 剩余 ${l}${d!=null?` · 约够 ${d} 天`:""}`, m_more:n=>`还要补 ${n}`, m_where:"用在", m_lg:["已用","已到料的剩余"],
   p_h:"计划试算 — 改了会怎样", p_note:"在这里改的数字不会保存，也不影响看板。", p_qty:u=>`订单数量(${u})`, p_due:"交期", p_hr:"每天工作小时", p_now:"现在的计划", p_new:"修改后的计划",
   p_fin:(a,b)=>a===b?`${a} 完成`:`${a} ~ ${b} 完成`, p_never:"做不完", p_lh:"按生产线", p_th:["生产线","人数","完成日","判定","要赶上交期"], p_act:v=>`按实际填写的速度(看板)：<b>${v}</b>`, p_enough:"现有人数够", p_more:n=>`再加 ${n} 人`, p_late:"已过日期", p_reset:"恢复现在的数值",
   p_basis:"按人数和工序时间计算（效率 70%，误差 ±10%）。没有算等前一阶段的时间。按实际填写速度的预计在「③ 看板」。",
+  g_h:"全部订单 — 管理者一眼看清", g_note:"只有「正在看的订单」是按已填产量计算的，其余订单是为展示画面而虚构的。有风险的订单排在上面。", g_cnt:"进行中的订单", g_style:"款式", g_buyer:"虚构客户", g_now:"正在看的订单", g_dl:(d,r)=>`交期 ${d} · 剩余工作日 ${r}`, g_line:(c,q,p)=>`成品 ${c} / ${q} (${p}%)`, g_rate:(n,m)=>`每天需要 ${n} · 实际日均 ${m}`, g_short:(a,b)=>`按这个速度，到交期会少 ${a} ~ ${b}${U()}。`, g_maybe:b=>`可能赶得上交期，也可能最多少 ${b}${U()}。`, g_ok:"按这个速度能在交期内做完。", g_open:"看看板 →",
   b_h:"看板 — 管理者画面", b_done:"按成品计（最后阶段）",
   v:{ok:"正常",warn:"注意",bad:"交期有风险",done:"已做完",few:"数据不足"},
   k_cum:u=>`到现在的成品(${u})`, k_need:u=>`每天需要(${u})`, k_mean:u=>`实际日均(${u})`, k_pj:u=>`到交期的预计(${u}, 95%)`, k_left:"剩余工作日", k_due:"交期",
@@ -263,7 +269,7 @@ const T = {
  en:{
   demo:"DEMO — Made-up data to show the screens. Not a real company, product or production figures.",
   title:"Stitchon — demo", sub:(p,o,q,u)=>`${p} · Order ${o} · ${q.toLocaleString()} ${u}`,
-  tabs:["① Intro","② Enter output","③ Board","④ Operations","⑤ Materials","⑥ Plan"],
+  tabs:["① Intro","② Enter output","③ Board","④ Operations","⑤ Materials","⑥ Plan","⑦ All orders"],
   i_h:"Production control moved from paper and Excel to the screen",
   i_before:"Until now", i_after:"With this screen",
   i_b:["The line leader writes the day's output on paper","The office retypes it into Excel in the evening","Delays are found at the next morning's meeting","Delivery risk is judged by experience and feel"],
@@ -273,8 +279,9 @@ const T = {
            `Go to "③ Board": the number you just entered is already there.`,
            `Enter a very large number (e.g. 900) or a very small one (e.g. 5) on purpose. A red alert comes up first.`,
            `In "④ Operations", reduce the headcount of a line. A staffing alert appears.`,
-           `In "⑤ Materials", change "Received". The days of material left change at once.`,
-           `In "⑥ Plan", pull the delivery date in or raise the quantity. It shows how many more people are needed.`],
+           `In "⑤ Materials", attach a material to an operation to build the BOM, then change "Received". The days of material left change at once.`,
+           `In "⑥ Plan", pull the delivery date in or raise the quantity. It shows how many more people are needed.`,
+           `In "⑦ All orders", see at a glance which of several orders is at risk.`],
   i_note:"What you enter stays only on this device (browser). This demo runs with no server and no login. In real use, numbers from many people come together on one board.",
   i_go:"Go to Enter output →", reset:"Reset to starting data", q_reset:"Delete everything you entered and go back to the made-up starting data?",
   w_h:"Enter output — line leader's phone screen", who:"Your name", who_ph:"e.g. line leader's name", date:"Date", line:"Line", stage:"Part · stage (pick one)", qty:u=>`Quantity made (${u})`,
@@ -286,13 +293,14 @@ const T = {
   a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> cumulative is ${n} ${U()}, more than this color's quantity (${q} ${U()}).`,
   a_mat:(m,d)=>`<b>Material ${m}</b> — at this pace it runs out in about ${d} days. Check the incoming delivery.`,
   a_matx:m=>`<b>Material ${m}</b> — more was used than received. The received amount or the output may be mistyped.`,
-  m_h:"Materials (BOM) — what each operation uses", m_pick:"Pick a part · stage to see the materials each operation uses.", m_th:["Operation",()=>`Materials (per unit)`], m_none:"—",
+  m_h:"Materials (BOM) — what each operation uses", m_pick:"Pick a part · stage to see the materials each operation uses.", m_th:["Operation",()=>`Materials (per unit)`], m_none:"—", bm_real:"<b>In the real service</b> we take your Excel BOM, sewing instructions or photos of work orders and build the BOM for you (AI drafts, a person checks). In this demo only attaching by hand and uploading the Excel template below work.", bx_h:"Build the BOM from Excel", bx_tip:"Download the template, edit the materials and operation-material sheets, then upload it; the screen reads it and builds the BOM. The file is read on this device only and is not sent anywhere.", bx_get:"Download the Excel template ↓", bx_pick:"Upload the edited template (.xlsx)", bx_read:(a,b)=>`Read: ${a} material rows · ${b} operation-material rows.`, bx_skip:n=>`${n} rows skipped:`, bx_why:{op:(s,l)=>`Operation no. ${s} — not in this demo.`, mat:(s,l)=>`Material row ${l} — not on the materials sheet.`, qty:(s,l)=>`Operation ${s} · material ${l} — usage is not a number above 0.`}, bx_ok:"Build the BOM like this", bx_no:"Cancel", bx_done:"BOM built from Excel. \"What is left\" below is updated.", bx_err:"Could not read the file. Please edit the downloaded template (.xlsx) and upload it.", bx_nomat:"Materials sheet not found. Check that the header names were not changed.", bx_nolink:"No readable rows on the operation-material sheet.", bm_tip:"Change a number and \"what is left\" below recalculates at once. Press × to remove the material from the operation.", bm_add:"Attach a material to an operation — build the BOM", bm_op:"Operation", bm_mat:"Material", bm_new:"＋ New material", bm_name:"New material name", bm_unit:"Unit", bm_qty:()=>`Usage per unit`, bm_btn:"Attach", bm_need:"Enter a usage greater than 0. A new material also needs a name.", bm_ok:"Attached. \"What is left\" below is already updated.", bm_edited:"The BOM has been changed from the starting one.", bm_reset:"Back to the starting BOM",
   m_sh:"Materials — what is left and what is still needed", m_note:l=>`Used = entered output × usage per unit × ${l}% loss. Change "Received" and it recalculates at once.`,
   m_v:{ok:"Enough",warn:"More needed",bad:"Running out",x:"Check numbers"}, m_rec:"Received",
   m_line:(n,u,l,d)=>`Total need ${n} · used ${u} · left ${l}${d!=null?` · about ${d} days' worth`:""}`, m_more:n=>`Still to receive ${n}`, m_where:"Used in", m_lg:["Used","Received, still left"],
   p_h:"Plan calculator — what happens if you change it", p_note:"Changes here are not saved and do not affect the board.", p_qty:u=>`Order quantity (${u})`, p_due:"Delivery date", p_hr:"Working hours per day", p_now:"Current plan", p_new:"Changed plan",
   p_fin:(a,b)=>a===b?`Done ${a}`:`Done ${a} ~ ${b}`, p_never:"Never finishes", p_lh:"By line", p_th:["Line","People","Finish date","Verdict","To meet delivery"], p_act:v=>`At the pace actually entered (board): <b>${v}</b>`, p_enough:"Current staff is enough", p_more:n=>`${n} more`, p_late:"Past the date", p_reset:"Back to current values",
   p_basis:"Calculated from headcount and operation times (70% efficiency, ±10% error). Waiting for the previous stage is not included. The forecast from the pace actually entered is on \"③ Board\".",
+  g_h:"All orders — the manager's overview", g_note:"Only \"the order you are viewing\" is calculated from entered output; the other orders are made up to show the screen. Orders at risk come first.", g_cnt:"Orders in progress", g_style:"Style", g_buyer:"Sample buyer", g_now:"Order you are viewing", g_dl:(d,r)=>`Delivery ${d} · ${r} working days left`, g_line:(c,q,p)=>`Finished ${c} / ${q} (${p}%)`, g_rate:(n,m)=>`Needed per day ${n} · actual average ${m}`, g_short:(a,b)=>`At this pace it will be ${a} ~ ${b} ${U()} short at delivery.`, g_maybe:b=>`May meet delivery, or may be up to ${b} ${U()} short.`, g_ok:"At this pace it finishes before delivery.", g_open:"See the board →",
   b_h:"Board — manager's screen", b_done:"Based on finished goods (last stage)",
   v:{ok:"On track",warn:"Watch",bad:"Delivery at risk",done:"All done",few:"Not enough data"},
   k_cum:u=>`Finished so far (${u})`, k_need:u=>`Needed per day (${u})`, k_mean:u=>`Actual daily average (${u})`, k_pj:u=>`Forecast by delivery (${u}, 95%)`, k_left:"Working days left", k_due:"Delivery date",
@@ -376,7 +384,41 @@ function curColor(sid){ const c = P.colors.find(c=>ccum(sid,c.id) < c.qty); retu
 const sw = c => `<span class="sw" style="background:${c.hex}"></span>`;
 /* 자재 */
 const fm = n => Math.abs(n) < 10 ? (Math.round(n*10)/10).toLocaleString() : f0(n);
-function matCalc(C){ return P.mats.map(m => { let used=0, rate=0; const need=matNeed(m), rec=Number(S.mat[m.id])||0;
+const MATS = () => (S.bom || P.mats).filter(m => m.use.length);
+const UNITS = P.mats.map(m=>m.unit).filter((u,i,a)=>a.findIndex(x=>x.ko===u.ko)===i);
+const bomEdit = () => { if (!S.bom) S.bom = JSON.parse(JSON.stringify(P.mats)); return S.bom };
+let bomNote = "", bomUp = null, bxNote = "";
+/* 엑셀(.xlsx) 읽기 — 따로 받는 도구 없이: zip 풀기(DecompressionStream) + XML */
+async function xlsxRead(file){
+  const buf=new Uint8Array(await file.arrayBuffer()), dv=new DataView(buf.buffer), td=new TextDecoder();
+  let e=buf.length-22; while(e>=0 && dv.getUint32(e,true)!==0x06054b50) e--; if(e<0) throw new Error("zip");
+  const n=dv.getUint16(e+10,true), files={}; let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){ const m=dv.getUint16(p+10,true), cs=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    files[td.decode(buf.subarray(p+46,p+46+nl))]={m,cs,off}; p+=46+nl+xl+cl }
+  const get=async name=>{ const f=files[name]; if(!f) return null; const nl=dv.getUint16(f.off+26,true), xl=dv.getUint16(f.off+28,true), d=buf.subarray(f.off+30+nl+xl, f.off+30+nl+xl+f.cs);
+    return f.m===0 ? td.decode(d) : await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() };
+  const xml=t=>new DOMParser().parseFromString(t,"application/xml");
+  const ssT=await get("xl/sharedStrings.xml"), SS=ssT?[...xml(ssT).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].filter(t=>t.parentNode.nodeName!=="rPh").map(t=>t.textContent).join("")):[];
+  const sheets=[]; for(const name of Object.keys(files).filter(k=>/^xl\/worksheets\/[^\/]+\.xml$/.test(k)).sort()){ const rows=[];
+    for(const r of xml(await get(name)).getElementsByTagName("row")){ const row=[]; for(const c of r.getElementsByTagName("c")){
+      let ci=0; for(const ch of (c.getAttribute("r")||"").replace(/\d/g,"")) ci=ci*26+ch.charCodeAt(0)-64; if(!ci) continue;
+      const t=c.getAttribute("t"), v=c.getElementsByTagName("v")[0];
+      row[ci-1] = t==="s" ? (SS[Number(v&&v.textContent)]||"") : t==="inlineStr" ? [...c.getElementsByTagName("t")].map(x=>x.textContent).join("") : v ? v.textContent : "" }
+      rows.push(row) } sheets.push(rows) }
+  return sheets }
+function bomFromSheets(sheets){
+  const find=keys=>{ for(const rows of sheets) for(let r=0;r<Math.min(rows.length,10);r++){ const row=rows[r]||[], idx=keys.map(k=>row.findIndex(c=>String(c||"").includes("("+k+")"))); if(idx.every(i=>i>=0)) return {rows:rows.slice(r+1), idx} } return null };
+  const A=find(["bom_line","material","unit"]), B=find(["op_seq","bom_line","qty_per_pc"]); if(!A) return {err:"nomat"}; if(!B) return {err:"nolink"};
+  const OPS=P.stages.flatMap(st=>st.ops.map((o,i)=>[st.id,i])), cell=(row,i)=>String(row[i]==null?"":row[i]).trim(), mats=new Map(), ids=new Set(), skip=[];
+  for(const row of A.rows){ const ln=cell(row,A.idx[0]), name=cell(row,A.idx[1]).slice(0,40), un=cell(row,A.idx[2]); if(!/^\d+$/.test(ln)||!name) continue;
+    const old=P.mats.find(m=>!ids.has(m.id) && Object.values(m).includes(name)), unit=UNITS.find(u=>Object.values(u).includes(un)) || {ko:un||"-"};
+    const m = old ? {...old, unit, use:[]} : {id:"x"+ln, ko:name, unit, use:[], rec:0}; ids.add(m.id); mats.set(ln, m) }
+  let nLink=0; for(const row of B.rows){ const sq=cell(row,B.idx[0]), ln=cell(row,B.idx[1]), q=Number(cell(row,B.idx[2])); if(!/^\d+$/.test(sq)) continue;
+    const o=OPS[Number(sq)-1], m=mats.get(ln); if(!o){ skip.push([sq,ln,"op"]); continue } if(!m){ skip.push([sq,ln,"mat"]); continue } if(!(q>0)||q>9999){ skip.push([sq,ln,"qty"]); continue }
+    const u=m.use.find(u=>u[0]===o[0]&&u[1]===o[1]); if(u) u[2]=q; else m.use.push([o[0],o[1],q]); nLink++ }
+  if(!mats.size) return {err:"nomat"}; if(!nLink) return {err:"nolink"};
+  return {mats:[...mats.values()], nLink, skip} }
+function matCalc(C){ return MATS().map(m => { let used=0, rate=0; const need=matNeed(m), rec=Number(S.mat[m.id])||0;
   for (const [sid,,per] of m.use){ used += C[sid].cum*per*(1+P.loss); if (C[sid].cum < P.qty) rate += C[sid].m*per*(1+P.loss) }
   const left=rec-used, more=Math.max(0,need-rec), days = rate>0 ? Math.max(0,Math.floor(left/rate)) : null;
   const v = left < -0.5 ? "x" : more < 0.5 ? "ok" : days!=null && days <= 3 ? "bad" : "warn";
@@ -429,7 +471,7 @@ function alerts(K){
 /* ── 화면 ── */
 const $ = id => document.getElementById(id);
 let tab = "intro", pickLine = null, pickStage = null, pickColor = null, pickDate = null, bomStage = null, flashId = null, note = "";
-function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan"];
+function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan","all"];
   $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${t[i]}</button>`).join("");
   ids.forEach(id => $("p_"+id).classList.toggle("hide", tab!==id)) }
 function go(t){ tab=t; draw(); scrollTo(0,0) }
@@ -496,8 +538,26 @@ function drawOps(){ const L0=L(), K=calc();
 function drawBom(){ const L0=L(), C=calc().C, X=matCalc(C); if(!bomStage) bomStage=P.stages[0].id; const st=stageOf(bomStage), un=m=>nm(m.unit);
   const cls={ok:"ok",warn:"warn",bad:"bad",x:"bad"};
   $("p_bom").innerHTML = `<div class="card"><h2>${L0.m_h}</h2><p class="small">${L0.m_pick}</p><div class="pick">${P.stages.map(x=>`<button data-bs="${x.id}" class="${x.id===bomStage?"on":""}">${esc(nm(x))}</button>`).join("")}</div>
-    <div class="scroll" style="margin-top:10px"><table><tr><th>${L0.m_th[0]}</th><th>${L0.m_th[1]()}</th></tr>${st.ops.map((o,i)=>{ const ms=P.mats.flatMap(m=>m.use.filter(u=>u[0]===st.id&&u[1]===i).map(u=>`${esc(nm(m))} <b>${u[2].toLocaleString()}</b> ${esc(un(m))}`));
-      return `<tr><td>${esc(S.lang==="vi"?o[1]:S.lang==="zh"&&o[3]?o[3]:S.lang==="en"&&o[4]?o[4]:o[0])}</td><td class="mt" style="white-space:normal">${ms.length?ms.join("<br>"):L0.m_none}</td></tr>`}).join("")}</table></div></div>
+    <div class="scroll" style="margin-top:10px"><table><tr><th>${L0.m_th[0]}</th><th>${L0.m_th[1]()}</th></tr>${st.ops.map((o,i)=>{ const ms=MATS().flatMap(m=>m.use.filter(u=>u[0]===st.id&&u[1]===i).map(u=>`<span class="bq">${esc(nm(m))} <input class="mini" style="width:74px;padding:4px 6px" type="number" min="0" max="9999" step="any" value="${u[2]}" data-bq="${m.id}|${i}" aria-label="${esc(nm(m))}"> ${esc(un(m))} <button class="btn" style="padding:2px 9px" data-bx="${m.id}|${i}" aria-label="${L0.del}">×</button></span>`));
+      return `<tr><td>${esc(S.lang==="vi"?o[1]:S.lang==="zh"&&o[3]?o[3]:S.lang==="en"&&o[4]?o[4]:o[0])}</td><td class="mt" style="white-space:normal">${ms.length?ms.join("<br>"):L0.m_none}</td></tr>`}).join("")}</table></div>
+    <p class="small" style="margin-top:8px">${L0.bm_tip}</p>
+    <div style="background:#faf8f5;border:1px solid #f0ece4;border-radius:12px;padding:12px 14px;margin-top:10px"><b>${L0.bm_add}</b>
+      <div class="row" style="margin-top:6px"><div><label for="bm_op">${L0.bm_op}</label><select id="bm_op">${st.ops.map((o,i)=>`<option value="${i}">${esc(S.lang==="vi"?o[1]:S.lang==="zh"&&o[3]?o[3]:S.lang==="en"&&o[4]?o[4]:o[0])}</option>`).join("")}</select></div>
+      <div><label for="bm_mat">${L0.bm_mat}</label><select id="bm_mat">${(S.bom||P.mats).map(m=>`<option value="${m.id}">${esc(nm(m))} (${esc(un(m))})</option>`).join("")}<option value="+">${L0.bm_new}</option></select></div></div>
+      <div class="row" id="bm_newrow" style="display:none"><div><label for="bm_name">${L0.bm_name}</label><input id="bm_name" maxlength="24" autocomplete="off"></div>
+      <div><label for="bm_unit">${L0.bm_unit}</label><select id="bm_unit">${UNITS.map((u,i)=>`<option value="${i}">${esc(nm(u))}</option>`).join("")}</select></div></div>
+      <label for="bm_qty">${L0.bm_qty()}</label><input id="bm_qty" type="number" inputmode="decimal" min="0" max="9999" step="any" autocomplete="off">
+      <button class="big" id="b_badd" style="margin-top:10px">${L0.bm_btn}</button>
+      <p class="msg ${bomNote==="ok"?"ok":"bad"}">${bomNote==="ok"?L0.bm_ok:bomNote}</p>
+      <p class="small" style="border-top:1px solid #ece8e0;padding-top:8px;margin-top:10px">${L0.bm_real}</p></div>
+    <div style="background:#faf8f5;border:1px solid #f0ece4;border-radius:12px;padding:12px 14px;margin-top:10px"><b>${L0.bx_h}</b>
+      <p class="small" style="margin:4px 0 8px">${L0.bx_tip}</p>
+      <a class="btn" href="${P.tpl}" download style="display:inline-block;text-decoration:none">${L0.bx_get}</a>
+      <label for="bx_file">${L0.bx_pick}</label><input type="file" id="bx_file" accept=".xlsx">
+      ${bomUp?`<p class="msg ok">${L0.bx_read(bomUp.mats.length, bomUp.nLink)}</p>${bomUp.skip.length?`<p class="msg bad">${L0.bx_skip(bomUp.skip.length)}<br>${bomUp.skip.slice(0,5).map(x=>esc(L0.bx_why[x[2]](x[0],x[1]))).join("<br>")}</p>`:""}
+      <button class="big" id="b_bxok" style="margin-top:8px">${L0.bx_ok}</button> <button class="btn" id="b_bxno" style="margin-top:8px">${L0.bx_no}</button>`:""}
+      <p class="msg ${bxNote==="ok"?"ok":"bad"}">${bxNote==="ok"?L0.bx_done:bxNote}</p>
+      ${S.bom?`<p class="small">${L0.bm_edited} <button class="btn" id="b_breset">${L0.bm_reset}</button></p>`:""}</div></div>
     <div class="card"><h2>${L0.m_sh}</h2><p class="small">${L0.m_note(P.loss*100)}</p>${X.map(x=>{const u=" "+un(x.m), mx=Math.max(x.need,x.rec,x.used), pc=n=>(100*Math.max(0,n)/mx).toFixed(2)+"%";
       return `<div class="st"><div class="top"><span><b>${esc(nm(x.m))}</b></span><span class="pill v-${cls[x.v]}">${L0.m_v[x.v]}</span></div>
       <div class="track"><div class="pj" style="left:${pc(x.used)};width:${pc(x.left)}"></div><div class="done" style="width:${pc(x.used)}"></div><div class="goal" style="left:calc(${pc(x.need)} - 2px)"></div></div>
@@ -519,11 +579,30 @@ function drawPlan(){ const L0=L(), base=plNow(), p=PL||base, B=planOf(base), N=p
     <p class="small">${L0.p_basis}</p>${changed?`<p style="text-align:right;margin:8px 0 0"><button class="btn" id="b_plreset">${L0.p_reset}</button></p>`:""}</div>`;
 }
 
+/* 전체 오더 — 지금 보는 오더 하나만 실제 셈, 나머지는 지어낸 값 [글자, 바이어 번호, 수량, 납기까지 근무일, 누적, 하루 평균, 흔들림, 실적 일수] */
+const OTHERS = [["B",1,2400,6,1500,110,.05,7],["C",2,900,9,300,66,.06,7],["D",1,3200,20,800,130,.055,7],["E",3,600,3,600,75,.05,7],["F",2,1800,24,90,45,.05,2]];
+function drawAll(){ const L0=L(), u=U(), K=calc(), last=P.stages[P.stages.length-1], f=K.C[last.id];
+  const rows=[{now:1, code:P.order, name:nm(P.product), buyer:null, q:P.qty, due:S.due, R:f.R, cum:f.cum, m:f.m||0, lo:f.lo, hi:f.hi, v:f.v}];
+  for (const [ch,b,q,wd,cum,m,sp,n] of OTHERS){ let lo=null,hi=null,v="few";
+    if (cum>=q) v="done"; else if (n>=3){ const mid=cum+m*wd, half=1.96*m*sp*Math.sqrt(wd+wd*wd/n); lo=Math.max(cum,mid-half); hi=mid+half; v=hi<q?"bad":lo<q?"warn":"ok" }
+    rows.push({code:"DEMO-"+ch+"00"+b, name:L0.g_style+" "+ch, buyer:L0.g_buyer+" "+b, q, due:nthWd(new Date(),wd), R:wd, cum, m, lo, hi, v}) }
+  const ord={bad:0,warn:1,few:2,ok:3,done:4}, cls={ok:"ok",warn:"warn",bad:"bad",done:"ok",few:"none"}; rows.sort((a,b)=>ord[a.v]-ord[b.v]);
+  const cnt=k=>rows.filter(r=>r.v===k).length;
+  $("p_all").innerHTML = `<div class="card"><h2>${L0.g_h}</h2><p class="small">${L0.g_note}</p>
+    <div class="kpis"><div class="kpi"><b>${rows.length}</b><span>${L0.g_cnt}</span></div><div class="kpi"><b style="color:var(--bad)">${cnt("bad")}</b><span>${L0.v.bad}</span></div>
+    <div class="kpi"><b style="color:var(--warn)">${cnt("warn")}</b><span>${L0.v.warn}</span></div><div class="kpi"><b style="color:var(--ok)">${cnt("ok")+cnt("done")}</b><span>${L0.v.ok} · ${L0.v.done}</span></div></div>
+    ${rows.map(r=>{ const pc=Math.min(100,100*r.cum/r.q), need=r.R?Math.max(0,(r.q-r.cum)/r.R):r.q-r.cum;
+      const why = r.v==="bad" ? L0.g_short(f0(r.q-r.hi), f0(r.q-r.lo)) : r.v==="warn" ? L0.g_maybe(f0(r.q-r.lo)) : r.v==="ok" ? L0.g_ok : r.v==="done" ? L0.v.done : L0.s_few;
+      return `<div class="st"><div class="top"><span><b>${esc(r.code)} · ${esc(r.name)}</b>${r.now?` <span class="tag">${L0.g_now}</span>`:""}</span><span class="pill v-${cls[r.v]}">${L0.v[r.v]}</span></div>
+      <div class="small">${r.buyer?esc(r.buyer)+" · ":""}${f0(r.q)}${S.lang==="ko"||S.lang==="zh"?"":" "}${esc(u)} · ${L0.g_dl(r.due, r.R)}</div>
+      <div class="track"><div class="done" style="width:${pc.toFixed(1)}%"></div></div>
+      <div class="small">${L0.g_line(f0(r.cum), f0(r.q), Math.round(pc))}${r.v==="done"?"":` · ${L0.g_rate(f0(need), f0(r.m))}`}<br><b style="color:var(--${r.v==="bad"?"bad":r.v==="warn"?"warn":"sub"})">${why}</b>${r.now?` <button class="btn" data-go="board">${L0.g_open}</button>`:""}</div></div>`}).join("")}</div>`;
+}
 function draw(){ const L0=L(); document.documentElement.lang=S.lang;
   $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
   $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
   $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":""; $("b_zh").className = S.lang==="zh"?"on":""; $("b_en").className = S.lang==="en"?"on":"";
-  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan();
+  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan(); drawAll();
 }
 
 /* ── 누르기 ── */
@@ -536,7 +615,17 @@ document.addEventListener("click", e => {
   if (b.dataset.l) { pickLine=b.dataset.l; pickStage=null; pickColor=null; note=""; return drawWrite() }
   if (b.dataset.s) { pickStage=b.dataset.s; pickColor=null; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
   if (b.dataset.c) { pickColor=b.dataset.c; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
-  if (b.dataset.bs) { bomStage=b.dataset.bs; return drawBom() }
+  if (b.dataset.bs) { bomStage=b.dataset.bs; bomNote=""; return drawBom() }
+  if (b.dataset.bx) { const [mid,oi]=b.dataset.bx.split("|"), m=bomEdit().find(x=>x.id===mid); if (m) m.use=m.use.filter(u=>!(u[0]===bomStage&&u[1]===Number(oi))); bomNote=""; save(); return draw() }
+  if (b.id==="b_breset") { delete S.bom; bomNote=""; bxNote=""; bomUp=null; save(); return draw() }
+  if (b.id==="b_bxno") { bomUp=null; bxNote=""; return drawBom() }
+  if (b.id==="b_bxok" && bomUp) { S.bom=bomUp.mats; for (const m of S.bom) if (S.mat[m.id]==null) S.mat[m.id]=0; bomUp=null; bxNote="ok"; bomNote=""; save(); return draw() }
+  if (b.id==="b_badd") { const L0=L(), oi=Number($("bm_op").value), mv=$("bm_mat").value, q=Number($("bm_qty").value), nmv=$("bm_name").value.trim();
+    if (!(q>0) || q>9999 || (mv==="+" && !nmv)) { bomNote=L0.bm_need; return drawBom() }
+    const B=bomEdit(); let m = mv==="+" ? null : B.find(x=>x.id===mv);
+    if (!m) { m={id:"n"+Date.now().toString(36), ko:nmv, unit:UNITS[Number($("bm_unit").value)]||UNITS[0], use:[], rec:0}; B.push(m); S.mat[m.id]=0 }
+    const u=m.use.find(u=>u[0]===bomStage&&u[1]===oi); if (u) u[2]=q; else m.use.push([bomStage,oi,q]);
+    bomNote="ok"; save(); return draw() }
   if (b.dataset.pst) { PL=PL||plNow(); const id=b.dataset.pst; PL.staff[id]=Math.max(0,Math.min(99,(PL.staff[id]||0)+Number(b.dataset.d))); return drawPlan() }
   if (b.id==="b_plreset") { PL=null; return drawPlan() }
   if (b.dataset.del) { S.entries=S.entries.filter(x=>x.id!==b.dataset.del); save(); note=""; return draw() }
@@ -549,6 +638,11 @@ document.addEventListener("click", e => {
     save(); flashId=id; note="ok"; draw(); }
 });
 document.addEventListener("change", e => { const i=e.target; if (i.dataset && i.dataset.sn) { S.staff[i.dataset.sn]=Math.max(0,Math.min(99,Math.round(Number(i.value)||0))); save(); draw() }
+  if (i.id==="bx_file") { const f=i.files&&i.files[0]; if (!f) return; const L0=L(); bomUp=null; bxNote="";
+    xlsxRead(f).then(sh=>{ const r=bomFromSheets(sh); if (r.err) bxNote=L0["bx_"+r.err]; else bomUp=r }).catch(()=>{ bxNote=L0.bx_err }).then(drawBom); return }
+  if (i.id==="bm_mat") { $("bm_newrow").style.display = i.value==="+" ? "" : "none"; return }
+  if (i.dataset && i.dataset.bq) { const [mid,oi]=i.dataset.bq.split("|"), m=bomEdit().find(x=>x.id===mid), q=Math.max(0,Math.min(9999,Number(i.value)||0));
+    if (m) { if (q>0) { const u=m.use.find(u=>u[0]===bomStage&&u[1]===Number(oi)); if (u) u[2]=q } else m.use=m.use.filter(u=>!(u[0]===bomStage&&u[1]===Number(oi))) } bomNote=""; save(); draw() }
   if (i.dataset && i.dataset.mat) { S.mat[i.dataset.mat]=Math.max(0,Math.min(999999,Number(i.value)||0)); save(); draw() }
   if (i.dataset && i.dataset.pl) { PL=PL||plNow(); const k=i.dataset.pl; if (k==="due") { if (/^\d{4}-\d{2}-\d{2}$/.test(i.value)) PL.due=i.value } else if (k==="h") PL.h=Number(i.value); else PL.qty=Math.max(1,Math.min(99999,Math.round(Number(i.value)||P.qty))); drawPlan() }
   if (i.id==="date") pickDate=i.value||null;
