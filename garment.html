@@ -84,6 +84,19 @@ th{color:var(--sub);font-weight:600;font-size:11.5px;letter-spacing:.04em}td.n,t
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#f3eee4;color:#8a6c3f;margin-left:6px;font-weight:600}
 footer{max-width:920px;margin:0 auto;padding:4px 18px 34px;font-size:11.5px;color:var(--sub);line-height:1.7}
 footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-spacing:.02em}
+/* 샘플 진행 탭(세션 74) */
+.smh{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}
+.smh>span{display:block}.smh>.top{display:flex}.smh>.top>span:first-child{min-width:0;overflow-wrap:anywhere}
+.smh>.smline{margin-top:3px}.smc{white-space:nowrap;margin-left:4px}
+.smh>.smtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.smtag{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}.smtag.w{background:var(--warnbg);color:var(--warn)}.smtag.b{background:var(--badbg);color:var(--bad)}
+.smh>.smmore{margin-top:4px;color:var(--navy2);font-weight:600}
+.smd{margin:10px 0 2px;border-left:3px solid var(--gold2);padding-left:12px}
+.smr{padding:9px 0;border-top:1px dashed #e8e4dc}.smr:first-child{border-top:0}
+.smr .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.smnote{font-size:14px;margin:3px 0;overflow-wrap:anywhere}
+.smn{margin:5px 0;padding:8px 10px;font-size:14px}
+.smb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 </style>
 </head><body>
 <div class="demo" id="t_demo"></div>
@@ -100,6 +113,7 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
   <section id="p_bom" class="hide"></section>
   <section id="p_plan" class="hide"></section>
   <section id="p_all" class="hide"></section>
+  <section id="p_smp" class="hide"></section>
 </main>
 <footer><div id="t_foot"></div><div class="copy">© 2026 Charlie Kim. All rights reserved.</div></footer>
 
@@ -472,8 +486,8 @@ function alerts(K){
 /* ── 화면 ── */
 const $ = id => document.getElementById(id);
 let tab = "intro", pickLine = null, pickStage = null, pickColor = null, pickDate = null, bomStage = null, flashId = null, note = "";
-function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan","all"];
-  $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${t[i]}</button>`).join("");
+function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan","all","smp"];
+  $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${id==="smp"?SMPX.tab():t[i]}</button>`).join("");
   ids.forEach(id => $("p_"+id).classList.toggle("hide", tab!==id)) }
 function go(t){ tab=t; draw(); scrollTo(0,0) }
 
@@ -603,7 +617,7 @@ function draw(){ const L0=L(); document.documentElement.lang=S.lang;
   $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
   $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
   $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":""; $("b_zh").className = S.lang==="zh"?"on":""; $("b_en").className = S.lang==="en"?"on":"";
-  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan(); drawAll();
+  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan(); drawAll(); drawSmp();
 }
 
 /* ── 누르기 ── */
@@ -648,6 +662,247 @@ document.addEventListener("change", e => { const i=e.target; if (i.dataset && i.
   if (i.dataset && i.dataset.pl) { PL=PL||plNow(); const k=i.dataset.pl; if (k==="due") { if (/^\d{4}-\d{2}-\d{2}$/.test(i.value)) PL.due=i.value } else if (k==="h") PL.h=Number(i.value); else PL.qty=Math.max(1,Math.min(99999,Math.round(Number(i.value)||P.qty))); drawPlan() }
   if (i.id==="date") pickDate=i.value||null;
   if (i.id==="who") { S.who=i.value.trim(); save() } });
+/* ══ 샘플 진행 탭(세션 74 · 전부 지어낸 자료 · AI 호출 없음 — 셈과 규칙만) ══ */
+const SMPX = (() => {
+  const SEED = {"oldDays":7,"repFrom":3,"stages":["dev","fit","pp","top"],"styles":[{"id":"s1","code":"SP-2701","buyer":1,"name":{"ko":"토트백","vi":"Túi tote","zh":"托特包","en":"Tote bag"},"colors":[{"id":"bk","hex":"#1c1c1c","name":{"ko":"블랙","vi":"Đen","zh":"黑色","en":"Black"}},{"id":"be","hex":"#d8c7a6","name":{"ko":"베이지","vi":"Be","zh":"米色","en":"Beige"}}]},{"id":"s2","code":"SP-2702","buyer":2,"name":{"ko":"백팩","vi":"Ba lô","zh":"双肩包","en":"Backpack"},"colors":[{"id":"nv","hex":"#1f2f4f","name":{"ko":"네이비","vi":"Xanh navy","zh":"藏青色","en":"Navy"}}]},{"id":"s3","code":"SP-2703","buyer":3,"name":{"ko":"다운재킷","vi":"Áo phao","zh":"羽绒服","en":"Down jacket"},"colors":[{"id":"kh","hex":"#7a7350","name":{"ko":"카키","vi":"Kaki","zh":"卡其色","en":"Khaki"}},{"id":"iv","hex":"#f1ead8","name":{"ko":"아이보리","vi":"Trắng ngà","zh":"象牙白","en":"Ivory"}}]},{"id":"s4","code":"SP-2704","buyer":4,"name":{"ko":"러닝화","vi":"Giày chạy bộ","zh":"跑鞋","en":"Running shoe"},"colors":[{"id":"wh","hex":"#f7f7f5","name":{"ko":"화이트","vi":"Trắng","zh":"白色","en":"White"}}]},{"id":"s5","code":"SP-2705","buyer":1,"name":{"ko":"슬링백","vi":"Túi đeo chéo","zh":"斜挎包","en":"Sling bag"},"colors":[{"id":"ol","hex":"#5d6b3a","name":{"ko":"올리브","vi":"Xanh ô liu","zh":"橄榄绿","en":"Olive"}}]},{"id":"s6","code":"SP-2706","buyer":5,"name":{"ko":"바람막이","vi":"Áo gió","zh":"防风外套","en":"Windbreaker"},"colors":[{"id":"gy","hex":"#8d9299","name":{"ko":"그레이","vi":"Xám","zh":"灰色","en":"Grey"}},{"id":"rd","hex":"#b3322f","name":{"ko":"레드","vi":"Đỏ","zh":"红色","en":"Red"}}]},{"id":"s7","code":"SP-2707","buyer":2,"name":{"ko":"파우치","vi":"Túi nhỏ","zh":"小包","en":"Pouch"},"colors":[{"id":"bk","hex":"#1c1c1c","name":{"ko":"블랙","vi":"Đen","zh":"黑色","en":"Black"}}]}],"notes":{"n1":{"ko":"손잡이 길이 2cm 길게","vi":"Quai dài thêm 2 cm","zh":"提手加长 2 厘米","en":"Handle 2 cm longer"},"n2":{"ko":"바닥 모서리 박음질이 비뚤음 — 다시","vi":"Đường may góc đáy bị lệch — làm lại","zh":"底角缝线歪 — 重做","en":"Bottom corner stitching uneven — redo"},"n3":{"ko":"어깨끈 폭 좁게(40 → 35mm)","vi":"Thu hẹp quai vai (40 → 35 mm)","zh":"肩带改窄(40 → 35mm)","en":"Narrower shoulder strap (40 → 35 mm)"},"n4":{"ko":"앞주머니 지퍼 색을 본체와 맞추기","vi":"Màu khóa kéo túi trước theo màu thân","zh":"前袋拉链颜色与包身一致","en":"Match front-pocket zipper colour to body"},"n5":{"ko":"소매 기장 1.5cm 줄이기","vi":"Giảm dài tay 1,5 cm","zh":"袖长减 1.5 厘米","en":"Shorten sleeve by 1.5 cm"},"n6":{"ko":"후드 둘레 크게 · 충전량 더","vi":"Vòng mũ rộng hơn · thêm lông","zh":"帽围加大 · 充绒量增加","en":"Wider hood opening · more fill"},"n7":{"ko":"밑단 조임끈 위치 옮기기","vi":"Dời vị trí dây rút gấu","zh":"下摆抽绳位置调整","en":"Move hem drawcord position"},"n8":{"ko":"로고 프린트 위치 1cm 위로","vi":"Nâng vị trí in logo lên 1 cm","zh":"印花标志上移 1 厘米","en":"Move logo print up 1 cm"},"n9":{"ko":"안감 원단 두께 얇게","vi":"Vải lót mỏng hơn","zh":"里布改薄","en":"Thinner lining fabric"}},"jobs":[{"style":"s1","color":"bk","rounds":[["dev",40,"ok",36,null,"free",0,0],["fit",30,"fix",26,"n1","bill",60,1],["fit",20,"fix",16,"n2","bill",60,1],["fit",12,"wait",null,null,"bill",60,0]]},{"style":"s1","color":"be","rounds":[["dev",38,"ok",35,null,"free",0,0],["fit",22,"ok",18,null,"bill",60,1],["pp",9,"wait",null,null,"free",0,0]]},{"style":"s2","color":"nv","rounds":[["dev",33,"fix",30,"n3","free",0,0],["dev",25,"ok",21,null,"bill",80,1],["fit",14,"fix",10,"n4","bill",80,0]]},{"style":"s3","color":"kh","rounds":[["dev",45,"ok",41,null,"free",0,0],["fit",34,"fix",31,"n5","bill",150,1],["fit",27,"fix",23,"n6","bill",150,1],["fit",19,"fix",15,"n7","bill",150,0],["fit",6,"wait",null,null,"bill",150,0]]},{"style":"s3","color":"iv","rounds":[["dev",44,"ok",41,null,"free",0,0],["fit",28,"ok",24,null,"bill",150,1],["pp",13,"ok",8,null,"free",0,0],["top",3,"wait",null,null,"free",0,0]]},{"style":"s4","color":"wh","rounds":[["dev",50,"ok",46,null,"bill",120,1],["fit",39,"ok",33,null,"bill",120,1],["pp",24,"ok",19,null,"free",0,0],["top",10,"ok",5,null,"free",0,0]]},{"style":"s5","color":"ol","rounds":[["dev",8,"wait",null,null,"bill",70,0]]},{"style":"s6","color":"gy","rounds":[["dev",21,"ok",17,null,"free",0,0],["fit",11,"fix",7,"n8","bill",90,0]]},{"style":"s6","color":"rd","rounds":[["dev",21,"ok",17,null,"free",0,0],["fit",5,"wait",null,null,"free",0,0]]},{"style":"s7","color":"bk","rounds":[["dev",16,"fix",13,"n9","free",0,0],["dev",4,"wait",null,null,"free",0,0]]}]};
+  const W = {
+   ko:{ tab:"⑧ 샘플 진행", h:"샘플 진행 — 모델별로 어디까지 왔나", fake:"지어낸 자료",
+    note:"화면을 보이려고 지어낸 바이어 · 스타일 · 금액입니다. 같은 스타일이라도 색상이 다르면 따로 봅니다. 숫자는 아래 장부에서 셈과 규칙만으로 나옵니다(AI 호출 없음).",
+    k_prog:"진행 중(스타일 · 색상 건)", k_sty:n=>`스타일 ${n}`, k_old:n=>`답을 ${n}일 이상 기다리는 것`, k_rep:n=>`같은 단계 ${n}차 이상 되풀이`, k_unpaid:"못 받은 샘플비 합계",
+    l_h:"모델별 진행", l_note:"오래 기다린 것 → 되풀이 많은 것 → 못 받은 샘플비 차례로 위에 옵니다. 줄을 누르면 차수 이력이 열립니다.",
+    go_add:"＋ 차수 더하기", more:"차수 이력 보기 ▾", close:"접기 ▴", buyer:"가상 바이어",
+    stg:{dev:"개발",fit:"핏",pp:"PP",top:"TOP"}, round:(s,n)=>`${s} ${n}차`,
+    now:x=>`지금 ${x}`, total:n=>`통틀어 ${n}번 보냄`, got:x=>`받은 샘플비 ${x}`,
+    s_done:"끝 · TOP 승인", s_wait:n=>`답 ${n}일째 기다림`, s_fix:"수정 요청 받음 · 다시 보낼 차례", s_next:x=>`승인 · 다음 ${x} 보낼 차례`,
+    t_rep:(s,n)=>`${s} ${n}차째`, t_unpaid:x=>`못 받은 샘플비 ${x}`, sent:d=>`${d} 보냄`, ans:d=>`${d} 답 받음`,
+    r_wait:n=>`기다림 ${n}일째`, r_ok:"승인", r_fix:"수정 요청", fixp:"수정 요청", note_ph:"수정 요청 요지",
+    fee:"샘플비", f_free:"무상", f_paid:"받음", f_unpaid:"못 받음", b_ok:"승인 받음", b_fix:"수정 요청 받음", b_paid:"샘플비 받음",
+    xlsx:"엑셀로 내려받기", reset:"샘플 자료 처음 값으로", q_reset:"샘플 진행에 적은 값을 지우고 처음의 지어낸 값으로 되돌릴까요?",
+    a_h:"차수 한 줄 더하기", a_style:"모델(스타일)", a_new:"＋ 새 모델", a_code:"스타일 코드", a_buyer:"바이어", a_color:"색상", a_newc:"＋ 새 색상", a_cname:"색상 이름",
+    a_date:"보낸 날", a_stage:"단계", a_res:"바이어 답", res:{wait:"아직 기다림",ok:"승인",fix:"수정 요청"},
+    a_fee:"샘플비", feeopt:{free:"무상",unpaid:"청구함 · 아직 못 받음",paid:"청구함 · 받음"}, a_amt:"금액(USD)",
+    hint:x=>`이 줄은 「${x}」로 들어갑니다.`, add:"더하기", saved:"더했습니다. 위 요약과 줄에 바로 반영됐습니다.",
+    need_new:"스타일 코드 · 바이어 · 색상 이름을 적어 주세요.", need_color:"색상 이름을 적어 주세요.", need_date:"보낸 날을 오늘까지의 날짜로 골라 주세요.", need_amt:"금액을 1 ~ 99999 사이 숫자로 적어 주세요.",
+    a_note:"적은 값은 이 기기(브라우저)에만 남습니다.",
+    x_cols:["바이어","스타일 코드","스타일","색상","단계","차수","보낸 날","바이어 답","답 받은 날","수정 요청 요지","샘플비","금액(USD)","받았는지"], x_note:"※ 지어낸 자료 — 실제 회사 · 바이어 · 금액이 아닙니다." },
+   vi:{ tab:"⑧ Tiến độ mẫu", h:"Tiến độ mẫu — từng mã hàng đang ở đâu", fake:"Dữ liệu giả định",
+    note:"Khách hàng · mã hàng · số tiền ở đây là dữ liệu giả định để minh họa màn hình. Cùng một mã hàng nhưng khác màu thì theo dõi riêng. Con số được tính từ sổ bên dưới chỉ bằng phép tính và quy tắc (không gọi AI).",
+    k_prog:"Đang làm (mã hàng · màu)", k_sty:n=>`${n} mã hàng`, k_old:n=>`Chờ trả lời từ ${n} ngày trở lên`, k_rep:n=>`Lặp lại từ lần ${n} trong cùng giai đoạn`, k_unpaid:"Tổng phí mẫu chưa thu",
+    l_h:"Tiến độ theo mã hàng", l_note:"Thứ tự: chờ lâu → lặp lại nhiều → phí mẫu chưa thu. Bấm vào dòng để xem lịch sử các lần gửi.",
+    go_add:"＋ Thêm lần gửi", more:"Xem lịch sử ▾", close:"Thu gọn ▴", buyer:"Khách mẫu",
+    stg:{dev:"Phát triển",fit:"Fit",pp:"PP",top:"TOP"}, round:(s,n)=>`${s} lần ${n}`,
+    now:x=>`Hiện tại: ${x}`, total:n=>`đã gửi tổng ${n} lần`, got:x=>`phí mẫu đã thu ${x}`,
+    s_done:"Xong · TOP đã duyệt", s_wait:n=>`Chờ trả lời ngày thứ ${n}`, s_fix:"Bị yêu cầu sửa · cần gửi lại", s_next:x=>`Đã duyệt · tiếp theo gửi ${x}`,
+    t_rep:(s,n)=>`${s} lần ${n}`, t_unpaid:x=>`Phí mẫu chưa thu ${x}`, sent:d=>`gửi ${d}`, ans:d=>`trả lời ${d}`,
+    r_wait:n=>`Chờ ngày thứ ${n}`, r_ok:"Đã duyệt", r_fix:"Yêu cầu sửa", fixp:"Yêu cầu sửa", note_ph:"Nội dung yêu cầu sửa",
+    fee:"Phí mẫu", f_free:"Miễn phí", f_paid:"đã thu", f_unpaid:"chưa thu", b_ok:"Đã được duyệt", b_fix:"Bị yêu cầu sửa", b_paid:"Đã thu phí mẫu",
+    xlsx:"Tải Excel", reset:"Đưa dữ liệu mẫu về ban đầu", q_reset:"Xóa các giá trị đã ghi ở tiến độ mẫu và trở về dữ liệu giả định ban đầu?",
+    a_h:"Thêm một lần gửi", a_style:"Mã hàng (style)", a_new:"＋ Mã hàng mới", a_code:"Mã style", a_buyer:"Khách hàng", a_color:"Màu", a_newc:"＋ Màu mới", a_cname:"Tên màu",
+    a_date:"Ngày gửi", a_stage:"Giai đoạn", a_res:"Trả lời của khách", res:{wait:"Chưa trả lời",ok:"Đã duyệt",fix:"Yêu cầu sửa"},
+    a_fee:"Phí mẫu", feeopt:{free:"Miễn phí",unpaid:"Đã tính phí · chưa thu",paid:"Đã tính phí · đã thu"}, a_amt:"Số tiền (USD)",
+    hint:x=>`Dòng này sẽ được ghi là 「${x}」.`, add:"Thêm", saved:"Đã thêm. Phần tóm tắt và các dòng ở trên đã cập nhật.",
+    need_new:"Hãy nhập mã style · khách hàng · tên màu.", need_color:"Hãy nhập tên màu.", need_date:"Hãy chọn ngày gửi (không sau hôm nay).", need_amt:"Hãy nhập số tiền từ 1 đến 99999.",
+    a_note:"Giá trị đã ghi chỉ lưu trên thiết bị (trình duyệt) này.",
+    x_cols:["Khách hàng","Mã style","Mã hàng","Màu","Giai đoạn","Lần","Ngày gửi","Trả lời","Ngày trả lời","Nội dung yêu cầu sửa","Phí mẫu","Số tiền (USD)","Đã thu chưa"], x_note:"※ Dữ liệu giả định — không phải công ty · khách hàng · số tiền thật." },
+   zh:{ tab:"⑧ 样品进度", h:"样品进度 — 每个款式做到哪一步", fake:"虚构数据",
+    note:"这里的客户 · 款式 · 金额都是为了演示画面而虚构的。同一款式颜色不同就分开看。数字只靠下面台账的计算和规则得出（不调用 AI）。",
+    k_prog:"进行中（款式 · 颜色）", k_sty:n=>`款式 ${n}`, k_old:n=>`等待回复 ${n} 天以上`, k_rep:n=>`同一阶段重复到第 ${n} 次以上`, k_unpaid:"未收样品费合计",
+    l_h:"各款式进度", l_note:"排序：等得久 → 重复多 → 未收样品费。点击一行可打开各次记录。",
+    go_add:"＋ 添加一次", more:"查看各次记录 ▾", close:"收起 ▴", buyer:"虚构客户",
+    stg:{dev:"开发样",fit:"试身样",pp:"PP样",top:"TOP样"}, round:(s,n)=>`${s} 第${n}次`,
+    now:x=>`目前 ${x}`, total:n=>`共寄出 ${n} 次`, got:x=>`已收样品费 ${x}`,
+    s_done:"完成 · TOP 已确认", s_wait:n=>`等待回复第 ${n} 天`, s_fix:"收到修改要求 · 需重新寄", s_next:x=>`已确认 · 下一步寄${x}`,
+    t_rep:(s,n)=>`${s} 第${n}次`, t_unpaid:x=>`未收样品费 ${x}`, sent:d=>`${d} 寄出`, ans:d=>`${d} 收到回复`,
+    r_wait:n=>`等待第 ${n} 天`, r_ok:"确认", r_fix:"要求修改", fixp:"修改要求", note_ph:"修改要求要点",
+    fee:"样品费", f_free:"免费", f_paid:"已收", f_unpaid:"未收", b_ok:"已确认", b_fix:"收到修改要求", b_paid:"样品费已收",
+    xlsx:"下载 Excel", reset:"样品数据恢复初始值", q_reset:"要清除样品进度里填写的内容，恢复到最初的虚构数据吗？",
+    a_h:"添加一次寄样", a_style:"款式", a_new:"＋ 新款式", a_code:"款号", a_buyer:"客户", a_color:"颜色", a_newc:"＋ 新颜色", a_cname:"颜色名称",
+    a_date:"寄出日期", a_stage:"阶段", a_res:"客户回复", res:{wait:"还在等",ok:"确认",fix:"要求修改"},
+    a_fee:"样品费", feeopt:{free:"免费",unpaid:"已请款 · 未收到",paid:"已请款 · 已收到"}, a_amt:"金额(USD)",
+    hint:x=>`这一行将记为「${x}」。`, add:"添加", saved:"已添加。上面的汇总和各行已更新。",
+    need_new:"请填写款号 · 客户 · 颜色名称。", need_color:"请填写颜色名称。", need_date:"请选择寄出日期（不晚于今天）。", need_amt:"请填写 1 ~ 99999 之间的金额。",
+    a_note:"填写的内容只保存在这台设备（浏览器）里。",
+    x_cols:["客户","款号","款式","颜色","阶段","次数","寄出日期","客户回复","回复日期","修改要求要点","样品费","金额(USD)","是否收到"], x_note:"※ 虚构数据 — 不是真实的公司 · 客户 · 金额。" },
+   en:{ tab:"⑧ Samples", h:"Sample progress — where each style stands", fake:"Made-up data",
+    note:"Buyers, styles and amounts here are made up to show the screen. The same style in a different colour is tracked separately. The numbers come from the ledger below by arithmetic and rules only (no AI call).",
+    k_prog:"In progress (style · colour)", k_sty:n=>`${n} styles`, k_old:n=>`Waiting ${n}+ days for a reply`, k_rep:n=>`Round ${n} or more in the same stage`, k_unpaid:"Unpaid sample fees",
+    l_h:"Progress by style", l_note:"Order: long waits → many repeats → unpaid sample fees. Tap a row to open its round history.",
+    go_add:"＋ Add a round", more:"Round history ▾", close:"Close ▴", buyer:"Sample buyer",
+    stg:{dev:"Proto",fit:"Fit",pp:"PP",top:"TOP"}, round:(s,n)=>`${s} #${n}`,
+    now:x=>`Now ${x}`, total:n=>`sent ${n} time${n===1?"":"s"} in all`, got:x=>`fees received ${x}`,
+    s_done:"Done · TOP approved", s_wait:n=>`Waiting ${n} day${n===1?"":"s"}`, s_fix:"Changes requested · resend due", s_next:x=>`Approved · ${x} is next`,
+    t_rep:(s,n)=>`${s} round ${n}`, t_unpaid:x=>`Unpaid fee ${x}`, sent:d=>`sent ${d}`, ans:d=>`reply ${d}`,
+    r_wait:n=>`Waiting ${n}d`, r_ok:"Approved", r_fix:"Changes requested", fixp:"Requested change", note_ph:"What the buyer asked to change",
+    fee:"Sample fee", f_free:"Free", f_paid:"received", f_unpaid:"not received", b_ok:"Got approval", b_fix:"Got change request", b_paid:"Fee received",
+    xlsx:"Download Excel", reset:"Reset sample data", q_reset:"Clear what you entered in Samples and go back to the made-up starting data?",
+    a_h:"Add one round", a_style:"Style", a_new:"＋ New style", a_code:"Style code", a_buyer:"Buyer", a_color:"Colour", a_newc:"＋ New colour", a_cname:"Colour name",
+    a_date:"Date sent", a_stage:"Stage", a_res:"Buyer reply", res:{wait:"Still waiting",ok:"Approved",fix:"Changes requested"},
+    a_fee:"Sample fee", feeopt:{free:"Free",unpaid:"Charged · not received",paid:"Charged · received"}, a_amt:"Amount (USD)",
+    hint:x=>`This row will be recorded as “${x}”.`, add:"Add", saved:"Added. The summary and rows above are updated.",
+    need_new:"Enter the style code, buyer and colour name.", need_color:"Enter the colour name.", need_date:"Pick a sent date no later than today.", need_amt:"Enter an amount between 1 and 99999.",
+    a_note:"What you enter stays on this device (browser) only.",
+    x_cols:["Buyer","Style code","Style","Colour","Stage","Round","Date sent","Buyer reply","Reply date","Requested change","Sample fee","Amount (USD)","Received"], x_note:"※ Made-up data — not a real company, buyer or amount." }
+  };
+  const KEY2 = "demo_smp_v1", OLD = SEED.oldDays, REP = SEED.repFrom, STG = SEED.stages;
+  const w = () => W[S.lang] || W.ko, tx = v => v == null ? "" : typeof v === "string" ? v : (v[S.lang] || v.ko || "");
+  const today = () => ymd(new Date()), dago = n => ymd(addD(new Date(), -n));
+  const days = d => Math.max(0, Math.round((parse(today()) - parse(d)) / 864e5));
+  const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+  function fresh2(){ let q = 0; const rounds = [];
+    for (const j of SEED.jobs) for (const r of j.rounds) { q++; rounds.push({id:"r"+q, style:j.style, color:j.color, stage:r[0], date:dago(r[1]), res:r[2], ans:r[3]==null?null:dago(r[3]), note:r[4]?SEED.notes[r[4]]:"", fee:r[5], amt:r[6]||0, paid:!!r[7], seq:q}) }
+    return {v:1, made:today(), styles:JSON.parse(JSON.stringify(SEED.styles)), rounds} }
+  let M; try { M = JSON.parse(localStorage.getItem(KEY2)) } catch(e){}
+  if (!M || M.v !== 1 || !Array.isArray(M.rounds) || !Array.isArray(M.styles)) M = fresh2();
+  const keep = () => { try { localStorage.setItem(KEY2, JSON.stringify(M)) } catch(e){} }; keep();
+
+  /* ── 셈 ── */
+  function jobs(){ const by = new Map();
+    for (const r of [...M.rounds].sort((a,b) => a.date.localeCompare(b.date) || a.seq-b.seq)){ const k = r.style+"|"+r.color; if (!by.has(k)) by.set(k, []); by.get(k).push(r) }
+    const out = [];
+    for (const [k, rs] of by){ const st = M.styles.find(s => s.id===rs[0].style), col = st && st.colors.find(c => c.id===rs[0].color); if (!col) continue;
+      const cnt = {}, list = rs.map(r => ({r, n:(cnt[r.stage] = (cnt[r.stage]||0)+1)})), last = list[list.length-1], lr = last.r;
+      const done = lr.res==="ok" && lr.stage===STG[STG.length-1], wait = lr.res==="wait" ? days(lr.date) : null;
+      let rep = 0, repStage = null; for (const s of STG) if ((cnt[s]||0) > rep) { rep = cnt[s]; repStage = s }
+      out.push({k, st, col, list, last, done, wait, old: wait!=null && wait>=OLD, rep, repStage,
+        unpaid: rs.reduce((a,r) => a + (r.fee==="bill" && !r.paid ? r.amt : 0), 0), paid: rs.reduce((a,r) => a + (r.fee==="bill" && r.paid ? r.amt : 0), 0)}) }
+    const rank = j => j.done ? 4 : j.old ? 0 : j.rep>=REP ? 1 : j.unpaid>0 ? 2 : 3;
+    return out.sort((a,b) => { const ra = rank(a), d = ra - rank(b); if (d) return d;
+      return (ra===1 ? b.rep-a.rep : ra===2 ? b.unpaid-a.unpaid : 0) || (b.wait||0)-(a.wait||0) || b.rep-a.rep || b.unpaid-a.unpaid || a.k.localeCompare(b.k) }) }
+  function summary(J){ const P_ = J.filter(j => !j.done);
+    return {prog:P_.length, styles:new Set(P_.map(j => j.st.id)).size, old:P_.filter(j => j.old).length, rep:P_.filter(j => j.rep>=REP).length, unpaid:J.reduce((a,j) => a+j.unpaid, 0)} }
+
+  /* ── 화면 ── */
+  let open = null, flash = null, msg = "", F = null;
+  const F0 = () => ({style:M.styles.length ? M.styles[0].id : "+", color:"", stage:STG[0], date:today(), res:"wait", note:"", fee:"free", amt:"", code:"", buyer:"", cname:""});
+  const sw2 = c => c && /^#[0-9a-f]{6}$/i.test(c.hex||"") ? `<span class="sw" style="background:${c.hex}"></span>` : "";
+  const buyerOf = st => typeof st.buyer === "number" ? w().buyer + " " + st.buyer : st.buyer;
+  const styleNm = st => esc(st.code) + (tx(st.name) ? " · " + esc(tx(st.name)) : "");
+  const rlabel = (stage, n) => w().round(w().stg[stage] || stage, n);
+  function status(j){ const t = w(), lr = j.last.r;
+    if (j.done) return ["ok", t.s_done];
+    if (lr.res==="wait") return [j.old ? "bad" : "none", t.s_wait(j.wait)];
+    if (lr.res==="fix") return ["warn", t.s_fix];
+    return ["ok", t.s_next(t.stg[STG[STG.indexOf(lr.stage)+1]])] }
+  function roundHtml(x){ const r = x.r, t = w(), d = s => s ? s.slice(5) : "";
+    const res = r.res==="wait" ? `<span class="pill v-${days(r.date)>=OLD?"bad":"none"}">${t.r_wait(days(r.date))}</span>` : r.res==="ok" ? `<span class="pill v-ok">${t.r_ok}</span>` : `<span class="pill v-warn">${t.r_fix}</span>`;
+    const fee = r.fee==="free" ? t.f_free : `${usd(r.amt)} · ${r.paid ? t.f_paid : `<b style="color:var(--bad)">${t.f_unpaid}</b>`}`;
+    return `<div class="smr" data-smrid="${esc(r.id)}"><div class="top"><span><b>${rlabel(r.stage, x.n)}</b> <span class="small">${t.sent(d(r.date))}${r.ans ? ` · ${t.ans(d(r.ans))}` : ""}</span></span>${res}</div>
+      ${r.res==="fix" ? (typeof r.note==="string" ? `<input class="smn" data-smn="${esc(r.id)}" maxlength="60" placeholder="${t.note_ph}" value="${esc(r.note)}" aria-label="${t.note_ph}">` : `<div class="smnote">${t.fixp}: ${esc(tx(r.note))}</div>`) : ""}
+      <div class="small">${t.fee}: ${fee}</div>
+      <div class="smb">${r.res==="wait" ? `<button class="btn" data-sma="${esc(r.id)}|ok">${t.b_ok}</button><button class="btn" data-sma="${esc(r.id)}|fix">${t.b_fix}</button>` : ""}${r.fee==="bill" && !r.paid ? `<button class="btn" data-smp="${esc(r.id)}">${t.b_paid}</button>` : ""}<button class="btn" data-smd="${esc(r.id)}">${L().del}</button></div></div>` }
+  function rowHtml(j){ const t = w(), [cls, txt] = status(j), isOpen = open===j.k, tags = [];
+    if (!j.done && j.rep>=REP) tags.push(`<span class="smtag w">${t.t_rep(t.stg[j.repStage], j.rep)}</span>`);
+    if (j.unpaid>0) tags.push(`<span class="smtag b">${t.t_unpaid(usd(j.unpaid))}</span>`);
+    return `<div class="st smj ${flash && j.list.some(x => x.r.id===flash) ? "flash" : ""}" data-smk="${esc(j.k)}"><button class="smh" data-smo="${esc(j.k)}" aria-expanded="${isOpen}">
+      <span class="top"><span><b>${styleNm(j.st)}</b> <span class="smc">${sw2(j.col)}${esc(tx(j.col.name))}</span></span><span class="pill v-${cls}">${txt}</span></span>
+      <span class="small smline">${esc(buyerOf(j.st))} · ${t.now(rlabel(j.last.r.stage, j.last.n))} · ${t.total(j.list.length)}${j.paid ? ` · ${t.got(usd(j.paid))}` : ""}</span>
+      ${tags.length ? `<span class="smtags">${tags.join("")}</span>` : ""}<span class="small smmore">${isOpen ? t.close : t.more}</span></button>
+      ${isOpen ? `<div class="smd">${[...j.list].reverse().map(roundHtml).join("")}</div>` : ""}</div>` }
+  function draw(){ const t = w(); if (!F) F = F0(); const J = jobs(), sum = summary(J);
+    const st = F.style==="+" ? null : M.styles.find(s => s.id===F.style);
+    if (!st) F.style = "+"; else if (F.color!=="+" && !st.colors.some(c => c.id===F.color)) F.color = st.colors[0].id;
+    const newCol = !st || F.color==="+", nth = st && !newCol ? M.rounds.filter(r => r.style===st.id && r.color===F.color && r.stage===F.stage).length + 1 : 1;
+    const pick = (keys, cur, attr, lab) => `<div class="pick">${keys.map(k => `<button data-${attr}="${k}" class="${k===cur?"on":""}">${lab[k]}</button>`).join("")}</div>`;
+    $("p_smp").innerHTML = `<div class="card"><h2>${t.h} <span class="tag" id="sm_fake">${t.fake}</span></h2><p class="small">${t.note}</p>
+      <div class="kpis"><div class="kpi"><b><i id="smk_prog" style="font-style:normal">${sum.prog}</i> <small>${t.k_sty(`<i id="smk_sty" style="font-style:normal">${sum.styles}</i>`)}</small></b><span>${t.k_prog}</span></div>
+      <div class="kpi"><b id="smk_old" style="${sum.old?"color:var(--bad)":""}">${sum.old}</b><span>${t.k_old(OLD)}</span></div>
+      <div class="kpi"><b id="smk_rep" style="${sum.rep?"color:var(--warn)":""}">${sum.rep}</b><span>${t.k_rep(REP)}</span></div>
+      <div class="kpi"><b id="smk_unpaid" style="${sum.unpaid?"color:var(--bad)":""}">${usd(sum.unpaid)}</b><span>${t.k_unpaid}</span></div></div></div>
+      <div class="card"><div class="head" style="justify-content:space-between"><h2 style="margin:0">${t.l_h}</h2><button class="btn" id="sm_go">${t.go_add}</button></div><p class="small" style="margin:8px 0 4px">${t.l_note}</p>
+      <div id="sm_list">${J.map(rowHtml).join("")}</div>
+      <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="sm_xlsx">${t.xlsx}</button><button class="btn" id="sm_reset">${t.reset}</button></p></div>
+      <div class="card" id="sm_form"><h2>${t.a_h}</h2>
+      <label for="sm_style">${t.a_style}</label><select id="sm_style">${M.styles.map(s => `<option value="${esc(s.id)}" ${s.id===F.style?"selected":""}>${styleNm(s)} (${esc(buyerOf(s))})</option>`).join("")}<option value="+" ${!st?"selected":""}>${t.a_new}</option></select>
+      ${!st ? `<div class="row"><div><label for="sm_code">${t.a_code}</label><input id="sm_code" maxlength="24" autocomplete="off" value="${esc(F.code)}"></div><div><label for="sm_buyer">${t.a_buyer}</label><input id="sm_buyer" maxlength="24" autocomplete="off" value="${esc(F.buyer)}"></div></div>` : ""}
+      <div class="row"><div><label for="${st?"sm_color":"sm_cname"}">${t.a_color}</label>${st ? `<select id="sm_color">${st.colors.map(c => `<option value="${esc(c.id)}" ${c.id===F.color?"selected":""}>${esc(tx(c.name))}</option>`).join("")}<option value="+" ${F.color==="+"?"selected":""}>${t.a_newc}</option></select>` : ""}${newCol ? `<input id="sm_cname" maxlength="20" autocomplete="off" placeholder="${t.a_cname}" aria-label="${t.a_cname}" value="${esc(F.cname)}" style="${st?"margin-top:6px":""}">` : ""}</div>
+      <div><label for="sm_date">${t.a_date}</label><input type="date" id="sm_date" value="${esc(F.date)}" max="${today()}"></div></div>
+      <label>${t.a_stage}</label>${pick(STG, F.stage, "sms", t.stg)}
+      <p class="small" id="sm_hint" style="margin:6px 0 0">${t.hint(rlabel(F.stage, nth))}</p>
+      <label>${t.a_res}</label>${pick(["wait","ok","fix"], F.res, "smres", t.res)}
+      ${F.res==="fix" ? `<label for="sm_note">${t.note_ph}</label><input id="sm_note" maxlength="60" autocomplete="off" value="${esc(F.note)}">` : ""}
+      <label>${t.a_fee}</label>${pick(["free","unpaid","paid"], F.fee, "smfee", t.feeopt)}
+      ${F.fee!=="free" ? `<label for="sm_amt">${t.a_amt}</label><input id="sm_amt" type="number" inputmode="decimal" min="1" max="99999" step="1" autocomplete="off" value="${esc(F.amt)}">` : ""}
+      <p class="msg ${msg==="ok"?"ok":"bad"}" id="sm_msg">${msg==="ok" ? t.saved : msg}</p><button class="big" id="sm_add">${t.add}</button>
+      <p class="small" style="margin:10px 0 0">${t.a_note}</p></div>`;
+  }
+
+  /* ── 엑셀(.xlsx) 쓰기 — 압축 없이 묶기(zip) + XML. 세션 72 의 ERP 시안에 있던 것을 빌려 옴 ── */
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0 } return t })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i=0;i<u.length;i++) c = CRC_T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0 };
+  function zipStore(files){
+    const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+    for (const [name, text] of files){ const nb = te.encode(name), d = te.encode(text), crc = crc32(d);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,0,true); h.setUint16(12,0x21,true);
+      h.setUint32(14,crc,true); h.setUint32(18,d.length,true); h.setUint32(22,d.length,true); h.setUint16(26,nb.length,true); h.setUint16(28,0,true);
+      parts.push(new Uint8Array(h.buffer), nb, d);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,0,true); c.setUint16(14,0x21,true);
+      c.setUint32(16,crc,true); c.setUint32(20,d.length,true); c.setUint32(24,d.length,true); c.setUint16(28,nb.length,true); c.setUint32(42,off,true);
+      cen.push(new Uint8Array(c.buffer), nb); off += 30 + nb.length + d.length }
+    const clen = cen.reduce((a,x) => a + x.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,clen,true); end.setUint32(16,off,true);
+    const all = [...parts, ...cen, new Uint8Array(end.buffer)], out = new Uint8Array(all.reduce((a,x) => a + x.length, 0)); let p = 0; for (const x of all){ out.set(x,p); p += x.length }
+    return out }
+  const colName = i => { let s = ""; for (i++; i > 0; i = Math.floor((i-1)/26)) s = String.fromCharCode(65 + (i-1)%26) + s; return s };
+  const xesc = s => String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  function xlsxWrite(rows, widths){
+    let sh = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+    sh += "<cols>" + widths.map((wd,i) => `<col min="${i+1}" max="${i+1}" width="${wd}" customWidth="1"/>`).join("") + "</cols><sheetData>";
+    rows.forEach((row, r) => { let cs = "";
+      for (let c = 0; c < row.length; c++){ const v = row[c]; if (v === "" || v == null) continue; const ref = colName(c) + (r+1);
+        cs += typeof v === "number" ? `<c r="${ref}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>` }
+      if (cs) sh += `<row r="${r+1}">${cs}</row>` });
+    sh += "</sheetData></worksheet>";
+    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    return zipStore([
+      ["[Content_Types].xml", X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+      ["_rels/.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Samples" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ["xl/_rels/workbook.xml.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+      ["xl/worksheets/sheet1.xml", sh]]) }
+  function exportRows(){ const t = w(), rows = [[t.x_note], t.x_cols];
+    for (const j of jobs().sort((a,b) => a.k.localeCompare(b.k))) for (const x of j.list){ const r = x.r;
+      rows.push([buyerOf(j.st), j.st.code, tx(j.st.name), tx(j.col.name), t.stg[r.stage] || r.stage, x.n, r.date, t.res[r.res], r.ans || "", r.res==="fix" ? tx(r.note) : "",
+        r.fee==="free" ? t.f_free : t.fee, r.fee==="bill" ? r.amt : "", r.fee==="bill" ? (r.paid ? t.f_paid : t.f_unpaid) : ""]) }
+    return rows }
+  function download(){ const bytes = xlsxWrite(exportRows(), [16,12,16,12,12,7,12,14,12,36,10,12,12]), name = "stitchon_samples_demo.xlsx";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
+
+  /* ── 누르기 · 적기 ── */
+  const uid = () => "u" + Date.now().toString(36) + Math.floor(Math.random()*1296).toString(36);
+  function add(){ const t = w(); let st = F.style==="+" ? null : M.styles.find(s => s.id===F.style);
+    const cname = F.cname.trim(), code = F.code.trim(), buyer = F.buyer.trim(), amt = Number(F.amt);
+    if (!st && (!code || !buyer || !cname)) { msg = t.need_new; return draw() }
+    if (st && F.color==="+" && !cname) { msg = t.need_color; return draw() }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(F.date) || isNaN(parse(F.date)) || F.date > today()) { msg = t.need_date; return draw() }
+    if (F.fee!=="free" && (!(amt >= 1) || amt > 99999)) { msg = t.need_amt; return draw() }
+    if (!st) { st = {id:uid(), code, name:"", buyer, colors:[]}; M.styles.push(st) }
+    let col = st.colors.find(c => c.id===F.color); if (!col) { col = {id:uid(), name:cname, hex:""}; st.colors.push(col) }
+    const id = uid(), seq = M.rounds.reduce((a,r) => Math.max(a, r.seq||0), 0) + 1;
+    M.rounds.push({id, style:st.id, color:col.id, stage:F.stage, date:F.date, res:F.res, ans:F.res==="wait" ? null : today(), note:F.res==="fix" ? F.note.trim() : "", fee:F.fee==="free" ? "free" : "bill", amt:F.fee==="free" ? 0 : Math.round(amt*100)/100, paid:F.fee==="paid", seq});
+    keep(); F = {...F0(), style:st.id, color:col.id, stage:F.stage}; open = st.id+"|"+col.id; flash = id; msg = "ok"; draw() }
+  document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !b.closest("#p_smp")) return; const d = b.dataset;
+    if (d.smo) { open = open===d.smo ? null : d.smo; flash = null; return draw() }
+    if (d.sms) { F.stage = d.sms; msg = ""; return draw() }
+    if (d.smres) { F.res = d.smres; msg = ""; return draw() }
+    if (d.smfee) { F.fee = d.smfee; msg = ""; return draw() }
+    if (d.sma) { const [id, res] = d.sma.split("|"), r = M.rounds.find(x => x.id===id); if (r) { r.res = res; r.ans = today(); if (res==="fix") r.note = "" } keep(); flash = null; return draw() }
+    if (d.smp) { const r = M.rounds.find(x => x.id===d.smp); if (r) r.paid = true; keep(); flash = null; return draw() }
+    if (d.smd) { M.rounds = M.rounds.filter(x => x.id!==d.smd); keep(); flash = null; return draw() }
+    if (b.id==="sm_go") { const f = $("sm_form"); if (f) f.scrollIntoView({behavior:"smooth", block:"start"}); return }
+    if (b.id==="sm_xlsx") return download();
+    if (b.id==="sm_reset") { if (confirm(w().q_reset)) { M = fresh2(); keep(); F = null; open = null; flash = null; msg = ""; draw() } return }
+    if (b.id==="sm_add") return add() });
+  document.addEventListener("input", e => { const i = e.target; if (!i.closest || !i.closest("#p_smp")) return;
+    const k = {sm_code:"code", sm_buyer:"buyer", sm_cname:"cname", sm_note:"note", sm_amt:"amt"}[i.id]; if (k) F[k] = i.value;
+    if (i.dataset.smn) { const r = M.rounds.find(x => x.id===i.dataset.smn); if (r) { r.note = i.value.slice(0,60); keep() } } });
+  document.addEventListener("change", e => { const i = e.target; if (!i.closest || !i.closest("#p_smp")) return;
+    if (i.id==="sm_style") { F.style = i.value; F.color = ""; F.cname = ""; msg = ""; return draw() }
+    if (i.id==="sm_color") { F.color = i.value; msg = ""; return draw() }
+    if (i.id==="sm_date") { F.date = i.value; return } });
+  return {draw, tab:() => w().tab, jobs, summary, state:() => M, form:() => F};
+})();
+function drawSmp(){ SMPX.draw() }
 draw();
 </script>
 </body></html>
