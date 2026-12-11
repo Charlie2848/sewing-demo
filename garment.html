@@ -74,7 +74,7 @@ th{color:var(--sub);font-weight:600;font-size:11.5px;letter-spacing:.04em}td.n,t
 .ba img{display:block;width:calc(100% + 28px);margin:-14px -14px 12px;aspect-ratio:16/8;object-fit:cover;border-radius:12px 12px 0 0}
 .ba h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
 .ba>div:last-child h3{color:var(--gold2)}
-@media(max-width:560px){.ba{grid-template-columns:1fr}header h1{font-size:26px}header .sub{font-size:14px}.hero{background-position:62% center}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px 12px}.kpi b{font-size:25px}.card h2{font-size:19px}.verdict{font-size:21px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:9px 4px}}
+@media(max-width:560px){.hero h1,.hero .sub{text-shadow:0 0 3px rgba(9,24,40,.95),0 1px 10px rgba(9,24,40,.9)}.ba{grid-template-columns:1fr}header h1{font-size:26px}header .sub{font-size:14px}.hero{background-position:62% center}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px 12px}.kpi b{font-size:25px}.card h2{font-size:19px}.verdict{font-size:21px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:9px 4px}}
 .staff{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}.staff input{width:64px;text-align:center;padding:7px}
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#f3eee4;color:#8a6c3f;margin-left:6px;font-weight:600}
 footer{max-width:920px;margin:0 auto;padding:4px 18px 34px;font-size:11.5px;color:var(--sub);line-height:1.7}
@@ -100,6 +100,7 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
 const P = {"id": "dj", "seedNo": 2601, "order": "DEMO-J001", "qty": 1250, "dueWd": 15, "product": {"ko": "숏 다운 재킷(지어낸 제품)", "vi": "Áo khoác lông vũ ngắn (giả định)"}, "unit": {"ko": "벌", "vi": "chiếc"}, "foot": {"ko": "소매는 한 벌(두 장)을 1로 셉니다.", "vi": "Tay áo: một đôi (2 chiếc) tính là 1."}, "lines": [{"id": "A", "n": 8, "stages": ["front", "back"], "who": "가상 반장 A"}, {"id": "B", "n": 3, "stages": ["sleeve", "collar"], "who": "가상 반장 B"}, {"id": "C", "n": 6, "stages": ["lining", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 2, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "front", "ko": "앞판", "vi": "Thân trước", "kind": "part", "ops": [["퀼팅 박기", "May chần", 330], ["다운 충전(칸마다)", "Nhồi lông vũ (từng ô)", 225], ["충전구 막기", "May kín miệng nhồi", 90], ["지퍼 테이프 달기", "Tra băng khóa kéo", 135], ["주머니 달기", "Tra túi", 210]]}, {"id": "back", "ko": "뒤판", "vi": "Thân sau", "kind": "part", "ops": [["퀼팅 박기", "May chần", 300], ["다운 충전(칸마다)", "Nhồi lông vũ (từng ô)", 210], ["충전구 막기", "May kín miệng nhồi", 85]]}, {"id": "sleeve", "ko": "소매", "vi": "Tay áo", "kind": "part", "tag": {"ko": "한 벌", "vi": "một đôi"}, "ops": [["퀼팅 박기", "May chần", 270], ["다운 충전(칸마다)", "Nhồi lông vũ (từng ô)", 195], ["충전구 막기", "May kín miệng nhồi", 75], ["소매 끝 시보리 달기", "Tra bo tay", 165]]}, {"id": "collar", "ko": "칼라", "vi": "Cổ áo", "kind": "part", "ops": [["겉 · 안 박기", "May ngoài · trong", 105], ["뒤집어 누름 박기", "Lộn và mí", 90], ["다운 충전", "Nhồi lông vũ", 60]]}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 225], ["라벨 달기", "Tra nhãn", 60], ["안주머니 달기", "Tra túi trong", 135]]}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["어깨 잇기", "Ráp vai", 120], ["소매 달기", "Tra tay", 240], ["옆선 · 소매 밑 박기", "May sườn · bụng tay", 210], ["칼라 달기", "Tra cổ", 165], ["안감 합치기", "Ráp lót vào thân", 270], ["밑단 마무리", "Hoàn tất lai", 135]]}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 정리", "Cắt chỉ", 90], ["검사", "Kiểm hàng", 135], ["접기 · 포장", "Gấp · đóng gói", 75]]}], "seed": {"front": [96, 5, 0], "back": [100, 5, 0], "sleeve": [63, 4, 0], "collar": [98, 6, 0], "lining": [92, 5, 0], "assy": [61, 4, 1], "pack": [60, 4, 2]}};
 
 /* ── 글(한국어 · 베트남어) ── */
+const U = () => nm(P.unit);
 const T = {
  ko:{
   demo:"데모 — 화면을 보이려고 지어낸 자료입니다. 실제 회사 · 제품 · 생산 숫자가 아닙니다.",
@@ -124,18 +125,18 @@ const T = {
   v:{ok:"정상",warn:"주의",bad:"납기 위험",done:"다 만듦",few:"실적 부족"},
   k_cum:u=>`지금까지 완성(${u})`, k_need:u=>`하루 필요(${u})`, k_mean:u=>`실제 하루 평균(${u})`, k_pj:u=>`납기까지 예상(${u}, 95%)`, k_left:"남은 근무일", k_due:"납기일",
   a_h:"🚨 먼저 볼 것", a_none:"지금 짚을 문제가 없습니다.",
-  a_short:(s,a,b)=>`<b>${s}</b> — 이 속도면 납기에 ${a} ~ ${b}개가 모자랍니다.`,
-  a_maybe:(s,b)=>`<b>${s}</b> — 납기에 맞을 수도, 최대 ${b}개 모자랄 수도 있습니다.`,
-  a_ord:(s,c,p,pc)=>`<b>${s}</b> 누적 ${c}개가 앞 단계 「${p}」 누적 ${pc}개보다 많습니다. 앞 단계 없이는 만들 수 없으니 어느 한쪽이 빠졌거나 잘못 적힌 숫자입니다.`,
-  a_over:(s,c,q)=>`<b>${s}</b> 누적 ${c}개가 오더 수량 ${q}개를 넘었습니다. 더 만든 것인지 잘못 적은 것인지 확인이 필요합니다.`,
-  a_z:(l,s,v,up,m)=>`<b>${l} 라인 · ${s}</b> — 마지막 날 ${v}개는 평소(${m}개 안팎)보다 ${up?"너무 많습니다":"너무 적습니다"}. 잘못 적었거나 무슨 일이 있었는지 확인하세요.`,
-  a_lag:(a,ac,b,bc,d)=>`가장 뒤처진 부위: <b>${a}</b>(누적 ${ac}) — 조립을 붙잡습니다. 가장 앞선 부위 ${b}(${bc}): ${d}개가 조립을 기다리며 쌓여 있습니다.`,
-  a_cap:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력은 약 ${c}개분인데 납기에 맞추려면 ${n}개분이 필요합니다. 사람을 더 넣지 않으면 밀립니다.`,
-  a_capw:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력 약 ${c}개분이 필요한 ${n}개분에 빠듯합니다.`,
+  a_short:(s,a,b)=>`<b>${s}</b> — 이 속도면 납기에 ${a} ~ ${b}${U()} 부족합니다.`,
+  a_maybe:(s,b)=>`<b>${s}</b> — 납기에 맞을 수도, 최대 ${b}${U()} 부족할 수도 있습니다.`,
+  a_ord:(s,c,p,pc)=>`<b>${s}</b> 누적이 ${c}${U()}로 앞 단계 「${p}」 누적 ${pc}${U()}보다 많습니다. 앞 단계 없이는 만들 수 없으니 어느 한쪽이 빠졌거나 잘못 적힌 숫자입니다.`,
+  a_over:(s,c,q)=>`<b>${s}</b> 누적이 ${c}${U()}로 오더 수량(${q}${U()})보다 많습니다. 더 만든 것인지 잘못 적은 것인지 확인이 필요합니다.`,
+  a_z:(l,s,v,up,m)=>`<b>${l} 라인 · ${s}</b> — 마지막 날 ${v}${U()}, 평소(${m}${U()} 안팎)보다 ${up?"너무 많습니다":"너무 적습니다"}. 잘못 적었거나 무슨 일이 있었는지 확인하세요.`,
+  a_lag:(a,ac,b,bc,d)=>`가장 뒤처진 부위: <b>${a}</b>(누적 ${ac}) — 조립을 붙잡습니다. 가장 앞선 부위 ${b}(${bc}): 조립을 기다리며 쌓인 수 ${d}${U()}.`,
+  a_cap:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력은 약 ${c}${U()}분인데 납기에 맞추려면 ${n}${U()}분이 필요합니다. 사람을 더 넣지 않으면 밀립니다.`,
+  a_capw:(l,h,c,n)=>`<b>${l} 라인</b> — 인원 ${h}명의 하루 능력 약 ${c}${U()}분이 필요한 ${n}${U()}분에 빠듯합니다.`,
   s_h:"부위 · 단계별 진행", s_line:(c,q,m,s)=>`누적 ${c} / ${q} · 하루 평균 ${m}${s?" ±"+s:""}`, s_pj:(a,b)=>`납기까지 예상 ${a} ~ ${b}`, s_fin:(d,k)=>`이 속도면 ${d}에 다 만듦(납기 ${k})`, s_few:"실적이 3일치 미만이라 예상을 내지 않습니다.",
   lg:["지금까지 만든 수","납기까지 예상 범위(95%)","오더 수량"],
   l_h:"라인별", lth:["라인","인원","맡은 일 — 마지막 날 / 하루 평균"],
-  o_h:"공정 · 인원 — 공정표와 하루 능력", o_staff:"인원(명)", o_sam:(m)=>`한 개 만드는 시간 합 ${m}분`, o_cap:(a,b)=>`하루 능력 약 ${a} ~ ${b}개분`, o_need:n=>`납기에 맞추려면 하루 ${n}개분`,
+  o_h:"공정 · 인원 — 공정표와 하루 능력", o_staff:"인원(명)", o_sam:(m)=>`한 ${U()} 만드는 시간 합 ${m}분`, o_cap:(a,b)=>`하루 능력 약 ${a} ~ ${b}${U()}분`, o_need:n=>`납기에 맞추려면 하루 ${n}${U()}분`,
   oth:["공정","시간(초)"], o_note:"공정 시간은 지어낸 값입니다. 실제로는 공정분석표의 시간을 쓰고, 현장에서 잰 시간이 들어오면 그 값으로 바뀝니다.",
   foot:"가정: 근무일 월 ~ 토 · 하루 9시간 · 능률 70% · 공정 시간 오차 ±10% · 범위는 95% · 노랑 = 평소 범위의 2배 표준편차 밖, 빨강 = 3배 밖. 모든 이름 · 숫자는 지어낸 것입니다. 베트남어는 원어민 확인 전입니다."
  },
@@ -159,18 +160,18 @@ const T = {
   v:{ok:"Bình thường",warn:"Cần chú ý",bad:"Nguy cơ trễ hạn",done:"Đã xong",few:"Chưa đủ số liệu"},
   k_cum:u=>`Thành phẩm đến nay (${u})`, k_need:u=>`Cần mỗi ngày (${u})`, k_mean:u=>`Thực tế TB/ngày (${u})`, k_pj:u=>`Dự báo đến ngày giao (${u}, 95%)`, k_left:"Ngày làm còn lại", k_due:"Ngày giao",
   a_h:"🚨 Cần xem trước", a_none:"Hiện không có vấn đề cần lưu ý.",
-  a_short:(s,a,b)=>`<b>${s}</b> — Với tốc độ này sẽ thiếu ${a} ~ ${b} cái đến ngày giao.`,
-  a_maybe:(s,b)=>`<b>${s}</b> — Có thể kịp, cũng có thể thiếu tối đa ${b} cái.`,
+  a_short:(s,a,b)=>`<b>${s}</b> — Với tốc độ này sẽ thiếu ${a} ~ ${b} ${U()} đến ngày giao.`,
+  a_maybe:(s,b)=>`<b>${s}</b> — Có thể kịp, cũng có thể thiếu tối đa ${b} ${U()}.`,
   a_ord:(s,c,p,pc)=>`<b>${s}</b> lũy kế ${c} nhiều hơn công đoạn trước «${p}» (${pc}). Không thể làm khi chưa có công đoạn trước — có dòng bị thiếu hoặc nhập sai.`,
   a_over:(s,c,q)=>`<b>${s}</b> lũy kế ${c} vượt số lượng đơn ${q}. Cần kiểm tra làm dư hay nhập sai.`,
-  a_z:(l,s,v,up,m)=>`<b>Chuyền ${l} · ${s}</b> — Ngày cuối ${v} cái ${up?"quá nhiều":"quá ít"} so với bình thường (~${m}). Hãy kiểm tra nhập sai hay có sự cố.`,
-  a_lag:(a,ac,b,bc,d)=>`Bộ phận chậm nhất: <b>${a}</b> (lũy kế ${ac}) — đang giữ chân khâu ráp. Bộ phận nhanh nhất ${b} (${bc}): ${d} cái đang chờ ráp.`,
+  a_z:(l,s,v,up,m)=>`<b>Chuyền ${l} · ${s}</b> — Ngày cuối ${v} ${U()} ${up?"quá nhiều":"quá ít"} so với bình thường (~${m}). Hãy kiểm tra nhập sai hay có sự cố.`,
+  a_lag:(a,ac,b,bc,d)=>`Bộ phận chậm nhất: <b>${a}</b> (lũy kế ${ac}) — đang giữ chân khâu ráp. Bộ phận nhanh nhất ${b} (${bc}): ${d} ${U()} đang chờ ráp.`,
   a_cap:(l,h,c,n)=>`<b>Chuyền ${l}</b> — ${h} người làm được khoảng ${c}/ngày, nhưng cần ${n}/ngày để kịp giao. Không thêm người sẽ bị chậm.`,
   a_capw:(l,h,c,n)=>`<b>Chuyền ${l}</b> — ${h} người làm được khoảng ${c}/ngày, sát với mức cần ${n}/ngày.`,
   s_h:"Tiến độ theo bộ phận · công đoạn", s_line:(c,q,m,s)=>`Lũy kế ${c} / ${q} · TB/ngày ${m}${s?" ±"+s:""}`, s_pj:(a,b)=>`Dự báo đến ngày giao ${a} ~ ${b}`, s_fin:(d,k)=>`Với tốc độ này xong ngày ${d} (giao ${k})`, s_few:"Dưới 3 ngày số liệu nên chưa dự báo.",
   lg:["Đã làm đến nay","Khoảng dự báo đến ngày giao (95%)","Số lượng đơn"],
   l_h:"Theo chuyền", lth:["Chuyền","Người","Việc phụ trách — ngày cuối / TB ngày"],
-  o_h:"Công đoạn · Nhân lực — bảng công đoạn và năng lực ngày", o_staff:"Số người", o_sam:(m)=>`Tổng thời gian một cái ${m} phút`, o_cap:(a,b)=>`Năng lực ngày khoảng ${a} ~ ${b}`, o_need:n=>`Để kịp giao cần ${n}/ngày`,
+  o_h:"Công đoạn · Nhân lực — bảng công đoạn và năng lực ngày", o_staff:"Số người", o_sam:(m)=>`Tổng thời gian một ${U()} ${m} phút`, o_cap:(a,b)=>`Năng lực ngày khoảng ${a} ~ ${b}`, o_need:n=>`Để kịp giao cần ${n}/ngày`,
   oth:["Công đoạn","Thời gian (giây)"], o_note:"Thời gian công đoạn là số giả định. Khi dùng thật sẽ lấy từ bảng phân tích công đoạn và cập nhật bằng thời gian đo tại xưởng.",
   foot:"Giả định: làm thứ 2 ~ thứ 7 · 9 giờ/ngày · hiệu suất 70% · sai số thời gian ±10% · khoảng 95% · vàng = ngoài 2 độ lệch chuẩn, đỏ = ngoài 3. Mọi tên và số đều là giả định. Tiếng Việt chưa được người bản xứ kiểm tra."
  }
