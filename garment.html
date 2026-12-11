@@ -97,6 +97,64 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
 .smnote{font-size:14px;margin:3px 0;overflow-wrap:anywhere}
 .smn{margin:5px 0;padding:8px 10px;font-size:14px}
 .smb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+/* 품질 아침 요약 탭(세션 75) */
+.qcm{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fffdf8;border:1px solid var(--gold2)}
+.qcm h3,.qcx h3,.qcmh{margin:0 0 4px;font-size:13px;letter-spacing:.02em;color:var(--sub);font-weight:700}
+.qcm h3{font-size:15px;color:var(--ink)}
+.qca>div{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.qcnone{margin:6px 0 2px;font-size:14px;color:var(--ok);font-weight:600}
+.qctag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:4px;white-space:nowrap}.qctag.w{background:var(--warnbg);color:var(--warn)}.qctag.b{background:var(--badbg);color:var(--bad)}
+.qcth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.qcth .l{font-weight:600}.qcth .c{display:inline-flex;align-items:center;gap:8px}
+.qcth .c b{min-width:52px;text-align:center;font-family:var(--serif);font-size:20px;font-variant-numeric:lining-nums tabular-nums}
+.qcth .btn{min-width:38px;font-size:16px;font-weight:700;padding:5px 10px}.qcth .btn:disabled{opacity:.4;cursor:default}
+.qch{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}
+.qch>span{display:block}.qch>.top{display:flex}.qch>.top>span:first-child{min-width:0;overflow-wrap:anywhere}
+.qch>.qcline{margin-top:3px}.qcc{white-space:nowrap;margin-left:2px;font-weight:500}
+.qch>.qctags{margin-top:6px}.qch>.qctags .qctag:first-child{margin-left:0}
+.qch>.qcmore{margin-top:4px;color:var(--navy2);font-weight:600}
+.qcup{color:var(--bad)}.qcdn{color:var(--ok)}
+.qcx{margin:10px 0 2px;border-left:3px solid var(--gold2);padding-left:12px}
+.qcx h3{margin:12px 0 6px}.qcx h3:first-child{margin-top:2px}.qcx h3 .small{font-weight:500}
+.qcty{display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}
+.qcbar{display:block;height:8px;background:#efece6;border-radius:999px;overflow:hidden}.qcbar i{display:block;height:100%;background:linear-gradient(90deg,#0f2a44,#2f5d8f);border-radius:999px}
+.qcty .n{font-size:12.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qcj{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;padding:7px 0;border-top:1px dashed #e8e4dc}
+.qcj:first-of-type{border-top:0}.qcj>span:first-child{min-width:0;overflow-wrap:anywhere}.qcj .r{margin-left:auto;white-space:nowrap}
+.qct{display:flex;align-items:flex-end;margin-top:4px}
+.qcd{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.qcd>span{display:block}.qcd .v{font-weight:700;color:var(--ink);font-size:11px}
+.qcd .a{position:relative;height:64px;border-bottom:1px solid var(--line)}
+.qcd .a i{position:absolute;left:18%;right:18%;bottom:0;background:#9fb3c8;border-radius:4px 4px 0 0}.qcd .a i.o{background:var(--bad)}
+.qcd .a em{position:absolute;left:0;right:0;border-top:1px dashed var(--bad);opacity:.7}
+.qcd .d{margin-top:3px}
+.qcdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.qcdf label{margin:0 0 4px}
+.qcmh{margin:18px 0 4px}
+/* 왼쪽 차례 상자(세션 76) — 현황판의 차례 상자를 본뜸. 넓은 화면(900 이상)에서만 왼쪽, 좁으면 위 그대로 */
+@media(max-width:899.98px){nav button .n,nav button .d{display:none}}
+@media(min-width:900px){
+header{max-width:1154px}
+.lang{background:rgba(9,24,40,.62);backdrop-filter:blur(3px)}
+.hero:before{right:max(0px,calc(50% - 577px))}
+nav{--ln-acc:#2563eb;float:left;position:sticky;top:12px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;width:220px;max-width:none;max-height:calc(100vh - 24px);overflow-y:auto;padding:8px;margin:14px 0 14px max(18px,calc(50% - 577px));border:1px solid var(--line)}
+nav button{position:relative;flex:none;display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;font-weight:400;line-height:1.25;padding:8px 10px;min-height:48px;border:1px solid transparent;border-radius:12px;color:var(--ink);transition:background .15s,border-color .15s,box-shadow .15s}
+nav button .n{position:relative;z-index:1;flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;background:var(--card);border:1.5px solid var(--line);color:var(--sub);transition:background .15s,border-color .15s,color .15s}
+nav button .x{display:block;min-width:0}
+nav button .c{display:none}
+nav button .t{display:block;font-weight:700}
+nav button .d{display:block;font-size:12px;color:var(--sub);margin-top:2px;overflow-wrap:anywhere}
+nav button:before{content:"";position:absolute;left:23px;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+nav button:first-child:before{top:50%}
+nav button:last-child:before{bottom:50%}
+nav button:hover{background:rgba(37,99,235,.07)}
+nav button:hover .n{border-color:var(--ln-acc)}
+nav button:focus-visible{outline:2px solid var(--ln-acc);outline-offset:2px}
+nav button.on{background:var(--card);color:var(--ink);border-color:var(--ln-acc);box-shadow:0 2px 10px rgba(37,99,235,.16)}
+nav button.on .n{background:var(--ln-acc);border-color:var(--ln-acc);color:#fff}
+main,footer{max-width:920px;margin-left:calc(max(18px,50% - 577px) + 234px);margin-right:18px}
+main{padding:14px 0 30px;min-height:640px}
+footer{padding-left:0;padding-right:0}
+}
 </style>
 </head><body>
 <div class="demo" id="t_demo"></div>
@@ -114,6 +172,7 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
   <section id="p_plan" class="hide"></section>
   <section id="p_all" class="hide"></section>
   <section id="p_smp" class="hide"></section>
+  <section id="p_qc" class="hide"></section>
 </main>
 <footer><div id="t_foot"></div><div class="copy">© 2026 Charlie Kim. All rights reserved.</div></footer>
 
@@ -486,8 +545,12 @@ function alerts(K){
 /* ── 화면 ── */
 const $ = id => document.getElementById(id);
 let tab = "intro", pickLine = null, pickStage = null, pickColor = null, pickDate = null, bomStage = null, flashId = null, note = "";
-function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan","all","smp"];
-  $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${id==="smp"?SMPX.tab():t[i]}</button>`).join("");
+/* 왼쪽 차례 상자(세션 76) — 차례 단추 하나의 글: 번호 동그라미 · 이름 · 한 줄 설명(좁은 화면에서는 동그라미와 설명이 숨어 전과 같은 글) */
+const LND={"ko":{"intro":"무엇이 바뀌나 · 직접 해 보기","write":"라인 · 부위를 고르고 만든 수 적기","board":"먼저 볼 것 · 부위별 · 라인별","ops":"공정표 · 인원 · 하루 능력","bom":"공정마다 드는 자재 · 남은 양","plan":"수량 · 납기를 바꾸면 끝나는 날","all":"여러 오더를 한눈에","smp":"스타일 · 색상별 샘플 단계","qc":"어제 검사에서 기준을 넘은 것"},"vi":{"intro":"Thay đổi gì · tự thử","write":"Chọn chuyền · bộ phận, ghi số làm được","board":"Việc cần xem trước · theo bộ phận · chuyền","ops":"Bảng công đoạn · số người · năng lực ngày","bom":"Vật tư từng công đoạn · lượng còn lại","plan":"Đổi số lượng · ngày giao, xem ngày xong","all":"Xem nhiều đơn hàng một lượt","smp":"Bước mẫu theo mã hàng · màu","qc":"Mục vượt chuẩn trong lần kiểm hôm qua"},"zh":{"intro":"有什么变化 · 亲自试一试","write":"选产线和部位，填做好的数量","board":"先看的事 · 按部位 · 按产线","ops":"工序表 · 人数 · 日产能","bom":"每道工序用的物料 · 剩余量","plan":"改数量 · 交期，看哪天做完","all":"多张订单一眼看清","smp":"按款式 · 颜色看样品阶段","qc":"昨天检验中超过标准的项目"},"en":{"intro":"What changes · try it yourself","write":"Pick a line and part, enter the count","board":"What to check first · by part · by line","ops":"Operation list · headcount · daily capacity","bom":"Materials per operation · what is left","plan":"Change quantity or due date, see the finish date","all":"Many orders at a glance","smp":"Sample stage by style and colour","qc":"What went over the limit yesterday"}};
+function LNB(id,i,s){ const m=/^(\S+)\s+([\s\S]*)$/.exec(s)||[0,"",s];
+  return `<span class="n">${i+1}</span><span class="x"><span class="t"><span class="c">${m[1]} </span>${m[2]}</span><span class="d">${(LND[S.lang]||LND.ko)[id]||""}</span></span>` }
+function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan","all","smp","qc"];
+  $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${LNB(id,i,id==="smp"?SMPX.tab():id==="qc"?QCX.tab():t[i])}</button>`).join("");
   ids.forEach(id => $("p_"+id).classList.toggle("hide", tab!==id)) }
 function go(t){ tab=t; draw(); scrollTo(0,0) }
 
@@ -617,7 +680,7 @@ function draw(){ const L0=L(); document.documentElement.lang=S.lang;
   $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
   $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
   $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":""; $("b_zh").className = S.lang==="zh"?"on":""; $("b_en").className = S.lang==="en"?"on":"";
-  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan(); drawAll(); drawSmp();
+  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan(); drawAll(); drawSmp(); drawQc();
 }
 
 /* ── 누르기 ── */
@@ -903,6 +966,268 @@ const SMPX = (() => {
   return {draw, tab:() => w().tab, jobs, summary, state:() => M, form:() => F};
 })();
 function drawSmp(){ SMPX.draw() }
+/* ══ 품질 아침 요약 탭(세션 75 · 전부 지어낸 자료 · AI 호출 없음 — 셈과 규칙만) ══ */
+const QCX = (() => {
+  const SEED = {"th":3,"thMin":0.5,"thMax":10,"thStep":0.5,"rise":1,"avgDays":7,"sev":2,"types":["stitch","size","stain","trim","other"],"countries":{"vn":{"ko":"베트남","vi":"Việt Nam","zh":"越南","en":"Vietnam"},"id":{"ko":"인도네시아","vi":"Indonesia","zh":"印度尼西亚","en":"Indonesia"},"kh":{"ko":"캄보디아","vi":"Campuchia","zh":"柬埔寨","en":"Cambodia"}},"factories":[{"id":"f1","code":"VN-A","country":"vn"},{"id":"f2","code":"VN-B","country":"vn"},{"id":"f3","code":"ID-A","country":"id"},{"id":"f4","code":"KH-A","country":"kh"}],"styles":[{"id":"s1","code":"SP-2701","buyer":1,"name":{"ko":"토트백","vi":"Túi tote","zh":"托特包","en":"Tote bag"},"colors":[{"id":"bk","hex":"#1c1c1c","name":{"ko":"블랙","vi":"Đen","zh":"黑色","en":"Black"}},{"id":"be","hex":"#d8c7a6","name":{"ko":"베이지","vi":"Be","zh":"米色","en":"Beige"}}]},{"id":"s2","code":"SP-2702","buyer":2,"name":{"ko":"백팩","vi":"Ba lô","zh":"双肩包","en":"Backpack"},"colors":[{"id":"nv","hex":"#1f2f4f","name":{"ko":"네이비","vi":"Xanh navy","zh":"藏青色","en":"Navy"}}]},{"id":"s3","code":"SP-2703","buyer":3,"name":{"ko":"다운재킷","vi":"Áo phao","zh":"羽绒服","en":"Down jacket"},"colors":[{"id":"kh","hex":"#7a7350","name":{"ko":"카키","vi":"Kaki","zh":"卡其色","en":"Khaki"}},{"id":"iv","hex":"#f1ead8","name":{"ko":"아이보리","vi":"Trắng ngà","zh":"象牙白","en":"Ivory"}}]},{"id":"s4","code":"SP-2704","buyer":4,"name":{"ko":"러닝화","vi":"Giày chạy bộ","zh":"跑鞋","en":"Running shoe"},"colors":[{"id":"wh","hex":"#f7f7f5","name":{"ko":"화이트","vi":"Trắng","zh":"白色","en":"White"}}]},{"id":"s5","code":"SP-2705","buyer":1,"name":{"ko":"슬링백","vi":"Túi đeo chéo","zh":"斜挎包","en":"Sling bag"},"colors":[{"id":"ol","hex":"#5d6b3a","name":{"ko":"올리브","vi":"Xanh ô liu","zh":"橄榄绿","en":"Olive"}}]},{"id":"s6","code":"SP-2706","buyer":5,"name":{"ko":"바람막이","vi":"Áo gió","zh":"防风外套","en":"Windbreaker"},"colors":[{"id":"gy","hex":"#8d9299","name":{"ko":"그레이","vi":"Xám","zh":"灰色","en":"Grey"}},{"id":"rd","hex":"#b3322f","name":{"ko":"레드","vi":"Đỏ","zh":"红色","en":"Red"}}]},{"id":"s7","code":"SP-2707","buyer":2,"name":{"ko":"파우치","vi":"Túi nhỏ","zh":"小包","en":"Pouch"},"colors":[{"id":"bk","hex":"#1c1c1c","name":{"ko":"블랙","vi":"Đen","zh":"黑色","en":"Black"}}]}],"jobs":[["f1","s1","bk"],["f1","s1","be"],["f1","s2","nv"],["f2","s3","kh"],["f2","s3","iv"],["f2","s6","gy"],["f3","s5","ol"],["f3","s4","wh"],["f3","s1","bk"],["f4","s7","bk"],["f4","s6","rd"],["f4","s2","nv"]],"rows":[[0,8,600,1,1,5,1,0],[0,7,570,4,1,1,1,1],[0,6,610,8,2,0,1,1],[0,5,530,4,3,1,0,1],[0,4,730,10,1,3,1,1],[0,3,610,5,5,2,2,0],[0,2,640,5,1,4,1,2],[0,1,690,6,2,1,2,1],[1,7,550,2,1,5,1,1],[1,6,440,2,2,2,0,0],[1,5,480,5,1,3,0,0],[1,4,460,2,1,2,0,2],[1,3,470,5,1,2,1,0],[1,2,450,4,1,1,0,0],[1,1,530,4,0,1,1,1],[2,8,530,2,2,0,4,1],[2,7,580,7,0,3,0,0],[2,5,490,4,1,1,5,1],[2,3,570,5,4,0,3,2],[2,2,500,5,3,1,0,1],[2,1,430,7,1,1,1,1],[3,8,390,5,0,4,0,0],[3,7,570,3,3,5,1,1],[3,6,560,5,0,2,2,0],[3,4,520,8,0,2,0,0],[3,3,390,4,1,2,1,2],[3,2,480,5,4,0,2,0],[3,1,480,19,4,3,2,2],[4,8,380,2,3,1,0,1],[4,7,470,0,5,3,0,0],[4,6,390,2,3,3,0,0],[4,4,400,1,1,1,3,1],[4,3,440,5,3,0,1,1],[4,2,380,4,1,2,1,0],[4,1,480,2,1,4,1,0],[5,8,670,2,3,1,2,0],[5,7,760,4,3,2,2,1],[5,6,770,8,2,0,0,2],[5,5,750,5,2,3,2,0],[5,4,780,3,3,2,4,1],[5,3,610,5,3,0,2,0],[5,2,700,5,1,1,2,0],[5,1,650,1,1,2,4,0],[6,8,420,3,7,1,3,4],[6,7,570,2,15,3,2,2],[6,6,420,4,4,2,5,3],[6,5,570,2,12,3,4,2],[6,4,570,3,12,1,1,0],[6,2,480,3,12,0,2,1],[6,1,500,4,13,2,1,1],[7,7,870,6,3,6,4,1],[7,6,770,3,2,3,1,3],[7,5,730,3,5,1,1,2],[7,4,710,5,3,1,1,1],[7,3,780,6,7,1,3,0],[7,1,920,4,5,3,1,2],[8,8,540,2,2,1,3,1],[8,7,450,3,1,0,0,1],[8,6,590,2,1,1,2,0],[8,5,520,3,1,1,0,1],[8,4,450,3,0,1,1,0],[8,2,400,2,0,3,1,1],[8,1,500,7,3,1,1,1],[9,8,530,2,3,5,0,0],[9,7,640,2,1,7,0,5],[9,6,530,3,3,2,2,4],[9,5,630,2,3,12,0,2],[9,4,590,5,2,3,2,1],[9,3,640,3,1,10,4,1],[9,2,650,3,0,7,1,2],[9,1,560,4,2,11,1,1],[10,8,430,5,0,2,1,1],[10,7,510,3,4,3,0,0],[10,6,500,6,0,2,1,1],[10,4,520,3,0,2,3,0],[10,3,480,3,3,1,0,1],[11,8,600,2,4,1,4,1],[11,7,700,8,5,1,3,0],[11,6,630,9,4,1,1,0],[11,5,660,5,1,1,2,2],[11,4,540,5,2,1,2,2],[11,3,500,7,0,3,1,1],[11,2,690,7,2,1,4,0],[11,1,700,8,5,2,1,0]]};
+  const W = {
+   ko:{ tab:"⑨ 품질 아침 요약", h:"품질 아침 요약 — 어제 검사에서 기준보다 나쁜 것", fake:"지어낸 자료",
+    note:"화면을 보이려고 지어낸 공장 · 바이어 · 스타일 · 숫자입니다. 같은 스타일이라도 색상이 다르면 따로 봅니다. 아래 문장과 숫자는 검사 장부에서 셈과 규칙만으로 나옵니다(AI 호출 없음).",
+    m_h:d=>`오늘 아침 요약 · 어제(${d}) 검사`, m_cnt:(a,n)=>`기준을 넘은 것 ${a}건 / 어제 검사한 ${n}건(공장 · 스타일 · 색상)`,
+    m_none:th=>`어제 검사한 것 가운데 기준 ${th}%를 넘은 것이 없습니다.`, m_empty:"어제 검사 기록이 없습니다.",
+    s_over:(who,r,n,d,th)=>`${who} — 어제 불량률 ${r}%(검사 ${n} · 불량 ${d})로 기준 ${th}%를 넘었습니다.`, s_top:(ty,c)=>`가장 많은 불량은 ${ty}(${c}건)입니다.`,
+    s_up:(n,a,x)=>`지난 ${n}일 평균 ${a}%보다 ${x}%p 올랐습니다.`, s_down:(n,a,x)=>`지난 ${n}일 평균 ${a}%보다 ${x}%p 내렸습니다.`,
+    s_same:(n,a)=>`지난 ${n}일 평균 ${a}%와 비슷합니다.`, s_noavg:n=>`지난 ${n}일 검사 기록이 없어 견줄 수 없습니다.`,
+    sev:"심함", up:"오름", ty:{stitch:"박음질",size:"치수",stain:"오염",trim:"부자재",other:"기타"},
+    fac:(c,code)=>`${c} · ${code} 공장`, buyer:"가상 바이어",
+    k_insp:"어제 검사 수", k_def:"어제 불량 수", k_rate:"어제 불량률", k_over:th=>`기준 ${th}% 넘은 것`,
+    th_l:"문제로 보는 기준(불량률)", th_note:(n,x,s)=>`「오름」 = 지난 ${n}일 평균보다 ${x}%p 이상 높음 · 「심함」 = 기준의 ${s}배 이상. 기준을 바꾸면 위 요약이 바로 다시 셈됩니다.`,
+    l_h:"나눠 보기", views:{fac:"공장별",country:"나라별",buyer:"바이어별",style:"스타일 · 색상별"},
+    l_note:"어제 불량률이 높은 것이 위에 옵니다. 줄을 누르면 불량 유형 · 내역 · 지난 며칠 흐름이 열립니다.",
+    line:(n,d)=>`검사 ${n} · 불량 ${d}`, avg:(n,a)=>`지난 ${n}일 평균 ${a}%`, noinsp:"어제 검사 없음", more:"내역 보기 ▾", close:"접기 ▴",
+    d_type:"어제 불량 유형", d_jobs:"어제 내역", d_trend:n=>`지난 ${n}일 흐름(불량률 %)`, d_th:th=>`점선 = 기준 ${th}%`, cnt:(c,p)=>`${c}건 · ${p}%`,
+    go_add:"＋ 검사 더하기", xlsx:"엑셀로 내려받기", reset:"품질 자료 처음 값으로", q_reset:"품질 탭에 더한 줄과 바꾼 기준을 지우고 처음의 지어낸 값으로 되돌릴까요?",
+    a_h:"검사 한 줄 더하기", a_fac:"공장", a_style:"스타일", a_color:"색상", a_date:"검사한 날", a_insp:"검사 수", a_def:"불량 수(유형별)",
+    hint:(d,r)=>`불량 합계 ${d} · 불량률 ${r}%`, add:"더하기", saved:"더했습니다. 위 요약과 줄에 바로 반영됐습니다.",
+    need_date:n=>`검사한 날을 어제까지, 최근 ${n}일 안에서 골라 주세요.`, need_insp:"검사 수를 1 ~ 99999 사이 숫자로 적어 주세요.", need_def:"불량 수는 0 이상의 숫자로 적어 주세요. 합계가 검사 수를 넘을 수 없습니다.",
+    a_note:"적은 값은 이 기기(브라우저)에만 남습니다.", mine:"내가 더한 줄",
+    x_cols:["검사한 날","나라","공장","바이어","스타일 코드","스타일","색상","검사 수","불량 수","불량률(%)","박음질","치수","오염","부자재","기타","기준 넘음"], x_yes:"넘음", x_note:"※ 지어낸 자료 — 실제 회사 · 공장 · 바이어 · 숫자가 아닙니다." },
+   vi:{ tab:"⑨ Tóm tắt chất lượng", h:"Tóm tắt chất lượng buổi sáng — những gì kém hơn chuẩn trong lần kiểm hôm qua", fake:"Dữ liệu giả định",
+    note:"Xưởng · khách hàng · mã hàng · con số ở đây là dữ liệu giả định để minh họa màn hình. Cùng một mã hàng nhưng khác màu thì theo dõi riêng. Câu chữ và con số bên dưới được tính từ sổ kiểm hàng chỉ bằng phép tính và quy tắc (không gọi AI).",
+    m_h:d=>`Tóm tắt sáng nay · kiểm hàng hôm qua (${d})`, m_cnt:(a,n)=>`Vượt chuẩn ${a} mục / hôm qua kiểm ${n} mục (xưởng · mã hàng · màu)`,
+    m_none:th=>`Trong các mục kiểm hôm qua không có mục nào vượt chuẩn ${th}%.`, m_empty:"Hôm qua không có số liệu kiểm hàng.",
+    s_over:(who,r,n,d,th)=>`${who} — tỷ lệ lỗi hôm qua ${r}% (kiểm ${n} · lỗi ${d}), vượt chuẩn ${th}%.`, s_top:(ty,c)=>`Lỗi nhiều nhất: ${ty} (${c} cái).`,
+    s_up:(n,a,x)=>`Tăng ${x} điểm % so với trung bình ${n} ngày trước (${a}%).`, s_down:(n,a,x)=>`Giảm ${x} điểm % so với trung bình ${n} ngày trước (${a}%).`,
+    s_same:(n,a)=>`Gần bằng trung bình ${n} ngày trước (${a}%).`, s_noavg:n=>`Không có số liệu kiểm ${n} ngày trước nên không so sánh được.`,
+    sev:"Nặng", up:"Tăng", ty:{stitch:"Đường may",size:"Kích thước",stain:"Vết bẩn",trim:"Phụ liệu",other:"Khác"},
+    fac:(c,code)=>`${c} · xưởng ${code}`, buyer:"Khách mẫu",
+    k_insp:"Số kiểm hôm qua", k_def:"Số lỗi hôm qua", k_rate:"Tỷ lệ lỗi hôm qua", k_over:th=>`Vượt chuẩn ${th}%`,
+    th_l:"Chuẩn coi là có vấn đề (tỷ lệ lỗi)", th_note:(n,x,s)=>`「Tăng」 = cao hơn trung bình ${n} ngày trước từ ${x} điểm % · 「Nặng」 = từ ${s} lần chuẩn trở lên. Đổi chuẩn thì phần tóm tắt ở trên được tính lại ngay.`,
+    l_h:"Xem theo", views:{fac:"Xưởng",country:"Nước",buyer:"Khách hàng",style:"Mã hàng · màu"},
+    l_note:"Mục có tỷ lệ lỗi hôm qua cao nằm trên. Bấm vào dòng để xem loại lỗi · chi tiết · diễn biến mấy ngày qua.",
+    line:(n,d)=>`kiểm ${n} · lỗi ${d}`, avg:(n,a)=>`TB ${n} ngày trước ${a}%`, noinsp:"Hôm qua không kiểm", more:"Xem chi tiết ▾", close:"Thu gọn ▴",
+    d_type:"Loại lỗi hôm qua", d_jobs:"Chi tiết hôm qua", d_trend:n=>`Diễn biến ${n} ngày (tỷ lệ lỗi %)`, d_th:th=>`Nét đứt = chuẩn ${th}%`, cnt:(c,p)=>`${c} cái · ${p}%`,
+    go_add:"＋ Thêm lần kiểm", xlsx:"Tải Excel", reset:"Đưa dữ liệu chất lượng về ban đầu", q_reset:"Xóa các dòng đã thêm và chuẩn đã đổi ở mục chất lượng, trở về dữ liệu giả định ban đầu?",
+    a_h:"Thêm một dòng kiểm hàng", a_fac:"Xưởng", a_style:"Mã hàng", a_color:"Màu", a_date:"Ngày kiểm", a_insp:"Số kiểm", a_def:"Số lỗi (theo loại)",
+    hint:(d,r)=>`Tổng lỗi ${d} · tỷ lệ lỗi ${r}%`, add:"Thêm", saved:"Đã thêm. Phần tóm tắt và các dòng ở trên đã cập nhật.",
+    need_date:n=>`Hãy chọn ngày kiểm trong ${n} ngày gần đây, muộn nhất là hôm qua.`, need_insp:"Hãy nhập số kiểm từ 1 đến 99999.", need_def:"Số lỗi phải là số từ 0 trở lên. Tổng lỗi không được lớn hơn số kiểm.",
+    a_note:"Giá trị đã ghi chỉ lưu trên thiết bị (trình duyệt) này.", mine:"Các dòng tôi đã thêm",
+    x_cols:["Ngày kiểm","Nước","Xưởng","Khách hàng","Mã style","Mã hàng","Màu","Số kiểm","Số lỗi","Tỷ lệ lỗi (%)","Đường may","Kích thước","Vết bẩn","Phụ liệu","Khác","Vượt chuẩn"], x_yes:"Vượt", x_note:"※ Dữ liệu giả định — không phải công ty · xưởng · khách hàng · con số thật." },
+   zh:{ tab:"⑨ 质量晨报", h:"质量晨报 — 昨天检验中比标准差的项目", fake:"虚构数据",
+    note:"这里的工厂 · 客户 · 款式 · 数字都是为了演示画面而虚构的。同一款式颜色不同就分开看。下面的句子和数字只靠检验台账的计算和规则得出（不调用 AI）。",
+    m_h:d=>`今早摘要 · 昨天（${d}）的检验`, m_cnt:(a,n)=>`超过标准 ${a} 项 / 昨天检验 ${n} 项（工厂 · 款式 · 颜色）`,
+    m_none:th=>`昨天检验的项目中没有超过标准 ${th}% 的。`, m_empty:"昨天没有检验记录。",
+    s_over:(who,r,n,d,th)=>`${who} — 昨天不良率 ${r}%（检验 ${n} · 不良 ${d}），超过标准 ${th}%。`, s_top:(ty,c)=>`最多的不良是${ty}（${c} 件）。`,
+    s_up:(n,a,x)=>`比前 ${n} 天平均 ${a}% 上升 ${x} 个百分点。`, s_down:(n,a,x)=>`比前 ${n} 天平均 ${a}% 下降 ${x} 个百分点。`,
+    s_same:(n,a)=>`与前 ${n} 天平均 ${a}% 相近。`, s_noavg:n=>`前 ${n} 天没有检验记录，无法比较。`,
+    sev:"严重", up:"上升", ty:{stitch:"车缝",size:"尺寸",stain:"污渍",trim:"辅料",other:"其他"},
+    fac:(c,code)=>`${c} · ${code} 工厂`, buyer:"虚构客户",
+    k_insp:"昨天检验数", k_def:"昨天不良数", k_rate:"昨天不良率", k_over:th=>`超过标准 ${th}%`,
+    th_l:"视为有问题的标准（不良率）", th_note:(n,x,s)=>`「上升」= 比前 ${n} 天平均高 ${x} 个百分点以上 · 「严重」= 达到标准的 ${s} 倍以上。改了标准，上面的摘要会马上重新计算。`,
+    l_h:"分类查看", views:{fac:"按工厂",country:"按国家",buyer:"按客户",style:"按款式 · 颜色"},
+    l_note:"昨天不良率高的排在上面。点击一行可打开不良类型 · 明细 · 最近几天的走势。",
+    line:(n,d)=>`检验 ${n} · 不良 ${d}`, avg:(n,a)=>`前 ${n} 天平均 ${a}%`, noinsp:"昨天未检验", more:"查看明细 ▾", close:"收起 ▴",
+    d_type:"昨天不良类型", d_jobs:"昨天明细", d_trend:n=>`最近 ${n} 天走势（不良率 %）`, d_th:th=>`虚线 = 标准 ${th}%`, cnt:(c,p)=>`${c} 件 · ${p}%`,
+    go_add:"＋ 添加检验", xlsx:"下载 Excel", reset:"质量数据恢复初始值", q_reset:"要清除质量页里添加的行和改过的标准，恢复到最初的虚构数据吗？",
+    a_h:"添加一行检验", a_fac:"工厂", a_style:"款式", a_color:"颜色", a_date:"检验日期", a_insp:"检验数", a_def:"不良数（按类型）",
+    hint:(d,r)=>`不良合计 ${d} · 不良率 ${r}%`, add:"添加", saved:"已添加。上面的摘要和各行已更新。",
+    need_date:n=>`请选择最近 ${n} 天内、不晚于昨天的检验日期。`, need_insp:"请填写 1 ~ 99999 之间的检验数。", need_def:"不良数请填写 0 以上的数字，合计不能超过检验数。",
+    a_note:"填写的内容只保存在这台设备（浏览器）里。", mine:"我添加的行",
+    x_cols:["检验日期","国家","工厂","客户","款号","款式","颜色","检验数","不良数","不良率(%)","车缝","尺寸","污渍","辅料","其他","超过标准"], x_yes:"超过", x_note:"※ 虚构数据 — 不是真实的公司 · 工厂 · 客户 · 数字。" },
+   en:{ tab:"⑨ Quality brief", h:"Morning quality brief — what ran worse than the limit in yesterday's inspections", fake:"Made-up data",
+    note:"Plants, buyers, styles and numbers here are made up to show the screen. The same style in a different colour is tracked separately. The sentences and numbers below come from the inspection ledger by arithmetic and rules only (no AI call).",
+    m_h:d=>`This morning's brief · yesterday's inspections (${d})`, m_cnt:(a,n)=>`${a} over the limit / ${n} inspected yesterday (plant · style · colour)`,
+    m_none:th=>`Nothing inspected yesterday went over the ${th}% limit.`, m_empty:"No inspections were recorded yesterday.",
+    s_over:(who,r,n,d,th)=>`${who} — yesterday's defect rate was ${r}% (${n} inspected · ${d} defects), above the ${th}% limit.`, s_top:(ty,c)=>`Most common defect: ${ty} (${c}).`,
+    s_up:(n,a,x)=>`Up ${x} pts from the previous ${n}-day average of ${a}%.`, s_down:(n,a,x)=>`Down ${x} pts from the previous ${n}-day average of ${a}%.`,
+    s_same:(n,a)=>`About the same as the previous ${n}-day average of ${a}%.`, s_noavg:n=>`No inspections in the previous ${n} days to compare with.`,
+    sev:"Severe", up:"Rising", ty:{stitch:"Stitching",size:"Measurement",stain:"Stain",trim:"Trims",other:"Other"},
+    fac:(c,code)=>`${c} · ${code} plant`, buyer:"Sample buyer",
+    k_insp:"Inspected yesterday", k_def:"Defects yesterday", k_rate:"Defect rate yesterday", k_over:th=>`Over the ${th}% limit`,
+    th_l:"Limit that counts as a problem (defect rate)", th_note:(n,x,s)=>`“Rising” = ${x}+ pts above the previous ${n}-day average · “Severe” = ${s}× the limit or more. Change the limit and the brief above is recalculated at once.`,
+    l_h:"Break down", views:{fac:"By plant",country:"By country",buyer:"By buyer",style:"By style · colour"},
+    l_note:"Highest defect rate yesterday comes first. Tap a row for defect types, details and the trend over the last days.",
+    line:(n,d)=>`${n} inspected · ${d} defects`, avg:(n,a)=>`prev. ${n}-day avg ${a}%`, noinsp:"Not inspected yesterday", more:"Details ▾", close:"Close ▴",
+    d_type:"Defect types yesterday", d_jobs:"Yesterday in detail", d_trend:n=>`Last ${n} days (defect rate %)`, d_th:th=>`Dashed line = ${th}% limit`, cnt:(c,p)=>`${c} · ${p}%`,
+    go_add:"＋ Add inspection", xlsx:"Download Excel", reset:"Reset quality data", q_reset:"Clear the rows you added and the limit you changed in Quality and go back to the made-up starting data?",
+    a_h:"Add one inspection row", a_fac:"Plant", a_style:"Style", a_color:"Colour", a_date:"Inspection date", a_insp:"Inspected", a_def:"Defects (by type)",
+    hint:(d,r)=>`Total defects ${d} · defect rate ${r}%`, add:"Add", saved:"Added. The brief and rows above are updated.",
+    need_date:n=>`Pick an inspection date within the last ${n} days, no later than yesterday.`, need_insp:"Enter the number inspected, between 1 and 99999.", need_def:"Defects must be numbers of 0 or more, and their total cannot exceed the number inspected.",
+    a_note:"What you enter stays on this device (browser) only.", mine:"Rows I added",
+    x_cols:["Inspection date","Country","Plant","Buyer","Style code","Style","Colour","Inspected","Defects","Defect rate (%)","Stitching","Measurement","Stain","Trims","Other","Over limit"], x_yes:"Over", x_note:"※ Made-up data — not a real company, plant, buyer or number." }
+  };
+  const KEY3 = "demo_qc_v1", TY = SEED.types, N = SEED.avgDays, RISE = Math.round(SEED.rise*10), VIEWS = ["fac","country","buyer","style"];
+  const FACS = Object.fromEntries(SEED.factories.map(f => [f.id, f]));
+  const w = () => W[S.lang] || W.ko, tx = v => v == null ? "" : typeof v === "string" ? v : (v[S.lang] || v.ko || "");
+  const today = () => ymd(new Date()), dago = n => ymd(addD(new Date(), -n));
+  const ago = d => Math.round((parse(today()) - parse(d)) / 864e5);
+  const num = n => Math.round(n).toLocaleString("en-US"), f1 = v => (v/10).toFixed(1);
+  const fresh3 = () => ({v:1, th:SEED.th, add:[]});
+  let M; try { M = JSON.parse(localStorage.getItem(KEY3)) } catch(e){}
+  if (!M || M.v !== 1 || !Array.isArray(M.add) || !(M.th >= SEED.thMin && M.th <= SEED.thMax)) M = fresh3();
+  const keep = () => { try { localStorage.setItem(KEY3, JSON.stringify(M)) } catch(e){} }; keep();
+  const styleOf = id => SEED.styles.find(s => s.id===id), colorOf = (sid, cid) => { const s = styleOf(sid); return s && s.colors.find(c => c.id===cid) };
+
+  /* ── 셈(불량률은 소수 첫째 자리까지 — 10배 한 정수로 들고 다님) ── */
+  const TH = () => Math.round(M.th*10), thS = () => String(TH()/10);
+  function rows(){ const out = [];
+    SEED.rows.forEach((r,i) => { const j = SEED.jobs[r[0]]; out.push({id:"q"+i, fac:j[0], style:j[1], color:j[2], ago:r[1], insp:r[2], d:r.slice(3)}) });
+    for (const r of M.add) out.push({...r, ago:ago(r.date), mine:true});
+    return out.filter(r => r.ago>=1 && r.ago<=N+1 && FACS[r.fac] && colorOf(r.style, r.color)) }
+  const zero = () => ({insp:0, def:0, d:TY.map(() => 0)});
+  const put = (a,r) => { a.insp += r.insp; r.d.forEach((x,i) => { a.d[i] += x; a.def += x }) };
+  const r10 = a => a.insp ? Math.floor((a.def*2000 + a.insp) / (2*a.insp)) : null;
+  function stat(rs){ const y = zero(), p = zero(), days = Array.from({length:N+1}, zero);
+    for (const r of rs){ put(r.ago===1 ? y : p, r); put(days[N+1-r.ago], r) }
+    const rate = r10(y), avg = r10(p), diff = rate!=null && avg!=null ? rate-avg : null, th = TH(), over = rate!=null && rate>th;
+    return {y, p, days, rate, avg, diff, over, up: diff!=null && diff>=RISE, sev: over && rate>=SEED.sev*th} }
+  function calc(){ const R = rows(), by = new Map();
+    for (const r of R){ const k = r.fac+"|"+r.style+"|"+r.color; if (!by.has(k)) by.set(k, []); by.get(k).push(r) }
+    const jobs = [...by].map(([k, rs]) => ({k, fac:rs[0].fac, style:rs[0].style, color:rs[0].color, rs, ...stat(rs)}));
+    const alerts = jobs.filter(j => j.over).sort((a,b) => b.rate-a.rate || b.y.def-a.y.def || (a.k<b.k ? -1 : 1));
+    return {R, jobs, alerts, all:stat(R), yJobs:jobs.filter(j => j.y.insp>0).length} }
+  const gkey = {fac:j => j.fac, country:j => FACS[j.fac].country, buyer:j => "b"+styleOf(j.style).buyer, style:j => j.style+"|"+j.color};
+  function groups(C, view){ const by = new Map();
+    for (const j of C.jobs){ const k = gkey[view](j); if (!by.has(k)) by.set(k, []); by.get(k).push(j) }
+    return [...by].map(([k, js], i) => ({k, i, js, ...stat(js.flatMap(j => j.rs))})).sort((a,b) => (b.rate==null ? -1 : b.rate) - (a.rate==null ? -1 : a.rate) || a.i-b.i) }
+
+  /* ── 화면 ── */
+  let view = "fac", open = null, flash = null, msg = "", F = null;
+  const F0 = () => ({fac:SEED.factories[0].id, style:SEED.styles[0].id, color:SEED.styles[0].colors[0].id, date:dago(1), insp:"", d:TY.map(() => "")});
+  const sw3 = c => c && /^#[0-9a-f]{6}$/i.test(c.hex||"") ? `<span class="sw" style="background:${c.hex}"></span>` : "";
+  const facNm = id => w().fac(tx(SEED.countries[FACS[id].country]), FACS[id].code);
+  const buyerNm = st => typeof st.buyer === "number" ? w().buyer + " " + st.buyer : st.buyer;
+  const styleNm = st => esc(st.code) + (tx(st.name) ? " · " + esc(tx(st.name)) : "");
+  const colNm = (sid, cid) => { const c = colorOf(sid, cid); return `<span class="qcc">${sw3(c)}${esc(tx(c.name))}</span>` };
+  const pillOf = x => x.rate==null ? `<span class="pill v-none">${w().noinsp}</span>` : `<span class="pill v-${x.over?"bad":"ok"}">${f1(x.rate)}%</span>`;
+  const tagsOf = x => [x.sev ? `<span class="qctag b">${w().sev}</span>` : "", x.up ? `<span class="qctag w">${w().up}</span>` : ""].filter(Boolean).join(" ");
+  function alertHtml(j){ const t = w(), top = j.y.d.indexOf(Math.max(...j.y.d));
+    const who = `<b>${esc(facNm(j.fac))} · ${styleNm(styleOf(j.style))} ${esc(tx(colorOf(j.style, j.color).name))}</b>`;
+    const cmp = j.avg==null ? t.s_noavg(N) : j.diff>=RISE ? t.s_up(N, f1(j.avg), f1(j.diff)) : j.diff<=-RISE ? t.s_down(N, f1(j.avg), f1(-j.diff)) : t.s_same(N, f1(j.avg));
+    return `<div class="al qca" data-qca="${esc(j.k)}" data-r="${j.rate}"><span class="dot ${j.sev?"d-bad":"d-warn"}"></span><div>${t.s_over(who, f1(j.rate), num(j.y.insp), num(j.y.def), thS())} ${t.s_top(t.ty[TY[top]], j.y.d[top])} ${cmp} ${tagsOf(j)}</div></div>` }
+  function groupName(g){ const j = g.js[0], st = styleOf(j.style);
+    return view==="fac" ? esc(facNm(j.fac)) : view==="country" ? esc(tx(SEED.countries[FACS[j.fac].country])) : view==="buyer" ? esc(buyerNm(st)) : `${styleNm(st)} ${colNm(j.style, j.color)}` }
+  function jobLabel(j){ const p = [];
+    if (view!=="fac") p.push(esc(view==="country" ? FACS[j.fac].code : facNm(j.fac)));
+    if (view!=="style") p.push(`${styleNm(styleOf(j.style))} ${colNm(j.style, j.color)}`);
+    return p.join(" · ") }
+  function detailHtml(g){ const t = w(), mx = Math.max(1, ...g.y.d), th = TH();
+    const rates = g.days.map(r10), top = Math.max(th*1.5, ...rates.map(x => x||0)) * 1.1;
+    const types = g.y.insp ? `<h3>${t.d_type}</h3>` + TY.map((ty,i) => `<div class="qcty" data-ty="${ty}"><span>${t.ty[ty]}</span><span class="qcbar"><i style="width:${Math.round(g.y.d[i]*100/mx)}%"></i></span><span class="n">${t.cnt(g.y.d[i], g.y.def ? Math.round(g.y.d[i]*100/g.y.def) : 0)}</span></div>`).join("") : "";
+    const js = [...g.js].sort((a,b) => (b.rate==null ? -1 : b.rate) - (a.rate==null ? -1 : a.rate));
+    const list = `<h3>${t.d_jobs}</h3>` + js.map(j => `<div class="qcj" data-qcj="${esc(j.k)}"><span>${jobLabel(j)}</span><span class="r">${j.rate==null ? "" : `<span class="small">${t.line(num(j.y.insp), num(j.y.def))}</span> `}${pillOf(j)}${tagsOf(j)}</span></div>`).join("");
+    const trend = `<h3>${t.d_trend(N+1)} <span class="small">· ${t.d_th(thS())}</span></h3><div class="qct">` + rates.map((r,i) => `<div class="qcd"><span class="v">${r==null ? "–" : f1(r)}</span><span class="a"><em style="bottom:${(th*100/top).toFixed(1)}%"></em><i class="${r!=null && r>th ? "o" : ""}" style="height:${r==null ? 0 : (r*100/top).toFixed(1)}%"></i></span><span class="d">${dago(N+1-i).slice(5)}</span></div>`).join("") + `</div>`;
+    return `<div class="qcx">${types}${list}${trend}</div>` }
+  function groupHtml(g){ const t = w(), key = view+":"+g.k, isOpen = open===key;
+    const cmp = g.avg==null ? "" : t.avg(N, f1(g.avg)) + (g.diff==null || g.diff===0 ? "" : g.diff>0 ? ` <b class="qcup">▲${f1(g.diff)}</b>` : ` <span class="qcdn">▼${f1(-g.diff)}</span>`);
+    const sub = view==="style" ? esc(buyerNm(styleOf(g.js[0].style))) + " · " : "";
+    return `<div class="st qcg ${flash && g.js.some(j => j.rs.some(r => r.id===flash)) ? "flash" : ""}" data-qcg="${esc(g.k)}" data-r="${g.rate==null ? "" : g.rate}"><button class="qch" data-qco="${esc(key)}" aria-expanded="${isOpen}">
+      <span class="top"><span><b>${groupName(g)}</b></span><span>${pillOf(g)}</span></span>
+      <span class="small qcline">${sub}${g.rate==null ? "" : t.line(num(g.y.insp), num(g.y.def)) + (cmp ? " · " : "")}${cmp}</span>
+      ${g.up || g.sev ? `<span class="qctags">${tagsOf(g)}</span>` : ""}<span class="small qcmore">${isOpen ? t.close : t.more}</span></button>
+      ${isOpen ? detailHtml(g) : ""}</div>` }
+  function hintText(){ const insp = Number(F.insp), d = F.d.reduce((a,x) => a + (Number(x)||0), 0);
+    return w().hint(num(d), insp>0 && d<=insp ? f1(r10({insp, def:d})) : "–") }
+  function draw(){ const t = w(); if (!F) F = F0(); const C = calc(), G = groups(C, view), A = C.all;
+    const st = styleOf(F.style) || SEED.styles[0]; F.style = st.id; if (!st.colors.some(c => c.id===F.color)) F.color = st.colors[0].id;
+    const mine = [...M.add].reverse();
+    $("p_qc").innerHTML = `<div class="card"><h2>${t.h} <span class="tag" id="qc_fake">${t.fake}</span></h2><p class="small">${t.note}</p>
+      <div class="qcm"><h3 id="qc_mh">${t.m_h(dago(1).slice(5))}</h3><p class="small" style="margin:0 0 6px">${t.m_cnt(`<b id="qck_over">${C.alerts.length}</b>`, `<b id="qck_jobs">${C.yJobs}</b>`)}</p>
+      <div id="qc_alerts">${C.alerts.length ? C.alerts.map(alertHtml).join("") : `<p class="qcnone" id="qc_none">${C.yJobs ? t.m_none(thS()) : t.m_empty}</p>`}</div></div>
+      <div class="kpis"><div class="kpi"><b id="qck_insp">${num(A.y.insp)}</b><span>${t.k_insp}</span></div>
+      <div class="kpi"><b id="qck_def">${num(A.y.def)}</b><span>${t.k_def}</span></div>
+      <div class="kpi"><b id="qck_rate" style="${A.over?"color:var(--bad)":""}">${A.rate==null ? "–" : f1(A.rate)+"%"}</b><span>${t.k_rate}</span></div>
+      <div class="kpi"><b id="qck_over2" style="${C.alerts.length?"color:var(--bad)":""}">${C.alerts.length} <small>/ ${C.yJobs}</small></b><span>${t.k_over(thS())}</span></div></div>
+      <div class="qcth"><span class="l">${t.th_l}</span><span class="c"><button class="btn" id="qc_thm" aria-label="−" ${M.th<=SEED.thMin?"disabled":""}>−</button><b id="qc_th">${thS()}%</b><button class="btn" id="qc_thp" aria-label="+" ${M.th>=SEED.thMax?"disabled":""}>＋</button></span></div>
+      <p class="small" style="margin:6px 0 0">${t.th_note(N, String(RISE/10), SEED.sev)}</p></div>
+      <div class="card"><div class="head" style="justify-content:space-between"><h2 style="margin:0">${t.l_h}</h2><button class="btn" id="qc_go">${t.go_add}</button></div>
+      <div class="pick" style="margin-top:10px">${VIEWS.map(v => `<button data-qcv="${v}" class="${v===view?"on":""}">${t.views[v]}</button>`).join("")}</div>
+      <p class="small" style="margin:8px 0 4px">${t.l_note}</p>
+      <div id="qc_list">${G.map(groupHtml).join("")}</div>
+      <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="qc_xlsx">${t.xlsx}</button><button class="btn" id="qc_reset">${t.reset}</button></p></div>
+      <div class="card" id="qc_form"><h2>${t.a_h}</h2>
+      <label for="qc_fac">${t.a_fac}</label><select id="qc_fac">${SEED.factories.map(f => `<option value="${f.id}" ${f.id===F.fac?"selected":""}>${esc(facNm(f.id))}</option>`).join("")}</select>
+      <div class="row"><div><label for="qc_style">${t.a_style}</label><select id="qc_style">${SEED.styles.map(s => `<option value="${esc(s.id)}" ${s.id===F.style?"selected":""}>${styleNm(s)} (${esc(buyerNm(s))})</option>`).join("")}</select></div>
+      <div><label for="qc_color">${t.a_color}</label><select id="qc_color">${st.colors.map(c => `<option value="${esc(c.id)}" ${c.id===F.color?"selected":""}>${esc(tx(c.name))}</option>`).join("")}</select></div></div>
+      <div class="row"><div><label for="qc_date">${t.a_date}</label><input type="date" id="qc_date" value="${esc(F.date)}" min="${dago(N+1)}" max="${dago(1)}"></div>
+      <div><label for="qc_insp">${t.a_insp}</label><input id="qc_insp" type="number" inputmode="numeric" min="1" max="99999" step="1" autocomplete="off" value="${esc(F.insp)}"></div></div>
+      <label>${t.a_def}</label><div class="qcdf">${TY.map((ty,i) => `<div><label for="qc_d${i}">${t.ty[ty]}</label><input id="qc_d${i}" type="number" inputmode="numeric" min="0" max="99999" step="1" autocomplete="off" placeholder="0" value="${esc(F.d[i])}"></div>`).join("")}</div>
+      <p class="small" id="qc_hint" style="margin:8px 0 0">${hintText()}</p>
+      <p class="msg ${msg==="ok"?"ok":"bad"}" id="qc_msg">${msg==="ok" ? t.saved : msg}</p><button class="big" id="qc_add">${t.add}</button>
+      ${mine.length ? `<h3 class="qcmh">${t.mine}</h3><div id="qc_mine">${mine.map(r => `<div class="qcj"><span>${r.date.slice(5)} · ${esc(FACS[r.fac] ? FACS[r.fac].code : "")} · ${styleNm(styleOf(r.style))} ${colNm(r.style, r.color)}<br><span class="small">${t.line(num(r.insp), num(r.d.reduce((a,x) => a+x, 0)))}</span></span><span class="r"><button class="btn" data-qcd="${esc(r.id)}">${L().del}</button></span></div>`).join("")}</div>` : ""}
+      <p class="small" style="margin:10px 0 0">${t.a_note}</p></div>`;
+  }
+
+  /* ── 엑셀(.xlsx) 쓰기 — 샘플 탭(sample_layer.js)의 것을 빌려 옴(압축 없이 묶기 + XML) ── */
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0 } return t })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i=0;i<u.length;i++) c = CRC_T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0 };
+  function zipStore(files){
+    const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+    for (const [name, text] of files){ const nb = te.encode(name), d = te.encode(text), crc = crc32(d);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,0,true); h.setUint16(12,0x21,true);
+      h.setUint32(14,crc,true); h.setUint32(18,d.length,true); h.setUint32(22,d.length,true); h.setUint16(26,nb.length,true); h.setUint16(28,0,true);
+      parts.push(new Uint8Array(h.buffer), nb, d);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,0,true); c.setUint16(14,0x21,true);
+      c.setUint32(16,crc,true); c.setUint32(20,d.length,true); c.setUint32(24,d.length,true); c.setUint16(28,nb.length,true); c.setUint32(42,off,true);
+      cen.push(new Uint8Array(c.buffer), nb); off += 30 + nb.length + d.length }
+    const clen = cen.reduce((a,x) => a + x.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,clen,true); end.setUint32(16,off,true);
+    const all = [...parts, ...cen, new Uint8Array(end.buffer)], out = new Uint8Array(all.reduce((a,x) => a + x.length, 0)); let p = 0; for (const x of all){ out.set(x,p); p += x.length }
+    return out }
+  const colName = i => { let s = ""; for (i++; i > 0; i = Math.floor((i-1)/26)) s = String.fromCharCode(65 + (i-1)%26) + s; return s };
+  const xesc = s => String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  function xlsxWrite(rows, widths){
+    let sh = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+    sh += "<cols>" + widths.map((wd,i) => `<col min="${i+1}" max="${i+1}" width="${wd}" customWidth="1"/>`).join("") + "</cols><sheetData>";
+    rows.forEach((row, r) => { let cs = "";
+      for (let c = 0; c < row.length; c++){ const v = row[c]; if (v === "" || v == null) continue; const ref = colName(c) + (r+1);
+        cs += typeof v === "number" ? `<c r="${ref}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>` }
+      if (cs) sh += `<row r="${r+1}">${cs}</row>` });
+    sh += "</sheetData></worksheet>";
+    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    return zipStore([
+      ["[Content_Types].xml", X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+      ["_rels/.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Quality" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ["xl/_rels/workbook.xml.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+      ["xl/worksheets/sheet1.xml", sh]]) }
+  function exportRows(){ const t = w(), out = [[t.x_note], t.x_cols], th = TH();
+    for (const r of rows().sort((a,b) => a.ago-b.ago || (a.fac+a.style+a.color).localeCompare(b.fac+b.style+b.color))){ const st = styleOf(r.style), def = r.d.reduce((a,x) => a+x, 0), rate = r10({insp:r.insp, def});
+      out.push([dago(r.ago), tx(SEED.countries[FACS[r.fac].country]), FACS[r.fac].code, buyerNm(st), st.code, tx(st.name), tx(colorOf(r.style, r.color).name), r.insp, def, rate/10, ...r.d.map(x => x || 0), rate>th ? t.x_yes : ""]) }
+    return out }
+  function download(){ const bytes = xlsxWrite(exportRows(), [12,12,9,16,12,16,12,9,9,11,9,9,9,9,9,11]), name = "stitchon_quality_demo.xlsx";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
+
+  /* ── 누르기 · 적기 ── */
+  const uid = () => "u" + Date.now().toString(36) + Math.floor(Math.random()*1296).toString(36);
+  const whole = s => /^\d{1,5}$/.test(String(s).trim()) ? Number(s) : NaN;
+  function add(){ const t = w(), insp = whole(F.insp), d = F.d.map(x => String(x).trim()==="" ? 0 : whole(x));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(F.date) || isNaN(parse(F.date)) || ago(F.date) < 1 || ago(F.date) > N+1) { msg = t.need_date(N+1); return draw() }
+    if (!(insp >= 1)) { msg = t.need_insp; return draw() }
+    if (d.some(x => isNaN(x)) || d.reduce((a,x) => a+x, 0) > insp) { msg = t.need_def; return draw() }
+    const id = uid(); M.add.push({id, fac:F.fac, style:F.style, color:F.color, date:F.date, insp, d}); keep();
+    const j = {fac:F.fac, style:F.style, color:F.color}; open = view+":"+gkey[view](j); flash = id; msg = "ok";
+    F = {...F0(), fac:F.fac, style:F.style, color:F.color, date:F.date}; draw() }
+  document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !b.closest("#p_qc")) return; const d = b.dataset;
+    if (d.qco) { open = open===d.qco ? null : d.qco; flash = null; return draw() }
+    if (d.qcv) { view = d.qcv; open = null; flash = null; return draw() }
+    if (d.qcd) { M.add = M.add.filter(x => x.id!==d.qcd); keep(); flash = null; msg = ""; return draw() }
+    if (b.id==="qc_thm" || b.id==="qc_thp") { const v = Math.round((M.th + (b.id==="qc_thp" ? 1 : -1)*SEED.thStep)*10)/10; if (v >= SEED.thMin && v <= SEED.thMax) { M.th = v; keep() } flash = null; return draw() }
+    if (b.id==="qc_go") { const f = $("qc_form"); if (f) f.scrollIntoView({behavior:"smooth", block:"start"}); return }
+    if (b.id==="qc_xlsx") return download();
+    if (b.id==="qc_reset") { if (confirm(w().q_reset)) { M = fresh3(); keep(); F = null; open = null; flash = null; msg = ""; draw() } return }
+    if (b.id==="qc_add") return add() });
+  document.addEventListener("input", e => { const i = e.target; if (!i.closest || !i.closest("#p_qc")) return;
+    if (i.id==="qc_insp") F.insp = i.value; else if (/^qc_d\d$/.test(i.id)) F.d[+i.id.slice(4)] = i.value; else return;
+    const h = $("qc_hint"); if (h) h.textContent = hintText() });
+  document.addEventListener("change", e => { const i = e.target; if (!i.closest || !i.closest("#p_qc")) return;
+    if (i.id==="qc_fac") { F.fac = i.value; return }
+    if (i.id==="qc_style") { F.style = i.value; F.color = ""; msg = ""; return draw() }
+    if (i.id==="qc_color") { F.color = i.value; return }
+    if (i.id==="qc_date") { F.date = i.value; return } });
+  return {draw, tab:() => w().tab, calc, groups:v => groups(calc(), v), state:() => M, form:() => F};
+})();
+function drawQc(){ QCX.draw() }
 draw();
 </script>
 </body></html>
