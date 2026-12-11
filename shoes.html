@@ -74,8 +74,12 @@ th{color:var(--sub);font-weight:600;font-size:11.5px;letter-spacing:.04em}td.n,t
 .ba img{display:block;width:calc(100% + 28px);margin:-14px -14px 12px;aspect-ratio:16/8;object-fit:cover;border-radius:12px 12px 0 0}
 .ba h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
 .ba>div:last-child h3{color:var(--gold2)}
-@media(max-width:560px){.hero h1,.hero .sub{text-shadow:0 0 3px rgba(9,24,40,.95),0 1px 10px rgba(9,24,40,.9)}.ba{grid-template-columns:1fr}header h1{font-size:26px}header .sub{font-size:14px}.hero{background-position:62% center}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px 12px}.kpi b{font-size:25px}.card h2{font-size:19px}.verdict{font-size:21px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:9px 4px}}
+@media(max-width:560px){.hero h1,.hero .sub{text-shadow:0 0 3px rgba(9,24,40,.95),0 1px 10px rgba(9,24,40,.9)}.ba{grid-template-columns:1fr}header h1{font-size:26px}header .sub{font-size:14px}.hero{background-position:62% center}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px 12px}.kpi b{font-size:25px}.card h2{font-size:19px}.verdict{font-size:21px}nav{display:grid;grid-template-columns:1fr 1fr 1fr}nav button{font-size:12.5px;padding:9px 2px;letter-spacing:-.02em}}
 .staff{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}.staff input{width:64px;text-align:center;padding:7px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(20,24,31,.25);margin-right:6px;vertical-align:-1px}
+.mt{font-size:13px;color:#8a6c3f}.mini{width:110px;padding:7px 10px;text-align:right}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp>div{background:#faf8f5;border:1px solid #f0ece4;border-radius:12px;padding:12px 14px}.cmp>div.new{border-color:var(--gold);background:#fffdf8}.cmp h3{margin:0 0 6px;font-size:12px;color:var(--sub)}.cmp>div>b{font-family:var(--serif);font-size:19px;display:block;line-height:1.35}@media(max-width:560px){.cmp>div{padding:11px 10px}.cmp>div>b{font-size:15px}}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
 .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#f3eee4;color:#8a6c3f;margin-left:6px;font-weight:600}
 footer{max-width:920px;margin:0 auto;padding:4px 18px 34px;font-size:11.5px;color:var(--sub);line-height:1.7}
 footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-spacing:.02em}
@@ -92,12 +96,14 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
   <section id="p_write" class="hide"></section>
   <section id="p_board" class="hide"></section>
   <section id="p_ops" class="hide"></section>
+  <section id="p_bom" class="hide"></section>
+  <section id="p_plan" class="hide"></section>
 </main>
 <footer><div id="t_foot"></div><div class="copy">© 2026 Charlie Kim. All rights reserved.</div></footer>
 
 <script>
 /* ── 제품 자료(모두 지어낸 값) ── */
-const P = {"id": "sn", "seedNo": 2603, "order": "DEMO-S001", "qty": 1500, "dueWd": 15, "product": {"ko": "운동화(지어낸 제품)", "vi": "Giày thể thao (giả định)"}, "unit": {"ko": "켤레", "vi": "đôi"}, "foot": {"ko": "모든 부위는 한 켤레(왼쪽 · 오른쪽)를 1로 셉니다.", "vi": "Mọi bộ phận: một đôi (trái · phải) tính là 1."}, "lines": [{"id": "A", "n": 3, "stages": ["vamp", "quarter"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["tongue", "lining"], "who": "가상 반장 B"}, {"id": "C", "n": 5, "stages": ["sole", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "vamp", "ko": "앞코(앞갑피)", "vi": "Mũi giày", "kind": "part", "ops": [["앞코 덧댐 박기", "May ốp mũi", 150], ["가장자리 누름 박기", "May mí mép", 90]]}, {"id": "quarter", "ko": "옆갑피", "vi": "Thân hông", "kind": "part", "ops": [["옆 장식 박기", "May trang trí hông", 210], ["끈 구멍 덧댐 박기", "May ốp lỗ dây", 150], ["끈 구멍 뚫기", "Đục lỗ dây", 60], ["뒤축 잇기", "Ráp gót", 120]]}, {"id": "tongue", "ko": "혀(설포)", "vi": "Lưỡi gà", "kind": "part", "ops": [["스펀지 넣고 박기", "Lót mút và may", 90], ["뒤집어 누름 박기", "Lộn và mí", 60]]}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 120], ["발목 스펀지 달기", "Gắn mút cổ giày", 90]]}, {"id": "sole", "ko": "밑창 준비", "vi": "Chuẩn bị đế", "kind": "part", "ops": [["붙일 면 갈기", "Mài mặt dán", 90], ["닦고 밑칠", "Lau và quét lót", 90]]}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["갑피 합치기", "Ráp mũ giày", 360], ["골 씌우기", "Vào phom", 240], ["접착제 바르기", "Quét keo", 150], ["밑창 붙이고 누르기", "Dán và ép đế", 210], ["골 빼기 · 끈 끼우기", "Tháo phom · xỏ dây", 150]]}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 · 접착 자국 닦기", "Cắt chỉ · lau keo", 90], ["검사", "Kiểm hàng", 90], ["상자 포장", "Đóng hộp", 75]]}], "seed": {"vamp": [104, 6, 0], "quarter": [82, 5, 0], "tongue": [108, 6, 0], "lining": [106, 5, 0], "sole": [110, 6, 0], "assy": [76, 4, 1], "pack": [74, 4, 2]}};
+const P = {"id": "sn", "seedNo": 2603, "order": "DEMO-S001", "qty": 1500, "dueWd": 15, "product": {"ko": "운동화(지어낸 제품)", "vi": "Giày thể thao (giả định)"}, "unit": {"ko": "켤레", "vi": "đôi"}, "foot": {"ko": "모든 부위는 한 켤레(왼쪽 · 오른쪽)를 1로 셉니다.", "vi": "Mọi bộ phận: một đôi (trái · phải) tính là 1."}, "lines": [{"id": "A", "n": 3, "stages": ["vamp", "quarter"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["tongue", "lining"], "who": "가상 반장 B"}, {"id": "C", "n": 5, "stages": ["sole", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "vamp", "ko": "앞코(앞갑피)", "vi": "Mũi giày", "kind": "part", "ops": [["앞코 덧댐 박기", "May ốp mũi", 150], ["가장자리 누름 박기", "May mí mép", 90]]}, {"id": "quarter", "ko": "옆갑피", "vi": "Thân hông", "kind": "part", "ops": [["옆 장식 박기", "May trang trí hông", 210], ["끈 구멍 덧댐 박기", "May ốp lỗ dây", 150], ["끈 구멍 뚫기", "Đục lỗ dây", 60], ["뒤축 잇기", "Ráp gót", 120]]}, {"id": "tongue", "ko": "혀(설포)", "vi": "Lưỡi gà", "kind": "part", "ops": [["스펀지 넣고 박기", "Lót mút và may", 90], ["뒤집어 누름 박기", "Lộn và mí", 60]]}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 120], ["발목 스펀지 달기", "Gắn mút cổ giày", 90]]}, {"id": "sole", "ko": "밑창 준비", "vi": "Chuẩn bị đế", "kind": "part", "ops": [["붙일 면 갈기", "Mài mặt dán", 90], ["닦고 밑칠", "Lau và quét lót", 90]]}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["갑피 합치기", "Ráp mũ giày", 360], ["골 씌우기", "Vào phom", 240], ["접착제 바르기", "Quét keo", 150], ["밑창 붙이고 누르기", "Dán và ép đế", 210], ["골 빼기 · 끈 끼우기", "Tháo phom · xỏ dây", 150]]}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 · 접착 자국 닦기", "Cắt chỉ · lau keo", 90], ["검사", "Kiểm hàng", 90], ["상자 포장", "Đóng hộp", 75]]}], "seed": {"vamp": [104, 6, 0], "quarter": [82, 5, 0], "tongue": [108, 6, 0], "lining": [106, 5, 0], "sole": [110, 6, 0], "assy": [76, 4, 1], "pack": [74, 4, 2]}, "colors": [{"id": "wh", "ko": "흰색", "vi": "Trắng", "hex": "#f5f3ee", "qty": 600}, {"id": "bk", "ko": "검정", "vi": "Đen", "hex": "#1c1e22", "qty": 500}, {"id": "gy", "ko": "회색", "vi": "Xám", "hex": "#8d9096", "qty": 400}], "mats": [{"id": "canvas", "ko": "갑피 원단", "vi": "Vải mũ giày", "unit": {"ko": "yd", "vi": "yd"}, "use": [["vamp", 0, 0.08], ["quarter", 0, 0.14], ["tongue", 0, 0.04]], "rec": 0.85}, {"id": "foam", "ko": "스펀지", "vi": "Mút xốp", "unit": {"ko": "yd", "vi": "yd"}, "use": [["tongue", 0, 0.03], ["lining", 1, 0.04]], "rec": 1}, {"id": "lin", "ko": "안감", "vi": "Vải lót", "unit": {"ko": "yd", "vi": "yd"}, "use": [["lining", 0, 0.15]], "rec": 1}, {"id": "sole", "ko": "밑창", "vi": "Đế giày", "unit": {"ko": "켤레", "vi": "đôi"}, "use": [["sole", 0, 1]], "rec": 0.66}, {"id": "glue", "ko": "접착제", "vi": "Keo dán", "unit": {"ko": "kg", "vi": "kg"}, "use": [["assy", 2, 0.04]], "rec": 1}, {"id": "lace", "ko": "신발끈", "vi": "Dây giày", "unit": {"ko": "켤레", "vi": "đôi"}, "use": [["assy", 4, 1]], "rec": 1}, {"id": "box", "ko": "신발 상자", "vi": "Hộp giày", "unit": {"ko": "개", "vi": "cái"}, "use": [["pack", 2, 1]], "rec": 0.6}], "loss": 0.03};
 
 /* ── 글(한국어 · 베트남어) ── */
 const U = () => nm(P.unit);
@@ -105,7 +111,7 @@ const T = {
  ko:{
   demo:"데모 — 화면을 보이려고 지어낸 자료입니다. 실제 회사 · 제품 · 생산 숫자가 아닙니다.",
   title:"봉제 생산 현황 — 체험판", sub:(p,o,q,u)=>`${p} · 오더 ${o} · ${q.toLocaleString()}${u}`,
-  tabs:["① 처음 보는 분께","② 실적 적기","③ 현황판","④ 공정 · 인원"],
+  tabs:["① 안내","② 실적 적기","③ 현황판","④ 공정 · 인원","⑤ 자재(BOM)","⑥ 계획 계산"],
   i_h:"문서 · 엑셀로 하던 생산 관리를 화면으로",
   i_before:"지금까지", i_after:"이 화면에서",
   i_b:["반장이 종이에 하루 실적을 적는다","사무실이 저녁에 엑셀로 옮긴다","다음 날 아침 회의에서야 늦은 곳을 안다","납기가 위험한지는 경험과 감으로 판단"],
@@ -114,13 +120,27 @@ const T = {
   i_steps:[`「② 실적 적기」에서 라인 하나와 부위 하나를 고르고 숫자를 적어 보세요.`,
            `「③ 현황판」으로 가면 방금 적은 숫자가 바로 반영돼 있습니다.`,
            `일부러 아주 큰 숫자(예: 900)나 아주 작은 숫자(예: 5)를 적어 보세요. 빨간 경고가 먼저 뜹니다.`,
-           `「④ 공정 · 인원」에서 라인 인원을 줄여 보세요. 「사람이 모자랍니다」 경고가 생깁니다.`],
+           `「④ 공정 · 인원」에서 라인 인원을 줄여 보세요. 인원 경고가 생깁니다.`,
+           `「⑤ 자재(BOM)」에서 「받은 양」을 고쳐 보세요. 며칠 뒤 자재가 떨어지는지 바로 바뀝니다.`,
+           `「⑥ 계획 계산」에서 납기를 당기거나 수량을 늘려 보세요. 몇 명이 더 필요한지 나옵니다.`],
   i_note:"적은 값은 이 기기(브라우저)에만 남습니다. 서버 · 로그인 없이 돌아가는 체험판입니다. 실제로 쓸 때는 여러 사람이 적은 값이 한 현황판에 모입니다.",
   i_go:"실적 적기로 →", reset:"처음 값으로 되돌리기", q_reset:"적은 값을 모두 지우고 처음의 지어낸 값으로 되돌릴까요?",
   w_h:"실적 적기 — 반장 폰 화면", who:"적는 사람 이름", who_ph:"예: 반장 이름", date:"날짜", line:"라인", stage:"부위 · 단계(하나 고르기)", qty:u=>`만든 수(${u})`,
   add:"적기", needStage:"부위 · 단계를 골라 주세요.", needQty:"만든 수를 0 ~ 9999 사이 숫자로 적어 주세요.", needWho:"이름을 적어 주세요(누가 적었는지 남습니다).",
   saved:"적었습니다. 현황판에 바로 반영됐습니다.", toBoard:"현황판 보기 →",
-  recent:"최근 적은 줄", th:["날짜","라인","부위 · 단계","수","적은 사람",""], del:"지움", none:"아직 적은 줄이 없습니다.",
+  recent:"최근 적은 줄", th:["날짜","라인","부위 · 단계","색상","수","적은 사람",""], del:"지움", none:"아직 적은 줄이 없습니다.",
+  color:"색상", c_h:"🎨 색상별 — 수량 · 된 수 · 남은 수", c_done:(a,q)=>`완성 ${a} / ${q}`, c_left:n=>`남음 ${n}`, c_note:"칸의 숫자 = 그 색상의 부위별 누적. 같은 스타일이라도 색상은 다른 작업으로 나눠 봅니다.",
+  a_cord:(c,s,n,p,m)=>`<b>${c} · ${s}</b> 누적이 ${n}${U()}로 앞 단계 「${p}」 누적 ${m}${U()}보다 많습니다. 색상을 잘못 골랐을 수 있습니다.`,
+  a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> 누적이 ${n}${U()}로 이 색상의 수량(${q}${U()})보다 많습니다.`,
+  a_mat:(m,d)=>`<b>자재 ${m}</b> — 지금 속도면 약 ${d}일 뒤 떨어집니다. 입고를 확인하세요.`,
+  a_matx:m=>`<b>자재 ${m}</b> — 받은 양보다 더 쓴 것으로 나옵니다. 받은 양이나 실적이 잘못 적혔을 수 있습니다.`,
+  m_h:"자재(BOM) — 공정마다 드는 것", m_pick:"부위 · 단계를 고르면 공정마다 드는 자재가 나옵니다.", m_th:["공정",()=>`드는 자재(한 ${U()}에)`], m_none:"—",
+  m_sh:"자재 — 남은 것과 더 받아야 할 것", m_note:l=>`쓴 양은 적힌 실적 × 한 ${U()}에 드는 양 × 로스 ${l}%로 셈한 값입니다. 「받은 양」을 고치면 바로 다시 셈합니다.`,
+  m_v:{ok:"충분",warn:"더 받아야 함",bad:"곧 떨어짐",x:"숫자 확인"}, m_rec:"받은 양",
+  m_line:(n,u,l,d)=>`전체 필요 ${n} · 쓴 양 ${u} · 남은 양 ${l}${d!=null?` · 약 ${d}일치`:""}`, m_more:n=>`더 받아야 할 양 ${n}`, m_where:"쓰는 곳", m_lg:["쓴 양","받아서 남은 양"],
+  p_h:"계획 계산 — 바꾸면 어떻게 되나", p_note:"여기서 바꾼 값은 저장되지 않고 현황판에도 영향이 없습니다.", p_qty:u=>`오더 수량(${u})`, p_due:"납기일", p_hr:"하루 일하는 시간", p_now:"지금 계획", p_new:"바꾼 계획",
+  p_fin:(a,b)=>a===b?`${a} 끝`:`${a} ~ ${b} 끝`, p_never:"끝나지 않음", p_lh:"라인마다", p_th:["라인","인원(명)","끝나는 날","판정","납기에 맞추려면"], p_act:v=>`실제 적힌 속도(현황판)로는: <b>${v}</b>`, p_enough:"지금 인원으로 됨", p_more:n=>`${n}명 더`, p_late:"날짜를 넘김", p_reset:"지금 값으로 되돌리기",
+  p_basis:"인원과 공정 시간으로 셈한 값입니다(능률 70%, 오차 ±10%). 앞 단계를 기다리는 시간은 넣지 않았습니다. 실제로 적힌 속도로 본 예상은 「③ 현황판」에 있습니다.",
   b_h:"현황판 — 관리자 화면", b_done:"완성 기준(마지막 단계)",
   v:{ok:"정상",warn:"주의",bad:"납기 위험",done:"다 만듦",few:"실적 부족"},
   k_cum:u=>`지금까지 완성(${u})`, k_need:u=>`하루 필요(${u})`, k_mean:u=>`실제 하루 평균(${u})`, k_pj:u=>`납기까지 예상(${u}, 95%)`, k_left:"남은 근무일", k_due:"납기일",
@@ -143,19 +163,31 @@ const T = {
  vi:{
   demo:"DEMO — Dữ liệu giả định để minh họa. Không phải công ty, sản phẩm hay số sản xuất thật.",
   title:"Tình hình sản xuất may — Bản dùng thử", sub:(p,o,q,u)=>`${p} · Đơn ${o} · ${q.toLocaleString()} ${u}`,
-  tabs:["① Giới thiệu","② Nhập sản lượng","③ Bảng tình hình","④ Công đoạn · Nhân lực"],
+  tabs:["① Giới thiệu","② Nhập số","③ Tình hình","④ Công đoạn","⑤ Vật tư","⑥ Kế hoạch"],
   i_h:"Đưa quản lý sản xuất từ giấy · Excel lên màn hình",
   i_before:"Trước đây", i_after:"Với màn hình này",
   i_b:["Tổ trưởng ghi sản lượng ngày vào giấy","Văn phòng nhập lại vào Excel buổi tối","Sáng hôm sau họp mới biết chỗ nào chậm","Đánh giá rủi ro giao hàng bằng kinh nghiệm"],
   i_a:["Tổ trưởng nhập một con số bằng điện thoại","Bảng tình hình thay đổi ngay lúc nhập","Màn hình tự báo bộ phận · chuyền chậm và số nhập sai","Dự báo số lượng đến ngày giao theo khoảng (95%)"],
   i_try:"Thử ngay (1 phút)",
-  i_steps:["Ở «② Nhập sản lượng», chọn một chuyền, một bộ phận và nhập một con số.","Sang «③ Bảng tình hình»: con số vừa nhập đã được cập nhật.","Thử nhập số rất lớn (vd 900) hoặc rất nhỏ (vd 5). Cảnh báo đỏ sẽ hiện trước.","Ở «④ Công đoạn · Nhân lực», giảm số người của một chuyền. Sẽ có cảnh báo «thiếu người»."],
+  i_steps:["Ở «② Nhập số», chọn một chuyền, một bộ phận và nhập một con số.","Sang «③ Tình hình»: con số vừa nhập đã được cập nhật.","Thử nhập số rất lớn (vd 900) hoặc rất nhỏ (vd 5). Cảnh báo đỏ sẽ hiện trước.","Ở «④ Công đoạn», giảm số người của một chuyền. Sẽ có cảnh báo về nhân lực.","Ở «⑤ Vật tư», sửa «đã nhận». Số ngày còn đủ vật tư sẽ đổi ngay.","Ở «⑥ Kế hoạch», rút ngắn ngày giao hoặc tăng số lượng. Sẽ thấy cần thêm mấy người."],
   i_note:"Số đã nhập chỉ lưu trên thiết bị (trình duyệt) này. Bản thử chạy không cần máy chủ hay đăng nhập. Khi dùng thật, số của nhiều người sẽ gom về một bảng.",
   i_go:"Đi nhập sản lượng →", reset:"Trở về số ban đầu", q_reset:"Xóa hết số đã nhập và trở về số giả định ban đầu?",
   w_h:"Nhập sản lượng — màn hình điện thoại tổ trưởng", who:"Tên người nhập", who_ph:"vd: tên tổ trưởng", date:"Ngày", line:"Chuyền", stage:"Bộ phận · công đoạn (chọn một)", qty:u=>`Số làm được (${u})`,
   add:"Ghi", needStage:"Hãy chọn bộ phận · công đoạn.", needQty:"Hãy nhập số từ 0 đến 9999.", needWho:"Hãy nhập tên (để lưu ai đã ghi).",
   saved:"Đã ghi. Bảng tình hình đã cập nhật ngay.", toBoard:"Xem bảng tình hình →",
-  recent:"Các dòng ghi gần đây", th:["Ngày","Chuyền","Bộ phận","Số","Người ghi",""], del:"Xóa", none:"Chưa có dòng nào.",
+  recent:"Các dòng ghi gần đây", th:["Ngày","Chuyền","Bộ phận","Màu","Số","Người ghi",""], del:"Xóa", none:"Chưa có dòng nào.",
+  color:"Màu", c_h:"🎨 Theo màu — số lượng · đã làm · còn lại", c_done:(a,q)=>`Thành phẩm ${a} / ${q}`, c_left:n=>`Còn ${n}`, c_note:"Số trong ô = lũy kế từng bộ phận của màu đó. Cùng một mã hàng nhưng mỗi màu được xem là một việc riêng.",
+  a_cord:(c,s,n,p,m)=>`<b>${c} · ${s}</b> lũy kế ${n} ${U()} nhưng công đoạn trước «${p}» chỉ có ${m} ${U()}. Có thể đã chọn nhầm màu.`,
+  a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> lũy kế ${n} ${U()} vượt số lượng của màu này (${q} ${U()}).`,
+  a_mat:(m,d)=>`<b>Vật tư ${m}</b> — với tốc độ này khoảng ${d} ngày nữa sẽ hết. Hãy kiểm tra hàng về.`,
+  a_matx:m=>`<b>Vật tư ${m}</b> — số đã dùng nhiều hơn số đã nhận. Có thể nhập sai số nhận hoặc sản lượng.`,
+  m_h:"Vật tư (BOM) — theo từng công đoạn", m_pick:"Chọn bộ phận để xem vật tư dùng ở từng công đoạn.", m_th:["Công đoạn",()=>`Vật tư (cho một ${U()})`], m_none:"—",
+  m_sh:"Vật tư — còn lại và cần nhận thêm", m_note:l=>`Số đã dùng = sản lượng × định mức một ${U()} × hao hụt ${l}%. Sửa «đã nhận» thì tính lại ngay.`,
+  m_v:{ok:"Đủ",warn:"Cần nhận thêm",bad:"Sắp hết",x:"Kiểm tra số"}, m_rec:"Đã nhận",
+  m_line:(n,u,l,d)=>`Tổng cần ${n} · đã dùng ${u} · còn ${l}${d!=null?` · đủ khoảng ${d} ngày`:""}`, m_more:n=>`Cần nhận thêm ${n}`, m_where:"Dùng ở", m_lg:["Đã dùng","Đã nhận, còn lại"],
+  p_h:"Tính thử kế hoạch — nếu thay đổi thì sao", p_note:"Số đổi ở đây không được lưu và không ảnh hưởng bảng tình hình.", p_qty:u=>`Số lượng đơn (${u})`, p_due:"Ngày giao", p_hr:"Số giờ làm mỗi ngày", p_now:"Kế hoạch hiện tại", p_new:"Kế hoạch mới",
+  p_fin:(a,b)=>a===b?`Xong ${a}`:`Xong ${a} ~ ${b}`, p_never:"Không xong được", p_lh:"Theo chuyền", p_th:["Chuyền","Số người","Ngày xong","Đánh giá","Để kịp giao"], p_act:v=>`Theo tốc độ thực tế (③): <b>${v}</b>`, p_enough:"Đủ người", p_more:n=>`Thêm ${n} người`, p_late:"Đã quá ngày", p_reset:"Trở về số hiện tại",
+  p_basis:"Tính theo số người và thời gian công đoạn (hiệu suất 70%, sai số ±10%). Chưa tính thời gian chờ công đoạn trước. Dự báo theo tốc độ thực tế ở «③ Tình hình».",
   b_h:"Bảng tình hình — màn hình quản lý", b_done:"Theo thành phẩm (công đoạn cuối)",
   v:{ok:"Bình thường",warn:"Cần chú ý",bad:"Nguy cơ trễ hạn",done:"Đã xong",few:"Chưa đủ số liệu"},
   k_cum:u=>`Thành phẩm đến nay (${u})`, k_need:u=>`Cần mỗi ngày (${u})`, k_mean:u=>`Thực tế TB/ngày (${u})`, k_pj:u=>`Dự báo đến ngày giao (${u}, 95%)`, k_left:"Ngày làm còn lại", k_due:"Ngày giao",
@@ -188,17 +220,22 @@ function nthWd(from, n){ let d=new Date(from), c=0; while(true){ if(isWd(d) && +
 function wdsBetween(aExcl, bIncl){ let c=0, d=addD(parse(aExcl),1); const b=parse(bIncl); while(d<=b){ if(isWd(d)) c++; d=addD(d,1);} return c }
 
 /* ── 저장(이 기기만) ── */
-const KEY = `demo_${P.id}_v1`;
+const KEY = `demo_${P.id}_v2`;
 function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+function matNeed(m){ return m.use.reduce((a,u)=>a+u[2],0) * P.qty * (1+P.loss) }
 function fresh(){
   const today = new Date(); const past = wdsBack(today, 7); const r = rng(P.seedNo); const g = () => { let u=0; for(let i=0;i<6;i++) u+=r(); return u-3 };
   const E = [];
   for (const st of P.stages){ const [m,s,k] = P.seed[st.id]; const ln = P.lines.find(l => l.stages.includes(st.id));
-    past.forEach((d,i) => { if (i < k) return; E.push({id:`s${st.id}${i}`, date:d, line:ln.id, stage:st.id, qty:Math.max(0,Math.round(i===past.length-1 ? m + s*0.3*g() : m + s*g())), who:ln.who, at:d+"T18:00"}) }) }
-  return { v:1, made:ymd(today), due:nthWd(today, P.dueWd), entries:E, staff:Object.fromEntries(P.lines.map(l=>[l.id,l.n])), who:"", lang:(navigator.language||"").startsWith("vi")?"vi":"ko" };
+    const left = P.colors.map(c=>c.qty); let ci = 0;
+    past.forEach((d,i) => { if (i < k) return; let q = Math.max(0,Math.round(i===past.length-1 ? m + s*0.3*g() : m + s*g())), j = 0;
+      while (q > 0){ const last = ci >= P.colors.length-1, n = last ? q : Math.min(q, left[ci]);  /* 색상은 앞에서부터 차례로 만든다 */
+        if (n) E.push({id:`s${st.id}${i}_${j++}`, date:d, line:ln.id, stage:st.id, color:P.colors[ci].id, qty:n, who:ln.who, at:d+"T18:00"});
+        left[ci] -= n; q -= n; if (!last && left[ci] <= 0) ci++; } }) }
+  return { v:2, made:ymd(today), due:nthWd(today, P.dueWd), entries:E, staff:Object.fromEntries(P.lines.map(l=>[l.id,l.n])), mat:Object.fromEntries(P.mats.map(m=>[m.id,Math.ceil(matNeed(m)*m.rec)])), who:"", lang:(navigator.language||"").startsWith("vi")?"vi":"ko" };
 }
 let S; try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e){}
-if (!S || S.v !== 1) S = fresh();
+if (!S || S.v !== 2) S = fresh();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch(e){} };
 save();
 
@@ -227,6 +264,31 @@ function calc(){
 function finDay(c){ if(!(c.m>0)) return null; return nthWd(addD(parse(fromDay(c.st.id)),1), Math.ceil((P.qty-c.cum)/c.m)) }
 function capOf(line){ const sam = line.stages.reduce((a,id)=>a+stageOf(id).ops.reduce((b,o)=>b+o[2],0),0); const sec = (S.staff[line.id]||0)*9*3600*0.70; const c = sam ? sec/sam : 0; return {sam, c, lo:c/1.1, hi:c/0.9} }
 
+/* 색상 */
+const colorOf = id => P.colors.find(c=>c.id===id);
+const ccum = (sid,cid) => S.entries.reduce((a,e)=>a+(e.stage===sid && e.color===cid ? e.qty : 0),0);
+function curColor(sid){ const c = P.colors.find(c=>ccum(sid,c.id) < c.qty); return (c||P.colors[P.colors.length-1]).id }
+const sw = c => `<span class="sw" style="background:${c.hex}"></span>`;
+/* 자재 */
+const fm = n => Math.abs(n) < 10 ? (Math.round(n*10)/10).toLocaleString() : f0(n);
+function matCalc(C){ return P.mats.map(m => { let used=0, rate=0; const need=matNeed(m), rec=Number(S.mat[m.id])||0;
+  for (const [sid,,per] of m.use){ used += C[sid].cum*per*(1+P.loss); if (C[sid].cum < P.qty) rate += C[sid].m*per*(1+P.loss) }
+  const left=rec-used, more=Math.max(0,need-rec), days = rate>0 ? Math.max(0,Math.floor(left/rate)) : null;
+  const v = left < -0.5 ? "x" : more < 0.5 ? "ok" : days!=null && days <= 3 ? "bad" : "warn";
+  return {m, used, need, rec, left, more, days, v} }) }
+/* 계획 계산 — 인원 · 공정 시간으로 셈 */
+let PL = null;
+const plNow = () => ({qty:P.qty, due:S.due, h:9, staff:{...S.staff}});
+function planOf(p){ const K=calc(); const lines = P.lines.map(ln => { let load=0, st="";
+    for (const id of ln.stages){ load += Math.max(0,p.qty-K.C[id].cum)*stageOf(id).ops.reduce((a,o)=>a+o[2],0); const f=fromDay(id); if (f>st) st=f }
+    const n=p.staff[ln.id]||0, sec=p.h*3600*0.70, R=Math.max(0,wdsBetween(st,p.due)), d=n?load/(n*sec):Infinity;
+    const at = x => x<=0 ? st : x>400 ? null : nthWd(addD(parse(st),1), Math.ceil(x));
+    const lo=at(d*0.9), hi=at(d*1.1), v = !lo||lo>p.due ? "bad" : !hi||hi>p.due ? "warn" : "ok";
+    const need = R ? Math.ceil(load*1.1/(R*sec)) : null;
+    return {ln, n, lo, hi, v, more: need==null ? (load>0?null:0) : Math.max(0,need-n)} });
+  const mx = k => lines.some(l=>!l[k]) ? null : lines.map(l=>l[k]).sort().pop();
+  return {lines, lo:mx("lo"), hi:mx("hi"), v: lines.some(l=>l.v==="bad")?"bad":lines.some(l=>l.v==="warn")?"warn":"ok"} }
+
 /* ── 경고 ── */
 function alerts(K){
   const L0=L(), A=[], C=K.C, parts=P.stages.filter(s=>s.kind==="part");
@@ -239,7 +301,11 @@ function alerts(K){
     const prev = st.kind==="assy" ? parts : P.stages.filter(s=>s.kind==="assy");
     let mn=null; for(const p of prev) if(!mn || C[p.id].cum < C[mn.id].cum) mn=p;
     if (mn && C[st.id].cum > C[mn.id].cum) A.push(["bad", L0.a_ord(nm(st), f0(C[st.id].cum), nm(mn), f0(C[mn.id].cum))]);
+    else for (const c of P.colors){ let lo=null; for (const p of prev) if(!lo || ccum(p.id,c.id) < ccum(lo.id,c.id)) lo=p;
+      if (lo && ccum(st.id,c.id) > ccum(lo.id,c.id)) A.push(["bad", L0.a_cord(nm(c), nm(st), f0(ccum(st.id,c.id)), nm(lo), f0(ccum(lo.id,c.id)))]) }
   }
+  for (const st of P.stages) if (C[st.id].cum <= P.qty) for (const c of P.colors) if (ccum(st.id,c.id) > c.qty) A.push(["warn", L0.a_cover(nm(c), nm(st), f0(ccum(st.id,c.id)), f0(c.qty))]);
+  for (const x of matCalc(C)) if (x.v==="x") A.push(["bad", L0.a_matx(nm(x.m))]); else if (x.v==="bad") A.push(["bad", L0.a_mat(nm(x.m), x.days)]);
   for (const ln of P.lines) for (const id of ln.stages){
     const ser = daily(e=>e.line===ln.id && e.stage===id); if (ser.length < 5) continue;
     const v = ser[ser.length-1][1], sv = stat(ser.slice(0,-1).map(x=>x[1])), s = Math.max(sv.s, sv.m*0.05, 1), z = (v-sv.m)/s;
@@ -257,8 +323,8 @@ function alerts(K){
 
 /* ── 화면 ── */
 const $ = id => document.getElementById(id);
-let tab = "intro", pickLine = null, pickStage = null, flashId = null, note = "";
-function nav(){ const t=L().tabs, ids=["intro","write","board","ops"];
+let tab = "intro", pickLine = null, pickStage = null, pickColor = null, pickDate = null, bomStage = null, flashId = null, note = "";
+function nav(){ const t=L().tabs, ids=["intro","write","board","ops","bom","plan"];
   $("nav").innerHTML = ids.map((id,i)=>`<button data-t="${id}" class="${tab===id?"on":""}">${t[i]}</button>`).join("");
   ids.forEach(id => $("p_"+id).classList.toggle("hide", tab!==id)) }
 function go(t){ tab=t; draw(); scrollTo(0,0) }
@@ -278,13 +344,14 @@ function drawWrite(){ const L0=L(), u=nm(P.unit);
   const rows = [...S.entries].sort((a,b)=> (b.at||"").localeCompare(a.at||"")).slice(0,30);
   $("p_write").innerHTML = `<div class="card"><h2>${L0.w_h}</h2>
     <label for="who">${L0.who}</label><input id="who" placeholder="${L0.who_ph}" value="${esc(S.who)}" maxlength="20">
-    <div class="row"><div><label for="date">${L0.date}</label><input type="date" id="date" value="${ymd(new Date())}"></div>
+    <div class="row"><div><label for="date">${L0.date}</label><input type="date" id="date" value="${pickDate||ymd(new Date())}"></div>
     <div><label>${L0.line}</label><div class="pick" id="lines">${P.lines.map(l=>`<button data-l="${l.id}" class="${l.id===pickLine?"on":""}">${l.id}</button>`).join("")}</div></div></div>
     <label>${L0.stage}</label><div class="pick" id="stages">${ln.stages.map(id=>`<button data-s="${id}" class="${id===pickStage?"on":""}">${esc(nm(stageOf(id)))}</button>`).join("")}</div>
+    <label>${L0.color}</label><div class="pick" id="colors">${P.colors.map(c=>`<button data-c="${c.id}" class="${c.id===(pickColor||(pickStage?curColor(pickStage):P.colors[0].id))?"on":""}">${sw(c)}${esc(nm(c))}</button>`).join("")}</div>
     <label for="qty">${L0.qty(u)}</label><input id="qty" type="number" inputmode="numeric" min="0" max="9999" step="1" autocomplete="off">
     <p class="msg ${note==="ok"?"ok":"bad"}" id="m_form">${note==="ok"?L0.saved+` <button class="btn" data-go="board">${L0.toBoard}</button>`:note}</p>
     <button class="big" id="b_add">${L0.add}</button></div>
-    <div class="card"><h2>${L0.recent}</h2><div class="scroll"><table>${rows.length?`<tr>${L0.th.map((h,i)=>`<th class="${i===3?"n":""}">${h}</th>`).join("")}</tr>`+rows.map(e=>`<tr class="${e.id===flashId?"flash":""}"><td>${e.date.slice(5)}</td><td>${e.line}</td><td>${esc(nm(stageOf(e.stage)))}</td><td class="n">${f0(e.qty)}</td><td>${esc(e.who)}</td><td><button class="btn" data-del="${e.id}">${L0.del}</button></td></tr>`).join(""):`<tr><td class="small">${L0.none}</td></tr>`}</table></div></div>`;
+    <div class="card"><h2>${L0.recent}</h2><div class="scroll"><table>${rows.length?`<tr>${L0.th.map((h,i)=>`<th class="${i===4?"n":""}">${h}</th>`).join("")}</tr>`+rows.map(e=>`<tr class="${e.id===flashId?"flash":""}"><td>${e.date.slice(5)}</td><td>${e.line}</td><td>${esc(nm(stageOf(e.stage)))}</td><td>${colorOf(e.color)?sw(colorOf(e.color))+esc(nm(colorOf(e.color))):"—"}</td><td class="n">${f0(e.qty)}</td><td>${esc(e.who)}</td><td><button class="btn" data-del="${e.id}">${L0.del}</button></td></tr>`).join(""):`<tr><td class="small">${L0.none}</td></tr>`}</table></div></div>`;
 }
 
 function drawBoard(){ const L0=L(), u=nm(P.unit), K=calc(), C=K.C, last=P.stages[P.stages.length-1], fin=C[last.id], A=alerts(K);
@@ -303,6 +370,9 @@ function drawBoard(){ const L0=L(), u=nm(P.unit), K=calc(), C=K.C, last=P.stages
       <div class="track">${c.lo!=null?`<div class="pj" style="left:${pct(clip(c.lo))};width:${pct(clip(c.hi)-clip(c.lo))}"></div>`:""}<div class="done" style="width:${pct(c.cum)}"></div><div class="goal" style="left:${pct(P.qty)}"></div></div>
       <div class="small">${L0.s_line(f0(c.cum), f0(P.qty), f0(c.m), c.s?f0(c.s):"")} · ${c.v==="done"?"":c.v==="ok"?L0.s_fin(finDay(c).slice(5),S.due.slice(5)):c.lo!=null?L0.s_pj(f0(c.lo),f0(c.hi)):L0.s_few}</div></div>`}).join("")}
     <div class="legend"><span><i style="background:var(--bar)"></i>${L0.lg[0]}</span><span><i style="background:var(--proj)"></i>${L0.lg[1]}</span><span><i style="background:var(--goal);width:3px"></i>${L0.lg[2]}</span></div></div>
+    <div class="card"><h2>${L0.c_h}</h2>${P.colors.map(c=>{const d=ccum(last.id,c.id);
+      return `<div class="st"><div class="top"><span>${sw(c)}<b>${esc(nm(c))}</b></span><span>${L0.c_done(f0(d),f0(c.qty))} · ${L0.c_left(f0(Math.max(0,c.qty-d)))}</span></div><div class="track"><div class="done" style="width:${Math.min(100,100*d/c.qty).toFixed(2)}%"></div></div></div>`}).join("")}
+    <div class="scroll"><table><tr><th></th>${P.colors.map(c=>`<th class="n">${sw(c)}${esc(nm(c))}<br>${f0(c.qty)}</th>`).join("")}</tr>${P.stages.map(st=>`<tr><td>${esc(nm(st))}</td>${P.colors.map(c=>{const n=ccum(st.id,c.id); return `<td class="n" style="${n>c.qty?"color:var(--bad);font-weight:700":n===c.qty?"color:var(--ok);font-weight:700":n?"":"color:#b6bcc6"}">${f0(n)}</td>`}).join("")}</tr>`).join("")}</table></div><p class="small">${L0.c_note}</p></div>
     <div class="card"><h2>${L0.l_h}</h2><div class="scroll"><table><tr>${L0.lth.map((h,i)=>`<th class="${i===1?"n":""}">${h}</th>`).join("")}</tr>${P.lines.map(ln=>{
       const parts=ln.stages.map(id=>{const ser=daily(e=>e.line===ln.id&&e.stage===id), sv=stat(ser.map(x=>x[1])); return `${esc(nm(stageOf(id)))} ${ser.length?f0(ser[ser.length-1][1]):"—"} / ${f0(sv.m)}`});
       return `<tr><td><b>${ln.id}</b></td><td class="n">${S.staff[ln.id]}</td><td>${parts.join(" · ")}</td></tr>`}).join("")}</table></div></div>`;
@@ -318,11 +388,37 @@ function drawOps(){ const L0=L(), K=calc();
       ${ln.stages.map(id=>{const st=stageOf(id); return `<div class="scroll"><table><tr><th>${esc(nm(st))}${st.tag?` <span class="tag">${esc(nm(st.tag))}</span>`:""}</th><th class="n">${L0.oth[1]}</th></tr>${st.ops.map(o=>`<tr><td>${esc(S.lang==="vi"?o[1]:o[0])}</td><td class="n">${o[2]}</td></tr>`).join("")}<tr><td><b>Σ</b></td><td class="n"><b>${st.ops.reduce((a,o)=>a+o[2],0)}</b></td></tr></table></div>`}).join("")}</div>` }).join("");
 }
 
+function drawBom(){ const L0=L(), C=calc().C, X=matCalc(C); if(!bomStage) bomStage=P.stages[0].id; const st=stageOf(bomStage), un=m=>nm(m.unit);
+  const cls={ok:"ok",warn:"warn",bad:"bad",x:"bad"};
+  $("p_bom").innerHTML = `<div class="card"><h2>${L0.m_h}</h2><p class="small">${L0.m_pick}</p><div class="pick">${P.stages.map(x=>`<button data-bs="${x.id}" class="${x.id===bomStage?"on":""}">${esc(nm(x))}</button>`).join("")}</div>
+    <div class="scroll" style="margin-top:10px"><table><tr><th>${L0.m_th[0]}</th><th>${L0.m_th[1]()}</th></tr>${st.ops.map((o,i)=>{ const ms=P.mats.flatMap(m=>m.use.filter(u=>u[0]===st.id&&u[1]===i).map(u=>`${esc(nm(m))} <b>${u[2].toLocaleString()}</b> ${esc(un(m))}`));
+      return `<tr><td>${esc(S.lang==="vi"?o[1]:o[0])}</td><td class="mt" style="white-space:normal">${ms.length?ms.join("<br>"):L0.m_none}</td></tr>`}).join("")}</table></div></div>
+    <div class="card"><h2>${L0.m_sh}</h2><p class="small">${L0.m_note(P.loss*100)}</p>${X.map(x=>{const u=" "+un(x.m), mx=Math.max(x.need,x.rec,x.used), pc=n=>(100*Math.max(0,n)/mx).toFixed(2)+"%";
+      return `<div class="st"><div class="top"><span><b>${esc(nm(x.m))}</b></span><span class="pill v-${cls[x.v]}">${L0.m_v[x.v]}</span></div>
+      <div class="track"><div class="pj" style="left:${pc(x.used)};width:${pc(x.left)}"></div><div class="done" style="width:${pc(x.used)}"></div><div class="goal" style="left:calc(${pc(x.need)} - 2px)"></div></div>
+      <div class="small">${L0.m_line(fm(x.need)+u, fm(x.used)+u, fm(x.left)+u, x.v==="ok"||x.v==="x"?null:x.days)}${x.more>=0.5?` · <b>${L0.m_more(fm(x.more)+u)}</b>`:""}<br>${L0.m_where}: ${[...new Set(x.m.use.map(q=>nm(stageOf(q[0]))))].map(esc).join(" · ")}</div>
+      <div class="staff" style="margin-top:6px">${L0.m_rec} <input class="mini" style="width:110px;text-align:right" type="number" min="0" max="999999" value="${x.rec}" data-mat="${x.m.id}" aria-label="${L0.m_rec} ${esc(nm(x.m))}">${esc(un(x.m))}</div></div>`}).join("")}
+    <div class="legend"><span><i style="background:var(--bar)"></i>${L0.m_lg[0]}</span><span><i style="background:var(--proj)"></i>${L0.m_lg[1]}</span><span><i style="background:var(--goal);width:3px"></i>${L0.lg[2]}</span></div></div>`.replace(`</i>${L0.lg[2]}</span></div></div>`, `</i>${S.lang==="vi"?"Tổng cần":"전체 필요"}</span></div></div>`);
+}
+
+function drawPlan(){ const L0=L(), base=plNow(), p=PL||base, B=planOf(base), N=planOf(p), changed=!!PL;
+  const fin = r => r.hi ? L0.p_fin(r.lo.slice(5),r.hi.slice(5)) : L0.p_never, pill = v => `<span class="pill v-${v}">${L0.v[v]}</span>`;
+  $("p_plan").innerHTML = `<div class="card"><h2>${L0.p_h}</h2><p class="small">${L0.p_note}</p><div class="row">
+    <div><label for="pl_qty">${L0.p_qty(U())}</label><input id="pl_qty" data-pl="qty" type="number" min="1" max="99999" step="50" value="${p.qty}"></div>
+    <div><label for="pl_due">${L0.p_due}</label><input id="pl_due" data-pl="due" type="date" value="${p.due}"></div>
+    <div><label for="pl_h">${L0.p_hr}</label><select id="pl_h" data-pl="h">${[8,9,10,11,12].map(h=>`<option ${h===p.h?"selected":""}>${h}</option>`).join("")}</select></div></div>
+    <div class="cmp" style="margin-top:14px"><div><h3>${L0.p_now}</h3><b>${fin(B)}</b><div class="small">${L0.p_due} ${base.due.slice(5)}</div>${pill(B.v)}<div class="small" style="margin-top:6px">${L0.p_act(L0.v[calc().C[P.stages[P.stages.length-1].id].v])}</div></div><div class="${changed?"new":""}"><h3>${L0.p_new}</h3><b>${fin(N)}</b><div class="small">${L0.p_due} ${p.due.slice(5)}</div>${pill(N.v)}</div></div></div>
+    <div class="card"><h2>${L0.p_lh}</h2>${N.lines.map(l=>`<div class="st"><div class="top"><span><b>${l.ln.id}</b> <span class="small">${l.ln.stages.map(id=>esc(nm(stageOf(id)))).join(" · ")}</span></span>${pill(l.v)}</div>
+      <div class="staff" style="margin:8px 0 4px">${L0.o_staff} <button class="btn" data-pst="${l.ln.id}" data-d="-1">−</button><b style="min-width:24px;text-align:center;color:var(--ink)">${l.n}</b><button class="btn" data-pst="${l.ln.id}" data-d="1">+</button></div>
+      <div class="small">${l.hi?L0.p_fin(l.lo.slice(5),l.hi.slice(5)):L0.p_never} · ${L0.p_th[4]}: <b>${l.more===0?L0.p_enough:l.more==null?L0.p_late:L0.p_more(l.more)}</b></div></div>`).join("")}
+    <p class="small">${L0.p_basis}</p>${changed?`<p style="text-align:right;margin:8px 0 0"><button class="btn" id="b_plreset">${L0.p_reset}</button></p>`:""}</div>`;
+}
+
 function draw(){ const L0=L(); document.documentElement.lang=S.lang;
   $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
   $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
   $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":"";
-  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps();
+  nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan();
 }
 
 /* ── 누르기 ── */
@@ -331,19 +427,26 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.t) return go(b.dataset.t);
   if (b.dataset.go) { note=""; return go(b.dataset.go) }
-  if (b.id==="b_reset") { if (confirm(L().q_reset)) { const lang=S.lang; S=fresh(); S.lang=lang; save(); note=""; flashId=null; draw() } return }
-  if (b.dataset.l) { pickLine=b.dataset.l; pickStage=null; note=""; return drawWrite() }
-  if (b.dataset.s) { pickStage=b.dataset.s; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
+  if (b.id==="b_reset") { if (confirm(L().q_reset)) { const lang=S.lang; S=fresh(); S.lang=lang; save(); note=""; flashId=null; pickColor=null; PL=null; draw() } return }
+  if (b.dataset.l) { pickLine=b.dataset.l; pickStage=null; pickColor=null; note=""; return drawWrite() }
+  if (b.dataset.s) { pickStage=b.dataset.s; pickColor=null; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
+  if (b.dataset.c) { pickColor=b.dataset.c; note=""; const q=$("qty").value; drawWrite(); $("qty").value=q; return }
+  if (b.dataset.bs) { bomStage=b.dataset.bs; return drawBom() }
+  if (b.dataset.pst) { PL=PL||plNow(); const id=b.dataset.pst; PL.staff[id]=Math.max(0,Math.min(99,(PL.staff[id]||0)+Number(b.dataset.d))); return drawPlan() }
+  if (b.id==="b_plreset") { PL=null; return drawPlan() }
   if (b.dataset.del) { S.entries=S.entries.filter(x=>x.id!==b.dataset.del); save(); note=""; return draw() }
   if (b.dataset.st) { const id=b.dataset.st; S.staff[id]=Math.max(0,Math.min(99,(S.staff[id]||0)+Number(b.dataset.d))); save(); return draw() }
   if (b.id==="b_add") { const L0=L(), raw=$("qty").value.trim(), q=Number(raw), d=$("date").value, who=$("who").value.trim();
     if (!who) { note=L0.needWho; return drawWrite() }
     if (!pickStage) { note=L0.needStage; return drawWrite() }
     if (raw==="" || !Number.isInteger(q) || q<0 || q>9999 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) { note=L0.needQty; drawWrite(); return }
-    S.who=who; const id="u"+Date.now().toString(36); S.entries.push({id, date:d, line:pickLine, stage:pickStage, qty:q, who, at:new Date().toISOString()});
+    S.who=who; const id="u"+Date.now().toString(36); S.entries.push({id, date:d, line:pickLine, stage:pickStage, color:pickColor||curColor(pickStage), qty:q, who, at:new Date().toISOString()});
     save(); flashId=id; note="ok"; draw(); }
 });
 document.addEventListener("change", e => { const i=e.target; if (i.dataset && i.dataset.sn) { S.staff[i.dataset.sn]=Math.max(0,Math.min(99,Math.round(Number(i.value)||0))); save(); draw() }
+  if (i.dataset && i.dataset.mat) { S.mat[i.dataset.mat]=Math.max(0,Math.min(999999,Number(i.value)||0)); save(); draw() }
+  if (i.dataset && i.dataset.pl) { PL=PL||plNow(); const k=i.dataset.pl; if (k==="due") { if (/^\d{4}-\d{2}-\d{2}$/.test(i.value)) PL.due=i.value } else if (k==="h") PL.h=Number(i.value); else PL.qty=Math.max(1,Math.min(99999,Math.round(Number(i.value)||P.qty))); drawPlan() }
+  if (i.id==="date") pickDate=i.value||null;
   if (i.id==="who") { S.who=i.value.trim(); save() } });
 draw();
 </script>
