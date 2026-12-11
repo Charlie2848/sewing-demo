@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>봉제 생산 현황 체험판 · 가방</title>
+<title>스티치온 체험판 · 가방</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard V
 .hero:after{display:none;content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(217,193,154,.25)}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;padding:0 18px;max-width:920px;margin:0 auto;position:relative;z-index:1}
 header h1{font-family:var(--serif);font-size:34px;line-height:1.25;margin:4px 0 8px;font-weight:700;letter-spacing:-.005em}
-header h1:before{content:"PRODUCTION · DEMO";display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:11.5px;letter-spacing:.22em;color:var(--gold2);font-weight:600;margin-bottom:10px}
+header h1:before{content:"STITCHON · PRODUCTION DEMO";display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:11.5px;letter-spacing:.22em;color:var(--gold2);font-weight:600;margin-bottom:10px}
 header .sub{font-size:15px;color:rgba(255,255,255,.8)}
 .lang{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
 .lang button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:rgba(255,255,255,.8);border-radius:999px;cursor:pointer}
@@ -88,7 +88,7 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
 <div class="demo" id="t_demo"></div>
 <div class="hero"><header>
   <div><h1 id="t_title"></h1><div class="sub" id="t_sub"></div></div>
-  <div class="lang"><button id="b_ko">한국어</button> <button id="b_vi">Tiếng Việt</button></div>
+  <div class="lang"><button id="b_ko">한국어</button> <button id="b_vi">Tiếng Việt</button> <button id="b_zh">中文</button></div>
 </header></div>
 <nav id="nav"></nav>
 <main>
@@ -103,14 +103,14 @@ footer .copy{margin-top:10px;font-weight:600;color:var(--ink);opacity:.7;letter-
 
 <script>
 /* ── 제품 자료(모두 지어낸 값) ── */
-const P = {"id": "tb", "seedNo": 2602, "order": "DEMO-B001", "qty": 1750, "dueWd": 15, "product": {"ko": "캔버스 토트백(지어낸 제품)", "vi": "Túi tote vải bố (giả định)"}, "unit": {"ko": "개", "vi": "cái"}, "foot": {"ko": "손잡이는 한 쌍(두 줄)을 1로 셉니다.", "vi": "Quai: một cặp (2 sợi) tính là 1."}, "lines": [{"id": "A", "n": 4, "stages": ["front", "back"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["gusset", "handle"], "who": "가상 반장 B"}, {"id": "C", "n": 6, "stages": ["lining", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "front", "ko": "앞판", "vi": "Mặt trước", "kind": "part", "ops": [["겉주머니 박기", "May túi ngoài", 120], ["패치 달기", "May miếng đắp", 60], ["테두리 파이핑", "Viền mép", 150]]}, {"id": "back", "ko": "뒤판", "vi": "Mặt sau", "kind": "part", "ops": [["지퍼 주머니 달기", "Tra túi khóa kéo", 180], ["테두리 파이핑", "Viền mép", 140]]}, {"id": "gusset", "ko": "옆 · 바닥판", "vi": "Hông · đáy", "kind": "part", "ops": [["바닥 보강판 넣기", "Lót tấm cứng đáy", 90], ["옆판 잇기", "Ráp hông", 120]]}, {"id": "handle", "ko": "손잡이", "vi": "Quai xách", "kind": "part", "tag": {"ko": "한 쌍", "vi": "một cặp"}, "ops": [["손잡이 접어 박기", "Gấp và may quai", 150], ["끝 마감", "Chặn đầu quai", 60]]}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 150], ["안주머니 달기", "Tra túi trong", 120]]}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["몸판 · 옆판 잇기", "Ráp thân · hông", 240], ["손잡이 달기", "Tra quai", 150], ["안감 합치기", "Ráp lót vào thân", 180], ["입구 마감", "Hoàn tất miệng túi", 120]]}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 정리", "Cắt chỉ", 45], ["검사", "Kiểm hàng", 75], ["속지 넣고 포장", "Nhồi giấy · đóng gói", 45]]}], "seed": {"front": [120, 7, 0], "back": [125, 7, 0], "gusset": [118, 6, 0], "handle": [90, 6, 0], "lining": [122, 6, 0], "assy": [88, 5, 1], "pack": [86, 5, 2]}, "colors": [{"id": "be", "ko": "베이지", "vi": "Be", "hex": "#d6c3a1", "qty": 800}, {"id": "kh", "ko": "카키", "vi": "Kaki", "hex": "#6b6b47", "qty": 550}, {"id": "bk", "ko": "검정", "vi": "Đen", "hex": "#1c1e22", "qty": 400}], "mats": [{"id": "canvas", "ko": "캔버스", "vi": "Vải bố", "unit": {"ko": "yd", "vi": "yd"}, "use": [["front", 0, 0.4], ["back", 0, 0.35], ["gusset", 1, 0.3]], "rec": 0.85}, {"id": "patch", "ko": "패치", "vi": "Miếng đắp", "unit": {"ko": "개", "vi": "cái"}, "use": [["front", 1, 1]], "rec": 1}, {"id": "zip", "ko": "주머니 지퍼", "vi": "Khóa kéo túi", "unit": {"ko": "개", "vi": "cái"}, "use": [["back", 0, 1]], "rec": 0.67}, {"id": "board", "ko": "바닥 보강판", "vi": "Tấm cứng đáy", "unit": {"ko": "개", "vi": "cái"}, "use": [["gusset", 0, 1]], "rec": 1}, {"id": "web", "ko": "손잡이 웨빙", "vi": "Dây đai quai", "unit": {"ko": "yd", "vi": "yd"}, "use": [["handle", 0, 1.6]], "rec": 1}, {"id": "lin", "ko": "안감", "vi": "Vải lót", "unit": {"ko": "yd", "vi": "yd"}, "use": [["lining", 0, 0.9]], "rec": 1}, {"id": "paper", "ko": "속지", "vi": "Giấy nhồi", "unit": {"ko": "개", "vi": "cái"}, "use": [["pack", 2, 1]], "rec": 0.6}], "loss": 0.03};
+const P = {"id": "tb", "seedNo": 2602, "order": "DEMO-B001", "qty": 1750, "dueWd": 15, "product": {"ko": "캔버스 토트백(지어낸 제품)", "vi": "Túi tote vải bố (giả định)", "zh": "帆布托特包（虚构产品）"}, "unit": {"ko": "개", "vi": "cái", "zh": "个"}, "foot": {"ko": "손잡이는 한 쌍(두 줄)을 1로 셉니다.", "vi": "Quai: một cặp (2 sợi) tính là 1.", "zh": "手提带一对（两条）算 1。"}, "lines": [{"id": "A", "n": 4, "stages": ["front", "back"], "who": "가상 반장 A"}, {"id": "B", "n": 2, "stages": ["gusset", "handle"], "who": "가상 반장 B"}, {"id": "C", "n": 6, "stages": ["lining", "assy"], "who": "가상 반장 C"}, {"id": "D", "n": 1, "stages": ["pack"], "who": "가상 반장 D"}], "stages": [{"id": "front", "ko": "앞판", "vi": "Mặt trước", "kind": "part", "ops": [["겉주머니 박기", "May túi ngoài", 120, "缝外袋"], ["패치 달기", "May miếng đắp", 60, "钉贴标"], ["테두리 파이핑", "Viền mép", 150, "包边"]], "zh": "前片"}, {"id": "back", "ko": "뒤판", "vi": "Mặt sau", "kind": "part", "ops": [["지퍼 주머니 달기", "Tra túi khóa kéo", 180, "上拉链袋"], ["테두리 파이핑", "Viền mép", 140, "包边"]], "zh": "后片"}, {"id": "gusset", "ko": "옆 · 바닥판", "vi": "Hông · đáy", "kind": "part", "ops": [["바닥 보강판 넣기", "Lót tấm cứng đáy", 90, "放底部衬板"], ["옆판 잇기", "Ráp hông", 120, "拼侧片"]], "zh": "侧片 · 底片"}, {"id": "handle", "ko": "손잡이", "vi": "Quai xách", "kind": "part", "tag": {"ko": "한 쌍", "vi": "một cặp", "zh": "一对"}, "ops": [["손잡이 접어 박기", "Gấp và may quai", 150, "折缝手提带"], ["끝 마감", "Chặn đầu quai", 60, "收尾封口"]], "zh": "手提带"}, {"id": "lining", "ko": "안감", "vi": "Lót", "kind": "part", "ops": [["안감 잇기", "Ráp lót", 150, "拼里布"], ["안주머니 달기", "Tra túi trong", 120, "上里袋"]], "zh": "里布"}, {"id": "assy", "ko": "마지막 조립", "vi": "Ráp hoàn chỉnh", "kind": "assy", "ops": [["몸판 · 옆판 잇기", "Ráp thân · hông", 240, "合袋身 · 侧片"], ["손잡이 달기", "Tra quai", 150, "上手提带"], ["안감 합치기", "Ráp lót vào thân", 180, "合里布"], ["입구 마감", "Hoàn tất miệng túi", 120, "袋口收尾"]], "zh": "最后组装"}, {"id": "pack", "ko": "검사 · 포장", "vi": "Kiểm · Đóng gói", "kind": "pack", "ops": [["실밥 정리", "Cắt chỉ", 45, "剪线头"], ["검사", "Kiểm hàng", 75, "检验"], ["속지 넣고 포장", "Nhồi giấy · đóng gói", 45, "塞纸 · 包装"]], "zh": "检验 · 包装"}], "seed": {"front": [120, 7, 0], "back": [125, 7, 0], "gusset": [118, 6, 0], "handle": [90, 6, 0], "lining": [122, 6, 0], "assy": [88, 5, 1], "pack": [86, 5, 2]}, "colors": [{"id": "be", "ko": "베이지", "vi": "Be", "hex": "#d6c3a1", "qty": 800, "zh": "米色"}, {"id": "kh", "ko": "카키", "vi": "Kaki", "hex": "#6b6b47", "qty": 550, "zh": "卡其色"}, {"id": "bk", "ko": "검정", "vi": "Đen", "hex": "#1c1e22", "qty": 400, "zh": "黑色"}], "mats": [{"id": "canvas", "ko": "캔버스", "vi": "Vải bố", "unit": {"ko": "yd", "vi": "yd", "zh": "码"}, "use": [["front", 0, 0.4], ["back", 0, 0.35], ["gusset", 1, 0.3]], "rec": 0.85, "zh": "帆布"}, {"id": "patch", "ko": "패치", "vi": "Miếng đắp", "unit": {"ko": "개", "vi": "cái", "zh": "个"}, "use": [["front", 1, 1]], "rec": 1, "zh": "贴标"}, {"id": "zip", "ko": "주머니 지퍼", "vi": "Khóa kéo túi", "unit": {"ko": "개", "vi": "cái", "zh": "个"}, "use": [["back", 0, 1]], "rec": 0.67, "zh": "口袋拉链"}, {"id": "board", "ko": "바닥 보강판", "vi": "Tấm cứng đáy", "unit": {"ko": "개", "vi": "cái", "zh": "个"}, "use": [["gusset", 0, 1]], "rec": 1, "zh": "底部衬板"}, {"id": "web", "ko": "손잡이 웨빙", "vi": "Dây đai quai", "unit": {"ko": "yd", "vi": "yd", "zh": "码"}, "use": [["handle", 0, 1.6]], "rec": 1, "zh": "手提织带"}, {"id": "lin", "ko": "안감", "vi": "Vải lót", "unit": {"ko": "yd", "vi": "yd", "zh": "码"}, "use": [["lining", 0, 0.9]], "rec": 1, "zh": "里布"}, {"id": "paper", "ko": "속지", "vi": "Giấy nhồi", "unit": {"ko": "개", "vi": "cái", "zh": "个"}, "use": [["pack", 2, 1]], "rec": 0.6, "zh": "填充纸"}], "loss": 0.03};
 
 /* ── 글(한국어 · 베트남어) ── */
 const U = () => nm(P.unit);
 const T = {
  ko:{
   demo:"데모 — 화면을 보이려고 지어낸 자료입니다. 실제 회사 · 제품 · 생산 숫자가 아닙니다.",
-  title:"봉제 생산 현황 — 체험판", sub:(p,o,q,u)=>`${p} · 오더 ${o} · ${q.toLocaleString()}${u}`,
+  title:"스티치온 체험판", sub:(p,o,q,u)=>`${p} · 오더 ${o} · ${q.toLocaleString()}${u}`,
   tabs:["① 안내","② 실적 적기","③ 현황판","④ 공정 · 인원","⑤ 자재(BOM)","⑥ 계획 계산"],
   i_h:"문서 · 엑셀로 하던 생산 관리를 화면으로",
   i_before:"지금까지", i_after:"이 화면에서",
@@ -162,7 +162,7 @@ const T = {
  },
  vi:{
   demo:"DEMO — Dữ liệu giả định để minh họa. Không phải công ty, sản phẩm hay số sản xuất thật.",
-  title:"Tình hình sản xuất may — Bản dùng thử", sub:(p,o,q,u)=>`${p} · Đơn ${o} · ${q.toLocaleString()} ${u}`,
+  title:"Stitchon — bản dùng thử", sub:(p,o,q,u)=>`${p} · Đơn ${o} · ${q.toLocaleString()} ${u}`,
   tabs:["① Giới thiệu","② Nhập số","③ Tình hình","④ Công đoạn","⑤ Vật tư","⑥ Kế hoạch"],
   i_h:"Đưa quản lý sản xuất từ giấy · Excel lên màn hình",
   i_before:"Trước đây", i_after:"Với màn hình này",
@@ -206,6 +206,58 @@ const T = {
   o_h:"Công đoạn · Nhân lực — bảng công đoạn và năng lực ngày", o_staff:"Số người", o_sam:(m)=>`Tổng thời gian một ${U()} ${m} phút`, o_cap:(a,b)=>`Năng lực ngày khoảng ${a} ~ ${b}`, o_need:n=>`Để kịp giao cần ${n}/ngày`,
   oth:["Công đoạn","Thời gian (giây)"], o_note:"Thời gian công đoạn là số giả định. Khi dùng thật sẽ lấy từ bảng phân tích công đoạn và cập nhật bằng thời gian đo tại xưởng.",
   foot:"Giả định: làm thứ 2 ~ thứ 7 · 9 giờ/ngày · hiệu suất 70% · sai số thời gian ±10% · khoảng 95% · vàng = ngoài 2 độ lệch chuẩn, đỏ = ngoài 3. Mọi tên và số đều là giả định. Tiếng Việt chưa được người bản xứ kiểm tra."
+ },
+ zh:{
+  demo:"演示 — 为展示画面而虚构的数据，不是真实的公司、产品或生产数字。",
+  title:"Stitchon 体验版", sub:(p,o,q,u)=>`${p} · 订单 ${o} · ${q.toLocaleString()}${u}`,
+  tabs:["① 介绍","② 填产量","③ 看板","④ 工序 · 人数","⑤ 物料(BOM)","⑥ 计划试算"],
+  i_h:"把纸和 Excel 上的生产管理搬到屏幕上",
+  i_before:"以前", i_after:"用这个画面",
+  i_b:["组长把每天的产量写在纸上","办公室晚上再录入 Excel","第二天早会才知道哪里慢了","交期有没有风险，靠经验和感觉判断"],
+  i_a:["组长用手机填一个数字","填完看板马上变化","慢的部位、生产线和填错的数字，画面先提示","到交期为止的预计数量用范围(95%)显示"],
+  i_try:"亲手试一试（1 分钟）",
+  i_steps:[`在「② 填产量」选一条生产线和一个部位，填一个数字。`,
+           `到「③ 看板」，刚填的数字已经反映出来。`,
+           `故意填一个很大的数（如 900）或很小的数（如 5），红色警告会先出现。`,
+           `在「④ 工序 · 人数」减少某条线的人数，会出现人数警告。`,
+           `在「⑤ 物料(BOM)」修改「已到料」，物料还能用几天会马上变化。`,
+           `在「⑥ 计划试算」把交期提前或把数量加大，会算出还需要几个人。`],
+  i_note:"填的数字只保存在这台设备（浏览器）里。这是不需要服务器和登录的体验版。实际使用时，多人填的数字会汇总到同一个看板。",
+  i_go:"去填产量 →", reset:"恢复初始数据", q_reset:"要清除所有已填的数字，恢复成最初的虚构数据吗？",
+  w_h:"填产量 — 组长手机画面", who:"填写人姓名", who_ph:"例：组长姓名", date:"日期", line:"生产线", stage:"部位 · 阶段（选一个）", qty:u=>`完成数(${u})`,
+  add:"填写", needStage:"请选择部位 · 阶段。", needQty:"请填 0 ~ 9999 之间的数字。", needWho:"请填姓名（会记录是谁填的）。",
+  saved:"已填写，看板已马上更新。", toBoard:"看看板 →",
+  recent:"最近填写的记录", th:["日期","生产线","部位 · 阶段","颜色","数量","填写人",""], del:"删除", none:"还没有记录。",
+  color:"颜色", c_h:"🎨 按颜色 — 数量 · 已完成 · 剩余", c_done:(a,q)=>`成品 ${a} / ${q}`, c_left:n=>`剩余 ${n}`, c_note:"格子里的数字 = 该颜色各部位的累计。同一款式，颜色不同也分开当作不同的工作来看。",
+  a_cord:(c,s,n,p,m)=>`<b>${c} · ${s}</b> 累计 ${n}${U()}，比前一阶段「${p}」的累计 ${m}${U()}还多。可能选错了颜色。`,
+  a_cover:(c,s,n,q)=>`<b>${c} · ${s}</b> 累计 ${n}${U()}，超过了这个颜色的数量（${q}${U()}）。`,
+  a_mat:(m,d)=>`<b>物料 ${m}</b> — 按现在的速度，大约 ${d} 天后用完。请确认到料。`,
+  a_matx:m=>`<b>物料 ${m}</b> — 算出来用掉的比收到的还多。可能是到料数量或产量填错了。`,
+  m_h:"物料(BOM) — 每道工序用什么", m_pick:"选择部位 · 阶段，就能看到每道工序用的物料。", m_th:["工序",()=>`用料(每${U()})`], m_none:"—",
+  m_sh:"物料 — 剩余和还要补的", m_note:l=>`用量 = 已填产量 × 每${U()}用量 × 损耗 ${l}%。修改「已到料」会马上重算。`,
+  m_v:{ok:"够用",warn:"需要补料",bad:"快用完",x:"核对数字"}, m_rec:"已到料",
+  m_line:(n,u,l,d)=>`总需要 ${n} · 已用 ${u} · 剩余 ${l}${d!=null?` · 约够 ${d} 天`:""}`, m_more:n=>`还要补 ${n}`, m_where:"用在", m_lg:["已用","已到料的剩余"],
+  p_h:"计划试算 — 改了会怎样", p_note:"在这里改的数字不会保存，也不影响看板。", p_qty:u=>`订单数量(${u})`, p_due:"交期", p_hr:"每天工作小时", p_now:"现在的计划", p_new:"修改后的计划",
+  p_fin:(a,b)=>a===b?`${a} 完成`:`${a} ~ ${b} 完成`, p_never:"做不完", p_lh:"按生产线", p_th:["生产线","人数","完成日","判定","要赶上交期"], p_act:v=>`按实际填写的速度(看板)：<b>${v}</b>`, p_enough:"现有人数够", p_more:n=>`再加 ${n} 人`, p_late:"已过日期", p_reset:"恢复现在的数值",
+  p_basis:"按人数和工序时间计算（效率 70%，误差 ±10%）。没有算等前一阶段的时间。按实际填写速度的预计在「③ 看板」。",
+  b_h:"看板 — 管理者画面", b_done:"按成品计（最后阶段）",
+  v:{ok:"正常",warn:"注意",bad:"交期有风险",done:"已做完",few:"数据不足"},
+  k_cum:u=>`到现在的成品(${u})`, k_need:u=>`每天需要(${u})`, k_mean:u=>`实际日均(${u})`, k_pj:u=>`到交期的预计(${u}, 95%)`, k_left:"剩余工作日", k_due:"交期",
+  a_h:"🚨 先看这里", a_none:"现在没有需要指出的问题。",
+  a_short:(s,a,b)=>`<b>${s}</b> — 按这个速度，到交期会少 ${a} ~ ${b}${U()}。`,
+  a_maybe:(s,b)=>`<b>${s}</b> — 可能赶得上交期，也可能最多少 ${b}${U()}。`,
+  a_ord:(s,c,p,pc)=>`<b>${s}</b> 累计 ${c}${U()}，比前一阶段「${p}」的累计 ${pc}${U()}还多。没有前一阶段就做不出来，所以是有一边漏填或填错了。`,
+  a_over:(s,c,q)=>`<b>${s}</b> 累计 ${c}${U()}，超过了订单数量（${q}${U()}）。需要确认是多做了还是填错了。`,
+  a_z:(l,s,v,up,m)=>`<b>${l} 线 · ${s}</b> — 最后一天 ${v}${U()}，比平时（${m}${U()}左右）${up?"多太多":"少太多"}。请确认是填错了还是出了什么事。`,
+  a_lag:(a,ac,b,bc,d)=>`最落后的部位：<b>${a}</b>（累计 ${ac}）— 拖住了组装。最领先的部位 ${b}（${bc}）：等着组装而堆积的数量 ${d}${U()}。`,
+  a_cap:(l,h,c,n)=>`<b>${l} 线</b> — ${h} 人每天的能力约 ${c}${U()}，但要赶上交期需要 ${n}${U()}。不加人就会延误。`,
+  a_capw:(l,h,c,n)=>`<b>${l} 线</b> — ${h} 人每天的能力约 ${c}${U()}，和需要的 ${n}${U()} 相比很紧。`,
+  s_h:"各部位 · 阶段进度", s_line:(c,q,m,s)=>`累计 ${c} / ${q} · 日均 ${m}${s?" ±"+s:""}`, s_pj:(a,b)=>`到交期的预计 ${a} ~ ${b}`, s_fin:(d,k)=>`按这个速度 ${d} 做完（交期 ${k}）`, s_few:"数据不满 3 天，暂不预计。",
+  lg:["到现在的完成数","到交期的预计范围(95%)","订单数量"],
+  l_h:"按生产线", lth:["生产线","人数","负责的工作 — 最后一天 / 日均"],
+  o_h:"工序 · 人数 — 工序表和每天能力", o_staff:"人数", o_sam:(m)=>`做一${U()}的时间合计 ${m} 分钟`, o_cap:(a,b)=>`每天能力约 ${a} ~ ${b}${U()}`, o_need:n=>`要赶上交期每天需 ${n}${U()}`,
+  oth:["工序","时间(秒)"], o_note:"工序时间是虚构的。实际使用时采用工序分析表的时间，有了现场实测时间就换成实测值。",
+  foot:"假设：周一 ~ 周六上班 · 每天 9 小时 · 效率 70% · 工序时间误差 ±10% · 范围为 95% · 黄色 = 超出平时范围 2 倍标准差，红色 = 超出 3 倍。所有名称和数字都是虚构的。中文尚未经母语者校对。"
  }
 };
 
@@ -232,7 +284,7 @@ function fresh(){
       while (q > 0){ const last = ci >= P.colors.length-1, n = last ? q : Math.min(q, left[ci]);  /* 색상은 앞에서부터 차례로 만든다 */
         if (n) E.push({id:`s${st.id}${i}_${j++}`, date:d, line:ln.id, stage:st.id, color:P.colors[ci].id, qty:n, who:ln.who, at:d+"T18:00"});
         left[ci] -= n; q -= n; if (!last && left[ci] <= 0) ci++; } }) }
-  return { v:2, made:ymd(today), due:nthWd(today, P.dueWd), entries:E, staff:Object.fromEntries(P.lines.map(l=>[l.id,l.n])), mat:Object.fromEntries(P.mats.map(m=>[m.id,Math.ceil(matNeed(m)*m.rec)])), who:"", lang:(navigator.language||"").startsWith("vi")?"vi":"ko" };
+  return { v:2, made:ymd(today), due:nthWd(today, P.dueWd), entries:E, staff:Object.fromEntries(P.lines.map(l=>[l.id,l.n])), mat:Object.fromEntries(P.mats.map(m=>[m.id,Math.ceil(matNeed(m)*m.rec)])), who:"", lang:(navigator.language||"").startsWith("vi")?"vi":(navigator.language||"").startsWith("zh")?"zh":"ko" };
 }
 let S; try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e){}
 if (!S || S.v !== 2) S = fresh();
@@ -385,14 +437,14 @@ function drawOps(){ const L0=L(), K=calc();
     return `<div class="card"><div class="head" style="justify-content:space-between"><h2 style="margin:0">${ln.id} — ${ln.stages.map(id=>esc(nm(stageOf(id)))).join(" · ")}</h2>
       <span class="staff">${L0.o_staff} <button class="btn" data-st="${ln.id}" data-d="-1">−</button><input type="number" min="0" max="99" value="${S.staff[ln.id]}" data-sn="${ln.id}"><button class="btn" data-st="${ln.id}" data-d="1">+</button></span></div>
       <p class="small" style="margin:8px 0"><span class="dot d-${cls}" style="display:inline-block;margin:0 6px 0 0;vertical-align:-1px"></span>${L0.o_sam((cp.sam/60).toFixed(1))} · ${L0.o_cap(f0(cp.lo), f0(cp.hi))} · ${L0.o_need(f0(load))}</p>
-      ${ln.stages.map(id=>{const st=stageOf(id); return `<div class="scroll"><table><tr><th>${esc(nm(st))}${st.tag?` <span class="tag">${esc(nm(st.tag))}</span>`:""}</th><th class="n">${L0.oth[1]}</th></tr>${st.ops.map(o=>`<tr><td>${esc(S.lang==="vi"?o[1]:o[0])}</td><td class="n">${o[2]}</td></tr>`).join("")}<tr><td><b>Σ</b></td><td class="n"><b>${st.ops.reduce((a,o)=>a+o[2],0)}</b></td></tr></table></div>`}).join("")}</div>` }).join("");
+      ${ln.stages.map(id=>{const st=stageOf(id); return `<div class="scroll"><table><tr><th>${esc(nm(st))}${st.tag?` <span class="tag">${esc(nm(st.tag))}</span>`:""}</th><th class="n">${L0.oth[1]}</th></tr>${st.ops.map(o=>`<tr><td>${esc(S.lang==="vi"?o[1]:S.lang==="zh"&&o[3]?o[3]:o[0])}</td><td class="n">${o[2]}</td></tr>`).join("")}<tr><td><b>Σ</b></td><td class="n"><b>${st.ops.reduce((a,o)=>a+o[2],0)}</b></td></tr></table></div>`}).join("")}</div>` }).join("");
 }
 
 function drawBom(){ const L0=L(), C=calc().C, X=matCalc(C); if(!bomStage) bomStage=P.stages[0].id; const st=stageOf(bomStage), un=m=>nm(m.unit);
   const cls={ok:"ok",warn:"warn",bad:"bad",x:"bad"};
   $("p_bom").innerHTML = `<div class="card"><h2>${L0.m_h}</h2><p class="small">${L0.m_pick}</p><div class="pick">${P.stages.map(x=>`<button data-bs="${x.id}" class="${x.id===bomStage?"on":""}">${esc(nm(x))}</button>`).join("")}</div>
     <div class="scroll" style="margin-top:10px"><table><tr><th>${L0.m_th[0]}</th><th>${L0.m_th[1]()}</th></tr>${st.ops.map((o,i)=>{ const ms=P.mats.flatMap(m=>m.use.filter(u=>u[0]===st.id&&u[1]===i).map(u=>`${esc(nm(m))} <b>${u[2].toLocaleString()}</b> ${esc(un(m))}`));
-      return `<tr><td>${esc(S.lang==="vi"?o[1]:o[0])}</td><td class="mt" style="white-space:normal">${ms.length?ms.join("<br>"):L0.m_none}</td></tr>`}).join("")}</table></div></div>
+      return `<tr><td>${esc(S.lang==="vi"?o[1]:S.lang==="zh"&&o[3]?o[3]:o[0])}</td><td class="mt" style="white-space:normal">${ms.length?ms.join("<br>"):L0.m_none}</td></tr>`}).join("")}</table></div></div>
     <div class="card"><h2>${L0.m_sh}</h2><p class="small">${L0.m_note(P.loss*100)}</p>${X.map(x=>{const u=" "+un(x.m), mx=Math.max(x.need,x.rec,x.used), pc=n=>(100*Math.max(0,n)/mx).toFixed(2)+"%";
       return `<div class="st"><div class="top"><span><b>${esc(nm(x.m))}</b></span><span class="pill v-${cls[x.v]}">${L0.m_v[x.v]}</span></div>
       <div class="track"><div class="pj" style="left:${pc(x.used)};width:${pc(x.left)}"></div><div class="done" style="width:${pc(x.used)}"></div><div class="goal" style="left:calc(${pc(x.need)} - 2px)"></div></div>
@@ -417,12 +469,12 @@ function drawPlan(){ const L0=L(), base=plNow(), p=PL||base, B=planOf(base), N=p
 function draw(){ const L0=L(); document.documentElement.lang=S.lang;
   $("t_demo").textContent = "⚠ " + L0.demo; $("t_title").textContent = L0.title; document.title = L0.title + " · " + nm(P.product);
   $("t_sub").textContent = L0.sub(nm(P.product), P.order, P.qty, nm(P.unit)); $("t_foot").textContent = L0.foot + (P.foot ? " " + nm(P.foot) : "");
-  $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":"";
+  $("b_ko").className = S.lang==="ko"?"on":""; $("b_vi").className = S.lang==="vi"?"on":""; $("b_zh").className = S.lang==="zh"?"on":"";
   nav(); drawIntro(); drawWrite(); drawBoard(); drawOps(); drawBom(); drawPlan();
 }
 
 /* ── 누르기 ── */
-$("b_ko").onclick = () => { S.lang="ko"; save(); draw() }; $("b_vi").onclick = () => { S.lang="vi"; save(); draw() };
+$("b_ko").onclick = () => { S.lang="ko"; save(); draw() }; $("b_vi").onclick = () => { S.lang="vi"; save(); draw() }; $("b_zh").onclick = () => { S.lang="zh"; save(); draw() };
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.t) return go(b.dataset.t);
